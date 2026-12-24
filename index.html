@@ -525,19 +525,23 @@
         );
         m.position.set(...pos); m.rotation.set(...rot); envScene.add(m);
       };
-      // Warm sun softbox + cool north skylight + alabaster bounce cards
-      addPanel([10, 9, 8],   [-0.6, 0.7, 0],  6.5, 6.5, '#ffe8c6', 4.2);
-      addPanel([-11, 7, -6], [-0.4, -2.2, 0], 9.0, 5.5, '#cde0ff', 2.4);
-      addPanel([0, 12, 0],   [Math.PI/2, 0, 0], 12, 12, '#fffaf2', 1.6);
-      addPanel([0, -2, 11],  [0, Math.PI, 0], 14, 4.5, '#f2e6d5', 1.3);
-      addPanel([11, 2, -2],  [0, -Math.PI/2, 0], 12, 4.0, '#fff2df', 1.4);
+      // Warm sun softbox + cool north skylight + HIGH-CONTRAST dark studio negative-fill strips
+      // (Creates real jewelry/architectural specular bands on chrome, steel, brass, quartz & glass!)
+      addPanel([10, 9, 8],     [-0.6, 0.7, 0],     5.5, 5.5, '#ffe8c6', 5.2);
+      addPanel([-11, 7, -6],   [-0.4, -2.2, 0],    8.0, 5.0, '#cce0ff', 2.8);
+      addPanel([0, 12, 0],     [Math.PI/2, 0, 0],  10, 10,   '#fffaf2', 1.4);
+      addPanel([0, 1.5, 12],   [0, Math.PI, 0],    24, 5.0,  '#26292e', 0.45);
+      addPanel([-12, 2, 0],    [0, Math.PI/2, 0],  24, 4.5,  '#2c2f34', 0.50);
+      addPanel([12, 2.5, -2],  [0, -Math.PI/2, 0], 14, 3.0,  '#fff0da', 2.4);
+      addPanel([0, 4.5, -12],  [0, 0, 0],          24, 2.2,  '#e9f2ff', 2.2);
+      addPanel([0, -1, 0],     [-Math.PI/2, 0, 0], 26, 26,   '#383430', 0.55);
       const pmrem = new THREE.PMREMGenerator(renderer);
       const tex = pmrem.fromScene(envScene, 0.025).texture;
       pmrem.dispose();
       return tex;
     }
     scene.environment = buildStudioEnvironment();
-    scene.environmentIntensity = 0.74;
+    scene.environmentIntensity = 0.92;
 
     // Sky Dome
     const skyMat = new THREE.ShaderMaterial({
@@ -589,7 +593,7 @@
     try {
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
-      bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.45, 0.90);
+      bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.16, 0.40, 0.94);
       composer.addPass(bloomPass);
       composer.addPass(new OutputPass());
     } catch { composer = null; }
@@ -664,10 +668,10 @@
       },
       warm: {
         top: '#6e94c2', horizon: '#f4dec2', bottom: '#c9b8a3', fog: '#eadbc7',
-        ground: '#d4c6b3', hemiTop: 0xf7f0e4, hemiBot: 0x7a6f60, hemiInt: 0.66,
-        sunCol: 0xffdeb2, sunInt: 2.28, sunPos: [16, 15.5, 13.5],
-        fillCol: 0xb7cff2, fillInt: 0.50, envInt: 0.72, exposure: 1.04,
-        roomScale: 0.92, glowEm: 2.35, tvEm: 1.12, bloom: 0.22, thresh: 0.89, night: false,
+        ground: '#d4c6b3', hemiTop: 0xf7f0e4, hemiBot: 0x6f6557, hemiInt: 0.56,
+        sunCol: 0xffdeb2, sunInt: 2.55, sunPos: [16, 15.5, 13.5],
+        fillCol: 0xb7cff2, fillInt: 0.44, envInt: 0.88, exposure: 1.02,
+        roomScale: 0.78, glowEm: 2.25, tvEm: 1.12, bloom: 0.16, thresh: 0.94, night: false,
       },
       night: {
         top: '#0c1424', horizon: '#24324d', bottom: '#111622', fog: '#1c263b',
@@ -701,12 +705,12 @@
 
     // Camera Presets
     const VIEWS = {
-      hero:       { pos: [ 8.8, 12.2, 16.5], tgt: [ 0.0, 0.9,  0.2] },
+      hero:       { pos: [ 8.4, 13.6, 16.0], tgt: [ 0.0, 0.9,  0.2] },
       top:        { pos: [ 0.0, 23.6,  0.4], tgt: [ 0.0, 0.5,  0.0] },
       mastereye:  { pos: [ 3.65, 2.05, -0.15], tgt: [ 5.45, 1.05, -1.65] },
       roomaeye:   { pos: [ 0.45, 2.05, -0.35], tgt: [-1.05, 1.05, -1.85] },
-      batheye:    { pos: [ 4.65, 2.00,  2.15], tgt: [ 6.25, 0.95,  2.60] },
-      kitcheneye: { pos: [ 2.05, 3.05, -2.95], tgt: [ 4.35, 1.05, -4.85] },
+      batheye:    { pos: [ 5.10, 4.55,  0.35], tgt: [ 5.55, 0.90,  2.75] },
+      kitcheneye: { pos: [ 1.95, 3.95, -1.85], tgt: [ 4.35, 1.10, -4.65] },
       masterdesk: { pos: [ 4.55, 2.25, -0.85], tgt: [ 2.75, 0.95, -0.90] },
       closet:     { pos: [ 3.35, 3.85,  0.65], tgt: [ 3.35, 1.05,  3.05] },
       livingeye:  { pos: [-5.35, 2.15,  4.45], tgt: [-5.15, 1.25,  0.55] },
@@ -865,7 +869,11 @@
         trackMaterial(mat); return mat;
       }
       if (n === 'Brass_Gold' || n === 'Chrome' || n === 'Steel_Brush' || n === 'Frame_Bronze' || n === 'Steel_Black') {
-        mat.envMapIntensity = n === 'Chrome' ? 2.0 : (n === 'Brass_Gold' ? 1.75 : 1.4);
+        if (n === 'Chrome') { mat.metalness = 0.97; mat.roughness = 0.10; mat.envMapIntensity = 2.4; }
+        else if (n === 'Steel_Brush') { mat.metalness = 0.88; mat.roughness = 0.24; mat.envMapIntensity = 2.05; }
+        else if (n === 'Brass_Gold') { mat.metalness = 0.94; mat.roughness = 0.18; mat.envMapIntensity = 2.25; }
+        else if (n === 'Steel_Black') { mat.metalness = 0.55; mat.roughness = 0.42; mat.envMapIntensity = 1.15; }
+        else { mat.envMapIntensity = 1.45; }
         trackMaterial(mat); return mat;
       }
       trackMaterial(mat); return mat;
@@ -1071,7 +1079,7 @@
         const shadeName = pal.shadeNotes?.[mn] || meta.label;
         return `<button class="sw-chip" data-hex="${liveHex}" title="Copy ${liveHex} (${shadeName})">
           <span class="sw-dot" style="background:${liveHex}"></span>
-          <span>${shadeName.slice(0, 26)} <span style="opacity:.65;font-family:ui-monospace,monospace">${liveHex}</span></span>
+          <span>${shadeName.slice(0, 34)} <span style="opacity:.65;font-family:ui-monospace,monospace">${liveHex}</span></span>
         </button>`;
       }).join('');
 
