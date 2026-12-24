@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Real Cost Estimate &amp; BOQ (INR) — Modern Residence</title>
+  <style>
+    :root {
+      --bg: #f4f1eb; --card: #ffffff; --ink: #1a232b; --muted: #5b6773;
+      --accent: #224635; --accent-soft: #e6efe9; --gold: #a9782b; --line: #e2ddd4;
+      --chip: #f2eee6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.45;
+      padding-bottom: 64px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line); padding: 12px 20px;
+    }
+    .hwrap {
+      max-width: 1260px; margin: auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand h1 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+    .hactions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 9px; padding: 7px 12px; font-size: 12px; font-weight: 650;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { background: #173325; }
+    .btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    main { max-width: 1260px; margin: 20px auto 0; padding: 0 20px; }
+
+    /* KPI Summary Cards */
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 16px; box-shadow: 0 2px 10px rgba(20,30,40,0.04);
+    }
+    .kpi.grand {
+      background: linear-gradient(135deg, #1d3c2d 0%, #2a5641 100%);
+      color: #fff; border: none;
+    }
+    .kpi .kl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi.grand .kl { color: rgba(255,255,255,0.78); }
+    .kpi .kv { font-size: 24px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi .ks { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi.grand .ks { color: rgba(255,255,255,0.82); }
+
+    /* Controls bar */
+    .controls {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px 15px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 600; }
+    .search {
+      border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+      font-size: 12px; min-width: 210px; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+    select, input[type="number"] {
+      border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px;
+      font-size: 12px; font-family: inherit; background: #faf9f6;
+    }
+
+    /* Notice banner */
+    .notice {
+      background: #fff8ea; border: 1px solid #eed29c; border-radius: 12px;
+      padding: 10px 14px; font-size: 11.8px; color: #5b4114; margin-bottom: 18px; line-height: 1.5;
+    }
+
+    /* Category blocks */
+    .cat-block {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      margin-bottom: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(20,30,40,0.03);
+    }
+    .cat-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: var(--accent-soft); border-bottom: 1px solid var(--line);
+    }
+    .cat-head h2 { font-size: 13.5px; font-weight: 800; color: var(--accent); }
+    .cat-total { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 780px; }
+    th {
+      text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); background: #faf9f6;
+    }
+    th.num, td.num { text-align: right; }
+    td { padding: 9px 12px; border-bottom: 1px solid #f0ece4; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf8; }
+    .item-name { font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .sw { width: 13px; height: 13px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.18); flex-shrink: 0; }
+    .brand-tag { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .range-tag { font-size: 10px; color: #7b6645; margin-top: 1px; }
+    .qty-in, .rate-in {
+      width: 76px; text-align: right; font-weight: 650; background: #fff;
+      border: 1px solid #d9d3c8; border-radius: 6px; padding: 4px 6px; font-size: 12px;
+    }
+    .rate-in { width: 88px; }
+    .qty-in:focus, .rate-in:focus { outline: none; border-color: var(--accent); background: #f2f8f4; }
+    .amt { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pill {
+      display: inline-block; padding: 1px 6px; border-radius: 99px; font-size: 9.5px; font-weight: 700;
+      background: var(--chip); color: #49545e; margin-left: 4px;
+    }
+    .pill.labor { background: #e8eef7; color: #284b7a; }
+
+    /* Category Chart Bar */
+    .chart-box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 15px 18px; margin-bottom: 18px;
+    }
+    .chart-box h3 { font-size: 12.5px; font-weight: 800; margin-bottom: 10px; }
+    .bar-row { display: grid; grid-template-columns: 205px 1fr 96px; gap: 10px; align-items: center; margin-bottom: 7px; font-size: 11.5px; }
+    .bar-track { height: 10px; background: #eeeae1; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
+
+    .sources {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 18px; font-size: 11.5px; color: var(--muted); line-height: 1.6;
+    }
+    .sources h3 { font-size: 12.5px; color: var(--ink); margin-bottom: 6px; }
+
+    @media (max-width: 720px) {
+      main { padding: 0 12px; }
+      .bar-row { grid-template-columns: 140px 1fr 78px; font-size: 10.5px; }
+    }
+    @media print {
+      header, .controls { position: static; }
+      .hactions, .controls .ctrl-group:first-child, .search { display: none !important; }
+      body { background: #fff; }
+      .cat-block, .kpi, .chart-box { break-inside: avoid; box-shadow: none; }
+      input { border: none !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hwrap">
+      <div class="brand">
+        <h1>Real Market Cost Estimate &amp; BOQ (₹ INR)</h1>
+        <p>1,430 sq ft Modern Residence · Exact v18 3D Model Quantities · Brand-Verified 2025–26 Indian Rates</p>
+      </div>
+      <div class="hactions">
+        <a class="btn primary" href="./index.html">← 3D Floor Plan</a>
+        <button class="btn" id="btn-csv">Export CSV</button>
+        <button class="btn" id="btn-print">Print / PDF</button>
+        <button class="btn" id="btn-reset">Reset Quotes</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Materials &amp; Items</div><div class="kv" id="kpi-mat">—</div><div class="ks">Paints, tiles, wood, bath, kitchen, doors, furniture, LEDs</div></div>
+      <div class="kpi"><div class="kl">Installation &amp; Labor</div><div class="kv" id="kpi-lab">—</div><div class="ks">Tile laying, painting, carpentry, plumbing &amp; electrical</div></div>
+      <div class="kpi"><div class="kl">Contingency + GST</div><div class="kv" id="kpi-tax">—</div><div class="ks" id="kpi-tax-sub">10% buffer + optional GST</div></div>
+      <div class="kpi grand"><div class="kl">Estimated Grand Total</div><div class="kv" id="kpi-grand">—</div><div class="ks" id="kpi-psf">— per sq ft (1,430 sq ft)</div></div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-group">
+        <span>Brand Tier:</span>
+        <button class="btn" data-tier="budget">Value (Berger / Budget)</button>
+        <button class="btn active" data-tier="mid">Recommended (Asian Paints / Jaquar / Carysil)</button>
+        <button class="btn" data-tier="luxury">Luxury (Kohler / Franke / Imported)</button>
+      </div>
+      <div class="ctrl-group">
+        <label>Contingency
+          <select id="sel-cont">
+            <option value="0">0%</option>
+            <option value="0.05">5%</option>
+            <option value="0.10" selected>10%</option>
+            <option value="0.15">15%</option>
+          </select>
+        </label>
+        <label>GST Mode
+          <select id="sel-gst">
+            <option value="0" selected>MRP / Excl. Extra GST (0%)</option>
+            <option value="0.18">+18% GST (dealer bill)</option>
+          </select>
+        </label>
+        <input class="search" id="inp-search" type="search" placeholder="Search item, brand, room…" />
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>Honest Estimate Notice:</b> All quantities come directly from your exact <b>v18 3D floor plan</b> (including <b>+10% cutting wastage</b> on tiles/flooring, <b>full-height 4-wall Bathroom D tiles</b>, <b>2 separate Kitchen E stainless sinks</b>, and <b>Room A work desk &amp; chair</b>). Unit prices are researched 2025–2026 Indian retail/dealer benchmarks (₹ INR). This BOQ covers <b>complete interior finishing, fixtures, kitchen, bath, doors, lighting, appliances &amp; furniture</b> — it <b>excludes civil structure</b> (plot, foundation, RCC, brickwork, plaster, roof, compound wall). <b>Edit any Qty or Rate below</b> to match your local showroom quote!
+    </div>
+
+    <div class="chart-box">
+      <h3>Cost Breakdown by Category</h3>
+      <div id="chart-bars"></div>
+    </div>
+
+    <div id="boq-root"></div>
+
+    <div class="sources">
+      <h3>Real Brand Rate Sources Referenced (2025–2026 Indian Market Benchmarks)</h3>
+      <div>
+        • <b>Paints, Putty &amp; Grout:</b> Asian Paints Royale Luxury Emulsion (20L retail ₹10,000–₹11,650 / MRP ₹15,210–₹15,280 → ~₹550/L retail), Apex Ultima Exterior (20L ₹9,600–₹12,710 → ~₹560/L), TruCare Wall Putty (40 kg ₹600–₹800), Berger Silk Glamour (20L ₹10,200–₹11,200 → ~₹535/L), MYK Laticrete SP-100 Epoxy Grout (bulk/10 kg ~₹380–₹450/kg; 1 kg retail ₹750–₹950).<br>
+        • <b>Tiles &amp; Wooden Flooring:</b> Kajaria 600×600 mm vitrified (₹45–₹95/sq ft), 600×1200 mm PGVT (₹65–₹130+/sq ft), ceramic bathroom wall tiles (₹40–₹80/sq ft), SPC flooring (₹100–₹300/sq ft + ₹20–₹50/sq ft install), Engineered wood (₹180–₹500/sq ft + ₹60–₹120/sq ft install).<br>
+        • <b>Kitchen &amp; Countertops:</b> KalingaStone / AGL Bianco Carrara Quartz (₹550–₹900/sq ft), HDHMR + Matte PU modular cabinetry (₹1,800–₹2,800/sq ft), Franke/Carysil SS304 sinks (single ₹6,000–₹12,000; prep ₹5,500–₹10,000), faucets (₹4,000–₹18,000), chimney (₹15,000–₹45,000), 4-burner hob (₹12,000–₹35,000), built-in oven (₹35,000–₹90,000), dishwasher (₹40,000–₹70,000), Samsung/LG 550L+ French-door fridge (₹75,000–₹1,20,000), De'Longhi Dedica EC685 (₹15,000–₹29,999).<br>
+        • <b>Bathroom &amp; Glass:</b> Jaquar/Kohler acrylic alcove bathtub (₹20,000–₹1,20,000), rain shower + hand shower (₹15,000–₹45,000), basin mixer (₹3,000–₹20,000), 42" floating vanity (₹15,000–₹60,000+), smart toilet/WC (₹80,000–₹1,80,000+), 10 mm toughened glass partition (₹350–₹800/sq ft), glass wardrobe profile shutters (₹650–₹1,500/sq ft).<br>
+        • <b>Doors, LEDs, Furniture &amp; Labor:</b> Flush BWP veneer doors (₹6,000–₹15,000 leaf), backlit LED mirrors (₹5,600–₹10,500), LED profile + strip + drivers (₹150–₹450/m + ₹250–₹800/roll), King/Queen hydraulic beds (₹21,000–₹70,000), L-shape fabric sofa (₹29,000–₹95,000), tile laying labor (₹25–₹80/sq ft), painting labor (₹8–₹15/sq ft wall area). Local discounts, transport &amp; GST can change totals ±15–20%.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const HOME_SQFT = 1430;
+    const fmtINR = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const fmtLakh = (n) => n >= 100000 ? '₹' + (n / 100000).toFixed(2) + ' L' : fmtINR(n);
+
+    // Every row: [id, name, brandSpec, hex, qty, unit, budgetRate, midRate, luxRate, marketRange, isLabor]
+    const DATA = [
+      { cat: '1. Paint, Putty, Primer & Painting Labor', items: [
+        ['pt_int', 'Interior Wall & Ceiling Paint (Warm Alabaster)', 'Asian Paints Royale Luxury Emulsion (20L retail ~₹11,000; Berger Silk Glamour in Value)', '#D7CEC0', 34, 'L', 535, 550, 765, '₹535–₹765/L (MRP ₹765)', 0],
+        ['pt_ext', 'Exterior Weathercoat Paint', 'Asian Paints Apex Ultima PU Serum (20L ~₹11,200 retail / ₹12,710 MRP)', '#D7CEC0', 26, 'L', 480, 560, 635, '₹480–₹635/L (Protek higher)', 0],
+        ['pt_trm', 'Anthracite Slate Accent & Trim Paint', 'Asian Paints Royale Matt / Apcolite Satin Enamel', '#353A43', 3, 'L', 420, 600, 820, '₹420–₹820/L', 0],
+        ['pt_put', 'Wall Putty (2 coats base)', 'Asian Paints TruCare White Cement Putty (40 kg bag)', '#EAE7E1', 9, 'bag (40kg)', 650, 720, 800, '₹600–₹800 / 40 kg bag', 0],
+        ['pt_prm', 'Interior + Exterior Acrylic Primer', 'Asian Paints TruCare Interior/Exterior Wall Primer', '#F0EEEA', 32, 'L', 180, 230, 310, '₹180–₹310/L', 0],
+        ['pt_lab', 'Painting Labor (Putty + Primer + 2 Coats)', 'Walls & ceilings (3,876 int + 1,568 ext sq ft)', '', 5444, 'sq ft', 10, 13, 18, '₹8–₹15+/sq ft labor only', 1],
+      ]},
+      { cat: '2. Floor & Wall Tiles, Epoxy Grout & Laying Labor', items: [
+        ['tl_bw', 'Bath D Wall Tile — Ice-Sage Subway (ALL 4 walls, 2.68 m)', 'Kajaria / Somany Glossy Ceramic 75×300 mm (+10% wastage)', '#C1CBCD', 259, 'sq ft', 48, 65, 95, '₹40–₹95/sq ft', 0],
+        ['tl_bwt', 'Bath D Wet Floor — Matte Slate R11 Anti-Slip', 'Kajaria 300×300 mm Anti-Skid Porcelain (+10%)', '#879398', 25, 'sq ft', 55, 78, 115, '₹45–₹120/sq ft', 0],
+        ['tl_bdr', 'Bath D Dry Floor — Carrara Marble Look', 'Kajaria 600×1200 mm Satin PGVT R10 (+10%)', '#E7E5E0', 54, 'sq ft', 70, 95, 135, '₹65–₹130+/sq ft', 0],
+        ['tl_kit', 'Kitchen E Floor — Warm Grey Porcelain', 'Kajaria 600×600 mm Matte Vitrified R10 (+10%)', '#ACA9A2', 200, 'sq ft', 50, 72, 98, '₹45–₹95/sq ft', 0],
+        ['tl_hal', 'Hall, Corridor & Stairs — Cream Limestone', 'Kajaria 600×600 mm Satin Vitrified R10 (+10%)', '#C8BEAE', 371, 'sq ft', 52, 74, 105, '₹45–₹105/sq ft', 0],
+        ['tl_liv', 'TV Living Room — Sand Travertine', 'Kajaria 600×600 mm Matte Vitrified R10 (+10%)', '#BDAE9A', 272, 'sq ft', 52, 75, 110, '₹45–₹110/sq ft', 0],
+        ['tl_out', 'Sit-Out, Entry, Passage & Well Patio — Bluestone R11', 'Kajaria / Endura 300×600 mm Outdoor Textured Slate (+10%)', '#5E605B', 634, 'sq ft', 65, 92, 135, '₹55–₹140/sq ft', 0],
+        ['tl_adh', 'Tile Adhesive (Polymer-modified)', 'Roff / MYK Laticrete 305/307 (20 kg bags)', '', 45, 'bag (20kg)', 380, 480, 620, '₹8–₹25/sq ft equiv.', 0],
+        ['tl_grt', 'Epoxy Waterproof Grout (Soft Pewter / Stone Grey)', 'MYK Laticrete SP-100 Stain-Free (bulk 5–10 kg rate)', '#666E72', 35, 'kg', 400, 450, 780, '₹380–₹450/kg bulk; ₹750+ retail', 0],
+        ['tl_labf', 'Floor & Outdoor Tile Laying Labor', 'Standard + large format cutting, leveling & grouting', '', 1556, 'sq ft', 30, 42, 65, '₹25–₹80/sq ft labor', 1],
+        ['tl_labw', 'Bath D Full-Height Wall Tile Laying Labor', 'Precision brick-pattern subway + epoxy grout', '', 259, 'sq ft', 40, 52, 70, '₹30–₹60/sq ft labor', 1],
+      ]},
+      { cat: '3. Wooden Flooring (Rooms A, B, C, Dressing & Stairs)', items: [
+        ['wd_flr', 'Honey Oak Click-Lock Flooring (562 sq ft +10%)', 'Value: SPC 5mm · Mid: SPC 6mm · Lux: Engineered Oak', '#87592D', 562, 'sq ft', 135, 220, 380, 'SPC ₹100–₹300; Eng. ₹180–₹500/sq ft', 0],
+        ['wd_und', 'Acoustic Underlay + Skirting Profiles', '2 mm IXPE foam underlay + matching walnut/oak skirting', '', 562, 'sq ft', 22, 32, 48, '₹20–₹50/sq ft', 0],
+        ['wd_str', 'U-Shaped Staircase Oak Treads & Black Balusters', 'Solid wood treads (18 steps) + MS powder-coated railing', '#9F7646', 1, 'set', 42000, 68000, 115000, 'Custom fab ₹42k–₹1.15L', 0],
+        ['wd_lab', 'Wooden Flooring Install Labor', 'Click-lock floating installation + skirting', '', 562, 'sq ft', 25, 38, 85, '₹20–₹120/sq ft', 1],
+      ]},
+      { cat: '4. Kitchen E — Modular, Quartz, 2 Separate Sinks & Appliances', items: [
+        ['kt_cab', 'HDHMR Modular Cabinets + Matte Eucalyptus Sage PU', 'North run + East tall wall + Island base + oak uppers (~125 sq ft fascia, soft-close Hettich/Hafele)', '#4D6354', 125, 'sq ft', 1500, 2200, 2900, '₹1,200–₹3,000/sq ft', 0],
+        ['kt_qtz', 'Carrara White Quartz Countertop + Waterfall Island', 'KalingaStone / AGL Bianco Carrara 20 mm (edge polish + cutouts)', '#E7E5E0', 72, 'sq ft', 550, 750, 1200, '₹500–₹1,200/sq ft (imported higher)', 0],
+        ['kt_s1', 'Kitchen Sink #1 — West Main Cleanup Sink (24"×17")', 'Franke / Carysil SS304 brushed undermount single bowl', '#B9BEC2', 1, 'pc', 6500, 10500, 18000, '₹6,000–₹18,000', 0],
+        ['kt_s2', 'Kitchen Sink #2 — East Prep/Coffee Sink (21"×16.5")', 'Franke / Carysil SS304 brushed undermount compact bowl', '#B9BEC2', 1, 'pc', 5500, 9000, 15000, '₹5,500–₹15,000', 0],
+        ['kt_f1', 'Kitchen Pull-Down Gooseneck Mixers (BOTH Sinks)', 'Carysil / Franke / Jaquar chrome swivel spray mixer', '#C8CDD1', 2, 'pcs', 4500, 9500, 18000, '₹4,000–₹18,000 each', 0],
+        ['kt_sp', 'Built-In Counter Soap Dispensers (BOTH Sinks)', 'SS/Chrome deck-mounted pump dispensers', '#C8CDD1', 2, 'pcs', 750, 1400, 2800, '₹700–₹2,800 each', 0],
+        ['kt_dw', '18" Built-In Stainless Dishwasher', 'Bosch / IFB / Carysil compact semi-integrated', '', 1, 'unit', 36000, 48000, 68000, '₹36,000–₹70,000', 0],
+        ['kt_hob', '30" 4-Burner Glass Built-In Hob (Brass Burners)', 'Carysil / Franke / Faber auto-ignition cast-iron', '#25282C', 1, 'unit', 13500, 22000, 34000, '₹12,000–₹35,000', 0],
+        ['kt_chm', '34" Stainless Chimney Range Hood (Auto-Clean)', 'Carysil / Faber / Elica 1200–1400 m³/hr suction', '', 1, 'unit', 16500, 27000, 44000, '₹15,000–₹45,000', 0],
+        ['kt_frd', 'French-Door Refrigerator (550L–600L)', 'Samsung / LG Inverter Multi-Door w/ dispenser', '', 1, 'unit', 75000, 88000, 120000, '₹74,990–₹1,20,000+', 0],
+        ['kt_ovn', 'Built-In Double Wall Oven + Microwave Tower', 'Carysil / Bosch / IFB built-in oven + microwave combo', '', 1, 'set', 45000, 72000, 125000, 'Oven ₹35k–₹90k + micro', 0],
+        ['kt_esp', 'Countertop Espresso Machine', 'De\'Longhi Dedica EC685 (or Magnifica in Lux)', '', 1, 'unit', 16000, 22000, 105000, '₹14.5k–₹30k (auto ₹1L+)', 0],
+        ['kt_stl', 'Island Counter Stools (Sage & Taupe)', 'Upholstered matte-black leg bar stools (65 cm seat)', '#736458', 3, 'pcs', 3500, 5800, 11000, '₹3,500–₹11,000 each', 0],
+        ['kt_acc', 'Island Runner, Plates, Glasses, Citrus Bowl & Pulls', 'Brushed brass cabinet pulls (~16 pcs) + dining table styling', '#D1A64D', 1, 'lot', 6500, 12500, 22000, 'Hardware + tabletop', 0],
+      ]},
+      { cat: '5. Bathroom D — Full Tub, Rain Shower, Vanity, Taps & Smart WC', items: [
+        ['bd_tub', '60"×30" Acrylic Alcove Tub-Shower Combo', 'Jaquar (Value/Mid) / Kohler (Lux) soaking tub + overflow/waste', '#F4F3EF', 1, 'unit', 24000, 42000, 95000, '₹20,000–₹1,20,000', 0],
+        ['bd_gls', '10 mm Toughened Glass Half-Screen (32"×61")', 'Clear tempered + bronze frame channel + SS fittings', '', 14, 'sq ft', 420, 620, 880, '₹350–₹900/sq ft', 0],
+        ['bd_shw', 'PVD Brushed Brass Rain Shower + Handheld Wand + Mixer', 'Jaquar / Kohler concealed diverter, overhead rain head, hand shower', '#D1A64D', 1, 'set', 16500, 32000, 68000, '₹15k–₹68k (PVD +20–50%)', 0],
+        ['bd_van', '42" Floating Walnut Vanity + Carrara Top + Vessel Basin', 'Jaquar / Kohler modular HDHMR vanity + ceramic basin', '#442713', 1, 'set', 18000, 36000, 75000, '₹15k–₹75k+', 0],
+        ['bd_tap', 'PVD Brushed Brass Wall-Mounted Basin Mixer', 'Jaquar / Kohler single-lever concealed wall mixer', '#D1A64D', 1, 'pc', 5200, 11500, 24000, '₹3k–₹24k (PVD brass)', 0],
+        ['bd_wc', 'Wall-Hung Smart Toilet / Intelligent WC + Concealed Tank', 'Jaquar (Mid) / Kohler Veil-class (Lux); soft bidet seat (Budget)', '#F4F3EF', 1, 'unit', 28000, 95000, 180000, 'Std ₹25k; Smart ₹80k–₹2L+', 0],
+        ['bd_lin', 'Tall Walnut Linen & Towel Tower (with Brass Pulls)', 'Custom BWP ply + walnut veneer (0.62×0.70×2.04 m)', '#442713', 1, 'unit', 14000, 22000, 35000, 'Custom carpentry', 0],
+        ['bd_mir', 'Backlit LED Anti-Fog Vanity Mirror (3\'×2.5\')', 'Saint-Gobain glass + touch sensor + defogger', '', 1, 'pc', 5600, 8800, 14500, '₹5,600–₹14,500', 0],
+        ['bd_acc', 'Bath Accessories (Towel Rail, Caddy, Candle, Soap, Niche)', 'PVD brass heated towel rail + oak caddy + drain + dispensers', '#D1A64D', 1, 'lot', 6500, 12500, 24000, 'All minor fixtures', 0],
+      ]},
+      { cat: '6. Doors, Frosted Glass Sliders & Dressing Wardrobe', items: [
+        ['dr_int', 'BWP Veneer Flush Interior Doors + Brass Hardware', 'Rooms A, B, Master Entry, TV Living, Passage (frame + leaf + handle + lock)', '#442713', 5, 'doors', 9500, 16500, 26000, '₹6k–₹15k leaf + ₹3k–₹8k hw', 0],
+        ['dr_frn', 'Double Walnut + Frosted Glass French Doors', 'Dressing Area → Master Bed C (5\'3" wide pair + brass handles)', '#442713', 1, 'pair', 22000, 36000, 58000, 'Custom veneer + glass', 0],
+        ['dr_spa', '5\'6" Frosted Toughened Glass Sliding Spa Doors', 'Dressing → Bath D (37 sq ft 10 mm frosted + soft-close track)', '', 37, 'sq ft', 620, 850, 1250, '₹450–₹1,400/sq ft w/ track', 0],
+        ['dr_wrd', 'Dressing Smoked-Glass Wardrobe Shutters + Walnut Carcass', 'Aluminium slim bronze profile (40 sq ft shutters + shelf/rod interior)', '#442713', 40, 'sq ft', 1200, 1850, 2700, 'Shutters ₹650–₹1,500+ carcass', 0],
+        ['dr_mir', 'Dressing Backlit Mirror + Marble Shelf + Mustard Stool', 'Full-length backlit mirror + Carrara shelf + brass stool', '#C79429', 1, 'set', 11000, 18500, 32000, 'Mirror + stone + stool', 0],
+      ]},
+      { cat: '7. Furniture — Bedrooms A & C, Study B, Living & Sit-Out', items: [
+        ['fn_mcb', 'Master Bed C — King Hydraulic Bed + Mattress + Nightstands', 'Engineered/Sheesham hydraulic bed + ortho mattress + 2 oak stands', '#736458', 1, 'set', 48000, 74000, 118000, 'Bed ₹28k–₹70k + mattress', 0],
+        ['fn_mhd', 'Master Bed C — Fluted Walnut Headboard Wall + Art', '11 vertical walnut slats + gold-framed abstract canvas', '#442713', 1, 'set', 12000, 22000, 38000, 'Custom wall paneling', 0],
+        ['fn_mdk', 'Master Bed C — West Work Desk + Sage Chair + TV Console', 'Honey oak desk + brass legs + chair + floating TV credenza', '#9F7646', 1, 'set', 22000, 38000, 62000, 'Desk + chair + console', 0],
+        ['fn_rab', 'Room A — Queen Hydraulic Bed + Mattress + Nightstands', 'Navy duvet bed + mattress + 2 oak stands + fluted headboard slats', '#32496F', 1, 'set', 42000, 66000, 105000, 'Bed ₹21k–₹55k + slats/matt.', 0],
+        ['fn_rad', 'Room A — Work Table, Mustard Chair, Wardrobe & Console', 'North-window oak desk + chair + 1.88 m walnut wardrobe + TV console', '#C79429', 1, 'set', 36000, 58000, 92000, 'Wardrobe + desk + chair', 0],
+        ['fn_stb', 'Study Room B — Desk + Leather Chair + Walnut Bookshelf', '1.56 m oak desk + ergonomic leather chair + filled bookshelf', '#9F7646', 1, 'set', 20000, 34000, 58000, 'Full office suite', 0],
+        ['fn_lvs', 'TV Living — Cream Bouclé L-Sectional Sofa', '6-seat solid-frame HR-foam corner sofa + cushions', '#D6CCBC', 1, 'unit', 32000, 52000, 92000, '₹29,000–₹95,000', 0],
+        ['fn_lvt', 'TV Living — Fluted Slat Wall, Coffee Tables & Reading Nook', 'Walnut TV wall + marble/oak tables + mustard chair + bookshelf', '#442713', 1, 'set', 34000, 58000, 98000, 'Feature wall + nook', 0],
+        ['fn_sit', 'Sit-Out Patio — Teak L-Sofa, Table, Chair & Planter Box', 'All-weather outdoor wood + bouclé cushions + tea set', '#9F7646', 1, 'set', 28000, 48000, 88000, 'Outdoor lounge set', 0],
+        ['fn_fhl', 'Front Living Hall — 2-Seat Sofa, Marble Table & 2 Armchairs', 'Cream sofa + round marble table + mustard & taupe chairs', '#D6CCBC', 1, 'set', 26000, 44000, 76000, 'Compact hall seating', 0],
+      ]},
+      { cat: '8. Lighting, LED Profiles, Soft Furnishings & Smart TVs', items: [
+        ['lt_led', 'Architectural LED Aluminum Profiles + Strips + Drivers', '3000K/4000K CRI≥90 (headboards, wardrobes, kitchen, coves, TVs)', '#FFCB80', 48, 'm', 420, 680, 1150, '₹150–₹450 profile + strips/SMPS', 0],
+        ['lt_fix', 'Lamps, Island Pendants, Sconces & Arched Brass Lamp', '2 island linear pendants, 2 bath sconces, 4 bedside, 3 desk, floor lamp', '#D1A64D', 1, 'lot', 18000, 34000, 68000, 'Decorative lighting lot', 0],
+        ['sf_cur', 'Sheer Linen Curtains, Rugs, Bedding, Towels & Plants', 'Rooms A/B/C/Living/Sit-Out rugs, cushions, curtains, pots & props', '#617D66', 1, 'lot', 28000, 52000, 95000, 'Soft styling & greenery', 0],
+        ['el_tvs', '3 Smart 4K TVs (65" Living + 55" Master C + 43" Room A)', 'Samsung / LG / Sony 4K LED (OLED in Lux)', '#222831', 1, 'set (3 TVs)', 115000, 155000, 295000, '65" + 55" + 43" combo', 0],
+      ]},
+      { cat: '9. Plumbing, Electrical & Site Misc. Installation Labor', items: [
+        ['lb_plm', 'Plumbing Rough-In & Fixture Install Labor', '2 separate kitchen sinks, DW, bath tub, rain shower, vanity, smart WC', '', 1, 'lot', 28000, 42000, 62000, 'Complete bathroom + kitchen', 1],
+        ['lb_elc', 'Electrical Wiring, Switches & LED Install Labor', 'Modular switches (Legrand/Schneider), sockets, LED drivers & fixtures', '', 1, 'lot', 32000, 48000, 72000, 'Interior electrical labor', 1],
+        ['lb_crp', 'Site Supervision, Delivery, Unloading & Deep Cleaning', 'Freight, debris removal, final handover clean', '', 1, 'lot', 18000, 28000, 45000, 'Logistics & handover', 1],
+      ]},
+    ];
+
+    let activeTier = 'mid';
+    // Clone editable state
+    let state = {};
+    function resetState(tier = activeTier) {
+      activeTier = tier;
+      state = {};
+      DATA.forEach(c => c.items.forEach(it => {
+        const rate = tier === 'budget' ? it[6] : (tier === 'luxury' ? it[8] : it[7]);
+        state[it[0]] = { qty: it[4], rate };
+      }));
+    }
+    resetState('mid');
+
+    function render() {
+      const q = (document.getElementById('inp-search').value || '').toLowerCase().trim();
+      const contPct = parseFloat(document.getElementById('sel-cont').value) || 0;
+      const gstPct = parseFloat(document.getElementById('sel-gst').value) || 0;
+      const root = document.getElementById('boq-root');
+      root.innerHTML = '';
+
+      let totalMat = 0, totalLab = 0;
+      const catSums = [];
+
+      DATA.forEach(cat => {
+        let catSum = 0;
+        const rows = [];
+        cat.items.forEach(it => {
+          const [id, name, spec, hex, , unit, , , , range, isLab] = it;
+          const s = state[id];
+          const amt = s.qty * s.rate;
+          catSum += amt;
+          if (isLab) totalLab += amt; else totalMat += amt;
+          if (q && !(name + ' ' + spec + ' ' + cat.cat).toLowerCase().includes(q)) return;
+          rows.push(`
+            <tr>
+              <td>
+                <div class="item-name">
+                  ${hex ? `<span class="sw" style="background:${hex}"></span>` : ''}
+                  <span>${name}</span>
+                  ${isLab ? '<span class="pill labor">Labor</span>' : ''}
+                </div>
+                <div class="brand-tag">${spec}</div>
+                <div class="range-tag">Market ref: ${range}</div>
+              </td>
+              <td class="num"><input class="qty-in" type="number" step="any" min="0" data-id="${id}" data-f="qty" value="${s.qty}"></td>
+              <td>${unit}</td>
+              <td class="num"><input class="rate-in" type="number" step="any" min="0" data-id="${id}" data-f="rate" value="${s.rate}"></td>
+              <td class="num amt">${fmtINR(amt)}</td>
+            </tr>`);
+        });
+        catSums.push({ name: cat.cat.replace(/^\d+\.\s*/, ''), sum: catSum });
+        if (!rows.length) return;
+        const block = document.createElement('section');
+        block.className = 'cat-block';
+        block.innerHTML = `
+          <div class="cat-head">
+            <h2>${cat.cat}</h2>
+            <div class="cat-total">${fmtINR(catSum)} <span style="font-size:11px;color:#4a5c53;font-weight:600">(${fmtLakh(catSum)})</span></div>
+          </div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th style="width:48%">Item, Brand &amp; Spec</th><th class="num">Qty</th><th>Unit</th><th class="num">Unit Rate (₹)</th><th class="num">Amount (₹)</th></tr></thead>
+            <tbody>${rows.join('')}</tbody>
+          </table></div>`;
+        root.appendChild(block);
+      });
+
+      const sub = totalMat + totalLab;
+      const cont = sub * contPct;
+      const gst = (sub + cont) * gstPct;
+      const grand = sub + cont + gst;
+
+      document.getElementById('kpi-mat').textContent = fmtLakh(totalMat);
+      document.getElementById('kpi-lab').textContent = fmtLakh(totalLab);
+      document.getElementById('kpi-tax').textContent = fmtLakh(cont + gst);
+      document.getElementById('kpi-tax-sub').textContent = `${Math.round(contPct*100)}% buffer${gstPct ? ` + ${Math.round(gstPct*100)}% GST` : ' (ex. extra GST)'}`;
+      document.getElementById('kpi-grand').textContent = fmtLakh(grand);
+      document.getElementById('kpi-psf').textContent = `${fmtINR(grand / HOME_SQFT)} / sq ft (${HOME_SQFT} sq ft)`;
+
+      // Chart bars
+      const maxS = Math.max(1, ...catSums.map(c => c.sum));
+      document.getElementById('chart-bars').innerHTML = catSums.map(c => `
+        <div class="bar-row">
+          <div style="font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(c.sum/maxS*100).toFixed(1)}%"></div></div>
+          <div style="text-align:right;font-weight:750;font-variant-numeric:tabular-nums">${fmtLakh(c.sum)}</div>
+        </div>`).join('');
+
+      // Attach live edit handlers without losing focus awkwardly
+      root.querySelectorAll('input[data-id]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const id = e.target.dataset.id, f = e.target.dataset.f;
+          state[id][f] = Math.max(0, parseFloat(e.target.value) || 0);
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-tier]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tier]').forEach(b => b.classList.toggle('active', b === btn));
+        resetState(btn.dataset.tier);
+        render();
+      });
+    });
+    document.getElementById('sel-cont').addEventListener('change', render);
+    document.getElementById('sel-gst').addEventListener('change', render);
+    document.getElementById('inp-search').addEventListener('input', render);
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+    document.getElementById('btn-reset').addEventListener('click', () => { resetState(activeTier); render(); });
+    document.getElementById('btn-csv').addEventListener('click', () => {
+      const lines = ['Category,Item,Brand/Spec,Qty,Unit,Unit Rate INR,Amount INR,Type'];
+      DATA.forEach(c => c.items.forEach(it => {
+        const s = state[it[0]];
+        const esc = x => `"${String(x).replace(/"/g,'""')}"`;
+        lines.push([esc(c.cat), esc(it[1]), esc(it[2]), s.qty, esc(it[5]), s.rate, Math.round(s.qty*s.rate), it[10]?'Labor':'Material'].join(','));
+      }));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `modern_residence_cost_boq_${activeTier}.csv`;
+      a.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>

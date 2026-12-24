@@ -122,6 +122,23 @@
     .comp-cat { font-size: 9.5px; font-weight: 800; color: #5b6977; text-transform: uppercase; letter-spacing: 0.05em; margin: 10px 0 4px; }
     body.night .comp-cat { color: #d6b681; }
 
+    /* Buy Guide / Market Spec cards */
+    .buy-card {
+      padding: 8px 9px; border-radius: 9px; margin-bottom: 6px;
+      background: rgba(242,245,248,0.92); border: 1px solid rgba(25,35,45,0.08);
+    }
+    body.night .buy-card { background: rgba(42,50,65,0.82); border-color: rgba(255,255,255,0.08); }
+    .buy-top { display: flex; align-items: center; gap: 8px; }
+    .buy-meta { font-size: 9.8px; color: #465564; line-height: 1.38; margin-top: 4px; }
+    body.night .buy-meta { color: #b7c2cf; }
+    .buy-qty { font-size: 9.8px; font-weight: 700; color: #1d4a35; margin-top: 3px; }
+    body.night .buy-qty { color: #8ad6ad; }
+    .hex-btn {
+      margin-left: auto; border: 1px solid rgba(25,35,45,0.16); background: #fff; color: #1e2a35;
+      border-radius: 5px; padding: 2px 5px; font-size: 9px; font-weight: 700; cursor: pointer; font-family: ui-monospace, monospace;
+    }
+    body.night .hex-btn { background: #1e2634; color: #f0e8dc; border-color: rgba(255,255,255,0.2); }
+    .hex-btn:hover { background: #224635; color: #fff; }
     /* Swatches tab */
     .swatch-row { display: flex; align-items: center; gap: 9px; padding: 6px 0; border-bottom: 1px solid rgba(25,35,45,0.06); }
     .sw { width: 24px; height: 24px; border-radius: 7px; border: 1px solid rgba(0,0,0,0.14); flex-shrink: 0; }
@@ -201,6 +218,7 @@
       <button id="btn-labels" class="btn active">Labels</button>
       <button id="btn-dims" class="btn">Dims</button>
       <button id="btn-panel" class="btn">Menu</button>
+      <a class="btn" href="./cost.html" style="background:#9c6a24;color:#fff;border-color:#9c6a24">₹ Cost BOQ</a>
       <button id="btn-spin" class="btn">Orbit</button>
       <button id="btn-reset" class="btn">Reset</button>
     </div>
@@ -213,7 +231,7 @@
     </div>
     <div class="drawer-tabs">
       <button class="dtab active" data-tab="comps">Furniture</button>
-      <button class="dtab" data-tab="style">Colors</button>
+      <button class="dtab" data-tab="style">Buy Guide</button>
       <button class="dtab" data-tab="dl">Download</button>
     </div>
     <div id="tab-comps" class="drawer-body">
@@ -224,21 +242,45 @@
       <div id="comp-list"></div>
     </div>
     <div id="tab-style" class="drawer-body" style="display:none">
-      <div class="comp-cat" style="margin-top:2px">Paints, Wood &amp; Stone</div>
-      <div class="swatch-row"><div class="sw" style="background:#DDD6C8"></div><div class="sw-info"><div class="st">Warm Alabaster Plaster</div><div class="sd">#DDD6C8 · All interior &amp; exterior walls</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#343942"></div><div class="sw-info"><div class="st">Anthracite Slate Cap</div><div class="sd">#343942 · Wall tops &amp; TV backing</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#472914"></div><div class="sw-info"><div class="st">American Walnut</div><div class="sd">#472914 · Slats, wardrobe, vanity, doors</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#946A3A"></div><div class="sw-info"><div class="st">Honey Oak Planks</div><div class="sd">#946A3A · Bedrooms, dressing, desks, stairs</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#D1A64D"></div><div class="sw-info"><div class="st">Brushed Satin Brass</div><div class="sd">#D1A64D · Fixtures, rain shower, sconces</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#4D6354"></div><div class="sw-info"><div class="st">Eucalyptus Sage</div><div class="sd">#4D6354 · Matte shaker kitchen cabinets</div></div></div>
-      <div class="comp-cat">Floor &amp; Wall Tiles</div>
-      <div class="swatch-row"><div class="sw" style="background:#E8E6E0"></div><div class="sw-info"><div class="st">Carrara Marble (60×120 cm)</div><div class="sd">Bath dry floor, island, vanity tops</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#8A969B"></div><div class="sw-info"><div class="st">Matte Slate Wet Tile (30×30)</div><div class="sd">Bathroom D east wet room (anti-slip)</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#C8D3D6"></div><div class="sw-info"><div class="st">Ice-Sage Subway Tile</div><div class="sd">Bathroom D walls (1.85 m high)</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#B3B0A8"></div><div class="sw-info"><div class="st">Warm Grey Porcelain (60×60)</div><div class="sd">Kitchen E floor · Stone grey grout</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#D1C7B8"></div><div class="sw-info"><div class="st">Cream Limestone (60×60)</div><div class="sd">Front living, corridor &amp; stairwell</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#C6B7A3"></div><div class="sw-info"><div class="st">Sand Travertine (60×60)</div><div class="sd">Left wing TV living room</div></div></div>
-      <div class="swatch-row"><div class="sw" style="background:#636661"></div><div class="sw-info"><div class="st">Bluestone Pavers (R11)</div><div class="sd">Sit-out deck, walkway &amp; well patio</div></div></div>
+      <div class="quick-row" style="margin-bottom:6px">
+        <button id="btn-print-buy" class="btn">Print Buy List</button>
+        <button id="btn-copy-buy" class="btn">Copy All Specs</button>
+      </div>
+      <div id="buy-list-note" style="font-size:9.5px;color:#5a6774;margin-bottom:6px;line-height:1.3">Tap any hex badge to copy. Order qty includes <b>+10% cutting wastage</b> from your exact 3D model. Match exact hex at any paint or tile showroom.</div>
+
+      <div class="comp-cat" style="margin-top:4px">1. Wall Paints &amp; Cabinet Lacquers</div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#D7CEC0"></div><div class="sw-info"><div class="st">Primary Walls — Warm Alabaster</div><div class="sd">Interior Acrylic Emulsion · Matte / Eggshell</div></div><button class="hex-btn" data-hex="#D7CEC0">#D7CEC0</button></div><div class="buy-meta">Use: All interior &amp; exterior plaster walls (Rooms A/B/C, Dressing, Kitchen, Living, Hall, Stairs). 2 coats + 1 primer.</div><div class="buy-qty">Est. Paint: ~24–28 L (interior walls, 2 coats) + exterior weathercoat</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#353A43"></div><div class="sw-info"><div class="st">Accent / Trim — Anthracite Slate</div><div class="sd">Satin Enamel / Matte Accent Emulsion</div></div><button class="hex-btn" data-hex="#353A43">#353A43</button></div><div class="buy-meta">Use: TV feature wall backing, exterior coping trim, steel frames.</div><div class="buy-qty">Est. Paint: ~2–3 L</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#4D6354"></div><div class="sw-info"><div class="st">Kitchen Cabinets — Eucalyptus Sage</div><div class="sd">Matte PU / Duco Cabinet Paint (10% sheen)</div></div><button class="hex-btn" data-hex="#4D6354">#4D6354</button></div><div class="buy-meta">Use: Kitchen E lower shaker doors, tall oven tower &amp; pull-out pantry fronts. Moisture-resistant matte PU.</div></div>
+
+      <div class="comp-cat">2. Floor &amp; Wall Tiles (Exact Size + Qty + Grout)</div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#C1CBCD"></div><div class="sw-info"><div class="st">Bath D Walls — Ice-Sage Subway Tile</div><div class="sd">75×300 mm (3"×12") · Glossy Ceramic · Brick pattern</div></div><button class="hex-btn" data-hex="#C1CBCD">#C1CBCD</button></div><div class="buy-meta">Full floor-to-ceiling (2.68 m) ALL 4 walls. Grout: Soft Pewter <b>#666E72</b>, 2 mm waterproof epoxy.</div><div class="buy-qty">Order Qty (+10%): 259 sq ft (24.1 m²)</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#879398"></div><div class="sw-info"><div class="st">Bath D Wet Floor — Matte Slate Tile</div><div class="sd">300×300 mm (12"×12") · Anti-slip R11 Porcelain</div></div><button class="hex-btn" data-hex="#879398">#879398</button></div><div class="buy-meta">Use: East tub-shower wet strip. Grout: Soft Pewter <b>#666E72</b>, 3 mm waterproof epoxy.</div><div class="buy-qty">Order Qty (+10%): 25 sq ft (2.3 m²)</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#E7E5E0"></div><div class="sw-info"><div class="st">Bath D Dry Floor — Carrara Marble Look</div><div class="sd">600×1200 mm (2'×4') · Satin Porcelain · R10</div></div><button class="hex-btn" data-hex="#E7E5E0">#E7E5E0</button></div><div class="buy-meta">Use: Vanity &amp; toilet dry zone. Grout: Warm White <b>#E5E2DA</b>, 2 mm epoxy.</div><div class="buy-qty">Order Qty (+10%): 54 sq ft (5.0 m²)</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#87592D"></div><div class="sw-info"><div class="st">Bedrooms &amp; Study — Honey Oak Planks</div><div class="sd">180×1220 mm · Engineered Wood / SPC · Matte</div></div><button class="hex-btn" data-hex="#87592D">#87592D</button></div><div class="buy-meta">Use: Room A, Study B, Master Bed C, Dressing Area, stair treads. Tight lock seam + acoustic underlay.</div><div class="buy-qty">Order Qty (+10%): 562 sq ft (52.2 m²) + stairs</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#ACA9A2"></div><div class="sw-info"><div class="st">Kitchen E Floor — Warm Grey Porcelain</div><div class="sd">600×600 mm (2'×2') · Matte Vitrified · R10</div></div><button class="hex-btn" data-hex="#ACA9A2">#ACA9A2</button></div><div class="buy-meta">Stain-proof matte vitrified. Grout: Stone Grey <b>#615F5A</b>, 2–3 mm epoxy.</div><div class="buy-qty">Order Qty (+10%): 200 sq ft (18.6 m²)</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#C8BEAE"></div><div class="sw-info"><div class="st">Hall, Corridor &amp; Stairs — Cream Limestone</div><div class="sd">600×600 mm (2'×2') · Satin Porcelain · R10</div></div><button class="hex-btn" data-hex="#C8BEAE">#C8BEAE</button></div><div class="buy-meta">Use: Front Living Hall, central corridor, stair floor. Grout: Warm Taupe <b>#7A7366</b>, 2–3 mm.</div><div class="buy-qty">Order Qty (+10%): 371 sq ft (34.4 m²)</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#BDAE9A"></div><div class="sw-info"><div class="st">TV Living Floor — Sand Travertine</div><div class="sd">600×600 mm (2'×2') · Matte Vitrified · R10</div></div><button class="hex-btn" data-hex="#BDAE9A">#BDAE9A</button></div><div class="buy-meta">Use: Left-wing TV Living room. Grout: Sand <b>#756B5E</b>, 2 mm.</div><div class="buy-qty">Order Qty (+10%): 272 sq ft (25.3 m²)</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#5E605B"></div><div class="sw-info"><div class="st">Outdoor &amp; Sit-Out — Bluestone Pavers</div><div class="sd">300×600 mm · Exterior Textured Slate · R11</div></div><button class="hex-btn" data-hex="#5E605B">#5E605B</button></div><div class="buy-meta">Use: Sit-Out deck, passage, entry walkway &amp; well patio. Grout: Charcoal <b>#333330</b>, 5 mm weatherproof.</div><div class="buy-qty">Order Qty (+10%): 634 sq ft (58.9 m²)</div></div>
+
+      <div class="comp-cat">3. Countertops, Wood, Stone &amp; Metals</div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#E7E5E0"></div><div class="sw-info"><div class="st">Countertops — Carrara White Marble / Quartz</div><div class="sd">20 mm slab · Honed / Polished stain-sealed</div></div><button class="hex-btn" data-hex="#E7E5E0">#E7E5E0</button></div><div class="buy-meta">Use: Kitchen E counters + waterfall island, Bath D 42" vanity top, Dressing makeup shelf, coffee tables. (Quartz recommended for zero-stain kitchen!)</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#442713"></div><div class="sw-info"><div class="st">Dark Wood — American Walnut Veneer</div><div class="sd">Matte PU clear coat (natural open grain)</div></div><button class="hex-btn" data-hex="#442713">#442713</button></div><div class="buy-meta">Use: Fluted headboard slats (Rooms A &amp; C), TV slat wall, wardrobes, Bath D vanity &amp; linen tower, doors, island base.</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#9F7646"></div><div class="sw-info"><div class="st">Light Wood — Natural Honey Oak Veneer</div><div class="sd">Matte PU / oil finish</div></div><button class="hex-btn" data-hex="#9F7646">#9F7646</button></div><div class="buy-meta">Use: Kitchen upper cabinets, work desks (A/B/C), TV consoles, nightstands, shower bench, bath caddy, teak-tone patio sofa frames.</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#D1A64D"></div><div class="sw-info"><div class="st">Primary Metal — Brushed Satin Brass</div><div class="sd">PVD Brushed Brass (corrosion-resistant)</div></div><button class="hex-btn" data-hex="#D1A64D">#D1A64D</button></div><div class="buy-meta">Use: Bath faucets, rain shower, drains, cabinet pulls, mirror frames, sconces, desk legs &amp; door handles.</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#231E1A"></div><div class="sw-info"><div class="st">Secondary Metal — Matte Black / Bronze</div><div class="sd">Powder-coated aluminum / mild steel</div></div><button class="hex-btn" data-hex="#231E1A">#231E1A</button></div><div class="buy-meta">Use: Window frames, stair balusters, glass wardrobe frame, shower screen &amp; sliding spa door tracks.</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#675E52"></div><div class="sw-info"><div class="st">Well Stone — Weathered Natural Masonry</div><div class="sd">Coursed rustic stone · Matte sealer</div></div><button class="hex-btn" data-hex="#675E52">#675E52</button></div><div class="buy-meta">Use: Exterior well wall cladding (recessed dark mortar #36332E) + concrete coping top #97928B.</div></div>
+
+      <div class="comp-cat">4. Fabric, Upholstery &amp; Rugs</div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#D6CCBC"></div><div class="sw-info"><div class="st">Sofas &amp; Sheets — Cream Bouclé / Linen</div><div class="sd">Stain-guard performance weave</div></div><button class="hex-btn" data-hex="#D6CCBC">#D6CCBC</button></div><div class="buy-meta">TV Living sectional, Front Living sofa, Sit-Out cushions, sheer window curtains, towels.</div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#32496F"></div><div class="sw-info"><div class="st">Room A Accent — Deep Navy</div><div class="sd">Cotton-linen duvet + throw pillows</div></div><button class="hex-btn" data-hex="#32496F">#32496F</button></div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#736458"></div><div class="sw-info"><div class="st">Master C / Chairs — Warm Taupe</div><div class="sd">Matte velvet / performance linen</div></div><button class="hex-btn" data-hex="#736458">#736458</button></div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#617D66"></div><div class="sw-info"><div class="st">Rugs &amp; Chairs — Soft Sage Green</div><div class="sd">Flat-weave wool/jute blend rugs + chairs</div></div><button class="hex-btn" data-hex="#617D66">#617D66</button></div></div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#C79429"></div><div class="sw-info"><div class="st">Pop Accents — Mustard Ochre &amp; Terracotta</div><div class="sd">Room A desk chair, stools, cushions (#B85738)</div></div><button class="hex-btn" data-hex="#C79429">#C79429</button></div></div>
+
+      <div class="comp-cat">5. Lighting &amp; Fixtures Checklist</div>
+      <div class="buy-card"><div class="buy-top"><div class="sw" style="background:#FFCB80"></div><div class="sw-info"><div class="st">LED Color Temperatures (CRI ≥ 90)</div><div class="sd">Warm 3000K · Neutral 3500–4000K</div></div></div><div class="buy-meta">• <b>3000K Warm:</b> Bedrooms, headboards, wardrobe strips, TV backlight, living cove, patio sconces, pendant over island.<br>• <b>3500–4000K Neutral:</b> Bath D vanity mirror &amp; Dressing mirror (accurate skin tone).<br>• <b>4000K Task:</b> Kitchen under-cabinet strips over both sinks &amp; cooktop.</div></div>
+      <div class="buy-card"><div class="buy-meta"><b>Key Plumbing/Appliances to Buy:</b><br>• Kitchen E: 2 separate brushed stainless undermount sinks (24"×17" west + 21"×16.5" east) + 2 chrome gooseneck faucets + 18" SS dishwasher + 30" 4-burner cooktop + 34" chimney hood + 31" French-door fridge + built-in double oven/microwave.<br>• Bath D: 60"×30" alcove tub-shower combo + 1/2 glass screen (32" wide) + PVD brass rain/hand shower + 42" floating walnut vanity + wall-hung smart toilet.</div></div>
     </div>
     <div id="tab-dl" class="drawer-body" style="display:none">
       <div class="comp-cat" style="margin-top:2px">Share &amp; Download Assets (v14)</div>
@@ -473,7 +515,7 @@
       mastereye:  { pos: [ 3.65, 2.05, -0.15], tgt: [ 5.45, 1.05, -1.65] },
       roomaeye:   { pos: [ 0.45, 2.05, -0.35], tgt: [-1.05, 1.05, -1.85] },
       batheye:    { pos: [ 4.65, 2.00,  2.15], tgt: [ 6.25, 0.95,  2.60] },
-      kitcheneye: { pos: [ 1.65, 2.15, -3.55], tgt: [ 5.25, 1.05, -4.40] },
+      kitcheneye: { pos: [ 2.05, 3.05, -2.95], tgt: [ 4.35, 1.05, -4.85] },
       masterdesk: { pos: [ 4.55, 2.25, -0.85], tgt: [ 2.75, 0.95, -0.90] },
       closet:     { pos: [ 3.35, 3.85,  0.65], tgt: [ 3.35, 1.05,  3.05] },
       livingeye:  { pos: [-5.35, 2.15,  4.45], tgt: [-5.15, 1.25,  0.55] },
@@ -768,6 +810,27 @@
           document.getElementById('tab-' + id).style.display = (t.dataset.tab === id) ? 'block' : 'none';
         });
       });
+    });
+    document.querySelectorAll('.hex-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(btn.dataset.hex);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = orig, 900);
+      });
+    });
+    document.getElementById('btn-print-buy').addEventListener('click', () => {
+      const txt = Array.from(document.querySelectorAll('#tab-style .buy-card')).map(c => c.innerText.replace(/\n+/g, ' | ')).join('\n\n');
+      const win = window.open('', '_blank');
+      if (win) {
+        win.document.write(`<html><head><title>Home Market Buy Guide</title><style>body{font-family:system-ui,sans-serif;padding:24px;line-height:1.5;max-width:860px;margin:auto}pre{white-space:pre-wrap;font-family:inherit;font-size:13px}</style></head><body><h1>Modern Residence — Complete Market Buy Guide</h1><p>Single Master 3D Plan: https://akash-modi104.github.io/3d-floorplan-viewer/</p><hr><pre>${txt}</pre></body></html>`);
+        win.document.close(); win.print();
+      }
+    });
+    document.getElementById('btn-copy-buy').addEventListener('click', (e) => {
+      const txt = 'MODERN RESIDENCE — MARKET BUY GUIDE\n' + Array.from(document.querySelectorAll('#tab-style .buy-card')).map(c => '• ' + c.innerText.replace(/\n+/g, ' — ')).join('\n');
+      navigator.clipboard?.writeText(txt);
+      const b = e.currentTarget; b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy All Specs', 1200);
     });
     document.getElementById('btn-show-all').addEventListener('click', () => {
       Object.values(compNodes).forEach(n => n.visible = true);
