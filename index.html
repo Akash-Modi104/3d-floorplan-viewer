@@ -229,6 +229,7 @@
     <button class="btn" data-view="suite">Master Suite</button>
     <button class="btn" data-view="masterdesk">Master Desk</button>
     <button class="btn" data-view="bath">Bathroom Tub</button>
+    <button class="btn" data-view="sinks">Sinks Detail</button>
     <button class="btn" data-view="closet">Cupboard</button>
     <button class="btn" data-view="kitchen">Kitchen Island</button>
     <button class="btn" data-view="study">Work Desk</button>
@@ -294,6 +295,7 @@
       suite:      { pos: [ 2.8, 10.8,  2.4], tgt: [ 4.2, 0.7,  0.0] },
       masterdesk: { pos: [ 4.4,  6.2, -3.6], tgt: [ 5.2, 0.9,  0.5] },
       bath:       { pos: [ 4.2,  6.8,  2.4], tgt: [ 4.6, 0.5,  1.2] },
+      sinks:      { pos: [ 5.0,  3.6,  1.6], tgt: [ 5.1, 1.35, 3.2] },
       closet:     { pos: [ 3.2,  5.6, -1.2], tgt: [ 3.4, 1.0,  3.1] },
       kitchen:    { pos: [ 5.8,  7.2, -9.2], tgt: [ 3.8, 1.0, -4.0] },
       study:      { pos: [-0.2,  6.2, -0.4], tgt: [-0.6, 0.8,  2.7] },
@@ -403,13 +405,13 @@
       ]],
       ['Bedrooms, Stairs & Well', [
         'Study_B_Desk_Setup', 'Room_A_Bedroom_Set',
-        'Staircase_U_Shape', 'Stone_Well', 'Passage_Door_Assembly',
+        'Staircase_U_Shape', 'Stone_Well', 'Passage_Door_Assembly', 'Interior_Doors_All',
       ]],
       ['Architecture & Site', [
         'Architecture_Walls_Openings', 'Architecture_Site_Floors', 'Landscaping_Plants',
       ]],
     ];
-    const ARCH_KEEP = new Set(['Architecture_Walls_Openings', 'Architecture_Site_Floors', 'Passage_Door_Assembly', 'Staircase_U_Shape', 'Stone_Well']);
+    const ARCH_KEEP = new Set(['Architecture_Walls_Openings', 'Architecture_Site_Floors', 'Passage_Door_Assembly', 'Interior_Doors_All', 'Staircase_U_Shape', 'Stone_Well']);
     const compNodes = {};
 
     const loader = new GLTFLoader();
