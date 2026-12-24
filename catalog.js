@@ -508,7 +508,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'kitchen_island', title: 'Kitchen Waterfall Dining Island', subtitle: 'Carrara/Calacatta Quartz + Walnut Base + Styling',
     room: 'Kitchen E', roomDims: "18' 5\" × 9' 8\"", category: 'Kitchen Cabinetry', view: 'kitcheneye',
-    prefixes: ['KE_Isl','KE_Runner','KE_Bowl','KE_Cit_','KE_Plate_','KE_Glass_'],
+    prefixes: ['KE_Isl','KE_Runner','KE_Bowl','KE_Cit_','KE_Plate_','KE_Glass_','KE_Pend'],
     boqIds: ['kt_qtz','kt_acc'],
     elevationNote: '90 cm counter height with 30 cm (12") seating overhang',
     materialSpec: '20 mm KalingaStone/AGL quartz slab (mitered waterfall edges) over walnut-veneered HDHMR base',
@@ -628,7 +628,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'kitchen_cabinets', title: 'Two-Tone Modular Kitchen Cabinets & Uppers', subtitle: 'Sage Matte PU Lowers + Rift Oak Uppers + Full-Height Pantry',
     room: 'Kitchen E', roomDims: "18' 5\" × 9' 8\"", category: 'Kitchen Cabinetry', view: 'kitcheneye',
-    prefixes: ['KE_Cab','KE_Top','KE_UCab','KE_UPull','KE_PullN','KE_Pant'],
+    prefixes: ['KE_Cab','KE_Top','KE_UCab','KE_UPull','KE_PullN','KE_Pant','KE_Backsplash','KE_Outlet'],
     boqIds: ['kt_cab','kt_qtz'],
     elevationNote: 'Base 90 cm · 15" deep oak uppers · 4000K under-cabinet LED strip',
     materialSpec: '18 mm HDHMR carcass, matte PU sage doors, oak-veneered uppers, Hettich/Hafele soft-close channels',
@@ -737,7 +737,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'dressing_wardrobe', title: 'Smoked-Glass Illuminated Wardrobe', subtitle: 'Walnut Carcass + Slim Bronze Glass Doors + Internal LEDs',
     room: 'Dressing Area', roomDims: "6' 2\" × 8' 5\"", category: 'Storage / Millwork', view: 'closet',
-    prefixes: ['DR_Ward','DR_WFrm','DR_WGls','DR_WHand','DR_WLED','DR_WSh','DR_Garm','DR_Rod','DR_Stack'],
+    prefixes: ['DR_Ward','DR_WFrm','DR_WGls','DR_WHand','DR_WLED','DR_WSh','DR_Garm','DR_Rod','DR_Stack','DR_Drawer','DR_DrawPull','DR_Mid','DR_Display','DR_Trouser'],
     boqIds: ['dr_wrd','lt_led'],
     elevationNote: 'Floor-to-ceiling built-in run with low plinth & reachable hanging rail',
     materialSpec: '18 mm BWP ply + walnut/oak laminate interior, slim dark bronze aluminum frames, smoked toughened glass, hardwired warm LED strips',
@@ -769,7 +769,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'master_bed', title: 'Master King Bed & Fluted Headboard Wall', subtitle: 'King Hydraulic Bed + 11 Walnut Slats + 2 Oak Nightstands + Art',
     room: 'Master Bed C', roomDims: "14' 5\" × 12' 0\"", category: 'Bedroom Furniture', view: 'mastereye',
-    prefixes: ['RC_Bed','RC_Hb','RC_AcPil','RC_Art','RC_NSPull'],
+    prefixes: ['RC_Bed','RC_Hb','RC_AcPil','RC_Art','RC_NSPull','RC_NSDraw'],
     boqIds: ['fn_mcb','fn_mhd','lt_led'],
     elevationNote: 'Centered on North wall; floating LED cove & dual bedside sconces',
     materialSpec: 'Sheesham/engineered hydraulic bed, ortho mattress, taupe/cream linen, 11 fluted walnut slats + framed canvas',
@@ -784,7 +784,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'master_tv', title: 'Master 55" TV & Floating Media Console', subtitle: 'Eye-Level 4K TV + Oak Floating Credenza + Bias Backlight',
     room: 'Master Bed C', roomDims: "14' 5\" × 12' 0\"", category: 'Electronics & Millwork', view: 'mastereye',
-    prefixes: ['RC_TV','RC_Console','RC_ConPull','RC_NS','RC_BookN','RC_VaseN'],
+    prefixes: ['RC_TV','RC_Console','RC_ConPull','RC_NS','RC_BookN','RC_VaseN','RC_CableRace'],
     boqIds: ['el_tvs','fn_mdk'],
     elevationNote: 'Wall-mounted center aligned to reclined eye height opposite bed',
     materialSpec: '55" 4K LED/OLED panel, honey oak floating credenza w/ brass pulls, concealed wire raceway + 3000K bias glow',
@@ -816,7 +816,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'rooma_bed', title: 'Room A Queen Bed & Fluted Headboard', subtitle: 'Navy Linen Queen Bed + Oak Nightstands + Art + Wardrobe',
     room: 'Room A', roomDims: "11' 5\" × 14' 10\"", category: 'Bedroom Furniture', view: 'roomaeye',
-    prefixes: ['RA_Bed','RA_Hb','RA_AcPil','RA_Art','RA_NSPull','RA_Ward','RA_WPull'],
+    prefixes: ['RA_Bed','RA_Hb','RA_AcPil','RA_Art','RA_NSPull','RA_NSDraw','RA_Ward','RA_WPull'],
     boqIds: ['fn_rab','fn_rad'],
     elevationNote: 'Centered facing opposite TV console; tall walnut wardrobe on side wall',
     materialSpec: 'Hydraulic queen bed, deep navy cotton-linen duvet, fluted walnut headboard slats, 1.88 m walnut wardrobe',
@@ -831,7 +831,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'rooma_desk', title: 'Room A Work Table, Chair & TV Console', subtitle: 'North-Window Oak Desk + Mustard Chair + 43" Smart TV',
     room: 'Room A', roomDims: "11' 5\" × 14' 10\"", category: 'Workstation & TV', view: 'roomaeye',
-    prefixes: ['RA_WChair','RA_WDr','RA_WKeyb','RA_WLamp','RA_WLap','RA_WLeg','RA_WMon','RA_WMouse','RA_WMug','RA_WorkTop','RA_WPenCup','RA_WSuc','RA_TV','RA_Console','RA_ConPull','RA_NS'],
+    prefixes: ['RA_WChair','RA_WDr','RA_WKeyb','RA_WLamp','RA_WLap','RA_WLeg','RA_WMon','RA_WMouse','RA_WMug','RA_WorkTop','RA_WPenCup','RA_WSuc','RA_TV','RA_Console','RA_ConPull','RA_NS','RA_CableRace'],
     boqIds: ['fn_rad','el_tvs'],
     elevationNote: '75 cm work desk beside north window + floating TV credenza opposite bed',
     materialSpec: 'Honey oak veneer desk, mustard upholstered chair, 43" 4K smart TV, oak console w/ brass pulls',
@@ -1133,7 +1133,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'curtains_rugs', title: 'Sheer Linen Curtains & Accent Rugs', subtitle: 'Full-Height Floor-Skimming Drapes + Flatweave Area Rugs',
     room: 'Master C / Room A / Dressing', roomDims: 'Soft furnishings', category: 'Soft Furnishings', view: 'mastereye',
-    prefixes: ['RC_Curt_','RA_Curt_','DR_Rug'],
+    prefixes: ['RC_Curt','RC_Pel','RA_Curt','RA_Pel','DR_Rug'],
     boqIds: ['sf_cur'],
     elevationNote: 'Hung high near ceiling track to elongate room height',
     materialSpec: 'Unbleached cotton-linen sheer + blackout liner, wool-jute woven rugs',

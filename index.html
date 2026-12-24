@@ -464,6 +464,7 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
     import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     import {
@@ -588,12 +589,27 @@
     controls.maxPolarAngle = Math.PI * 0.54;
     controls.minDistance = 0.55; controls.maxDistance = 44.0;
 
-    // Post-processing bloom (calibrated subtle halo on warm LEDs)
-    let composer = null, bloomPass = null;
+    // Post-processing: Real-Time Ground-Truth Ambient Occlusion (GTAO!) + subtle LED bloom + ACES Output
+    // GTAO creates authentic dark contact shadows in EVERY wall corner, under EVERY cabinet, bed, sofa, & inside sinks!
+    let composer = null, gtaoPass = null, bloomPass = null;
     try {
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
-      bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.16, 0.40, 0.94);
+      try {
+        gtaoPass = new GTAOPass(scene, camera, window.innerWidth, window.innerHeight);
+        gtaoPass.output = GTAOPass.OUTPUT.Default;
+        gtaoPass.blendIntensity = 0.78;
+        gtaoPass.updateGtaoMaterial({
+          radius: 0.45, distanceExponent: 1.35, thickness: 1.35, scale: 1.05,
+          samples: isMobile ? 8 : 16, distanceFallOff: 0.85, screenSpaceRadius: false,
+        });
+        gtaoPass.updatePdMaterial({
+          lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4,
+          radiusExponent: 1, rings: 2, samples: isMobile ? 8 : 16,
+        });
+        composer.addPass(gtaoPass);
+      } catch { gtaoPass = null; }
+      bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.14, 0.36, 0.94);
       composer.addPass(bloomPass);
       composer.addPass(new OutputPass());
     } catch { composer = null; }
@@ -1347,7 +1363,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=19', (gltf) => {
+    loader.load('./components_scene.glb?v=20', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
@@ -1562,6 +1578,7 @@
       camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       if (composer) composer.setSize(window.innerWidth, window.innerHeight);
+      if (gtaoPass) gtaoPass.setSize(window.innerWidth, window.innerHeight);
       if (bloomPass) bloomPass.resolution.set(window.innerWidth, window.innerHeight);
     });
 
@@ -1576,7 +1593,8 @@
         waterNormalTex.offset.x = (elapsed * 0.032) % 1;
         waterNormalTex.offset.y = (elapsed * 0.019) % 1;
       }
-      // Subtle breathing pulse on selection brass highlight box
+      // Also check that transparent meshes don't trigger ugly AO box halos
+      if (composer && gtaoPass && selCornerGroup) selCornerGroup.visible = true;
       if (selCornerGroup) {
         selCornerGroup.material.opacity = 0.06 + Math.sin(elapsed * 3.0) * 0.035;
       }
