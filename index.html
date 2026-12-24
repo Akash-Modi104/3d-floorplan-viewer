@@ -257,13 +257,13 @@
   <div id="hud-bottom" class="glass">
     <button class="btn active" data-view="hero">Hero</button>
     <button class="btn" data-view="top">Top Plan</button>
-    <button class="btn" data-view="mastereye">Master Eye</button>
-    <button class="btn" data-view="suite">Master Suite</button>
-    <button class="btn" data-view="batheye">Dressing→Bath</button>
+    <button class="btn" data-view="mastereye">Master Bed</button>
+    <button class="btn" data-view="roomaeye">Room A</button>
+    <button class="btn" data-view="batheye">Bath D</button>
+    <button class="btn" data-view="kitcheneye">Kitchen E</button>
     <button class="btn" data-view="masterdesk">Master Desk</button>
-    <button class="btn" data-view="sinks">Sinks Detail</button>
-    <button class="btn" data-view="kitcheneye">Kitchen Eye</button>
-    <button class="btn" data-view="livingeye">Living Eye</button>
+    <button class="btn" data-view="closet">Dressing</button>
+    <button class="btn" data-view="livingeye">TV Living</button>
     <button class="btn" data-view="study">Study B</button>
     <button class="btn" data-view="sitout">Sit-Out</button>
     <button class="btn" data-view="well">Stone Well</button>
@@ -385,16 +385,16 @@
 
     // Warm 3000K interior point lights placed inside exact rooms of the 2D floor plan (glTF Y-up)
     const ROOM_LIGHTS_DEF = [
-      { pos: [ 4.75, 2.15, -0.82], dist: 6.8, base: 5.5 }, // Master Bedroom C
-      { pos: [ 5.55, 1.50, -0.82], dist: 3.8, base: 3.8 }, // Master Headboard LED wash
-      { pos: [ 3.38, 2.05,  2.29], dist: 5.0, base: 5.0 }, // Walk-In Dressing Area
-      { pos: [ 5.45, 2.05,  2.29], dist: 5.2, base: 5.2 }, // Spa Bathroom D
-      { pos: [ 4.28, 2.25, -4.12], dist: 7.4, base: 5.8 }, // Kitchen E Dining Island
-      { pos: [-5.27, 2.15,  1.82], dist: 8.0, base: 6.0 }, // TV Living Room
-      { pos: [-0.78, 1.95,  5.00], dist: 5.6, base: 3.6 }, // Sit-Out Patio
-      { pos: [ 2.32, 2.20,  5.09], dist: 6.0, base: 4.0 }, // Front Living Hall
-      { pos: [-0.67, 2.05,  2.29], dist: 5.4, base: 3.8 }, // Study Room B
-      { pos: [-0.53, 2.10, -1.25], dist: 6.4, base: 4.2 }, // Bedroom A
+      { pos: [ 5.35, 2.25, -1.00], dist: 6.8, base: 4.4 }, // Master Bedroom C
+      { pos: [ 5.35, 1.55, -2.00], dist: 3.6, base: 2.8 }, // Master North Headboard LED wash
+      { pos: [ 3.38, 2.05,  2.29], dist: 4.6, base: 2.9 }, // Walk-In Dressing Area
+      { pos: [ 5.55, 2.05,  2.29], dist: 4.8, base: 2.8 }, // Spa Bathroom D (balanced — zero washout!)
+      { pos: [ 4.28, 2.25, -4.12], dist: 7.4, base: 4.6 }, // Kitchen E Island + Full Appliances
+      { pos: [-5.27, 2.15,  1.82], dist: 8.0, base: 4.8 }, // TV Living Room
+      { pos: [-0.78, 1.95,  5.00], dist: 5.6, base: 3.2 }, // Sit-Out Patio
+      { pos: [ 2.32, 2.20,  5.09], dist: 6.0, base: 3.4 }, // Front Living Hall
+      { pos: [-0.67, 2.05,  2.29], dist: 5.4, base: 3.2 }, // Study Room B
+      { pos: [-0.53, 2.15, -1.55], dist: 6.4, base: 4.0 }, // Second Bedroom (Room A)
     ];
     const roomLights = ROOM_LIGHTS_DEF.map(d => {
       const pl = new THREE.PointLight(0xffcb88, d.base, d.dist, 1.65);
@@ -424,10 +424,10 @@
       },
       night: {
         top: '#0c1424', horizon: '#24324d', bottom: '#111622', fog: '#1c263b',
-        ground: '#1b2230', hemiTop: 0x455b8a, hemiBot: 0x1b1f29, hemiInt: 0.26,
+        ground: '#1b2230', hemiTop: 0x4b6396, hemiBot: 0x1b1f29, hemiInt: 0.30,
         sunCol: 0x8fb0eb, sunInt: 0.35, sunPos: [-12, 18, -10],
-        fillCol: 0x3b4d70, fillInt: 0.22, envInt: 0.18, exposure: 1.12,
-        roomScale: 1.85, glowEm: 3.45, tvEm: 1.55, bloom: 0.48, thresh: 0.72, night: true,
+        fillCol: 0x3b4d70, fillInt: 0.24, envInt: 0.22, exposure: 1.00,
+        roomScale: 1.15, glowEm: 2.10, tvEm: 1.10, bloom: 0.20, thresh: 0.90, night: true,
       },
     };
 
@@ -463,20 +463,20 @@
     }
     applyMood('warm');
 
-    // Camera presets including true inside-room eye-level views (glTF Y-up)
+    // Camera presets verified against v15 glTF Y-up geometry (ZERO wall obstructions!)
     const VIEWS = {
       hero:       { pos: [ 8.8, 12.2, 16.5], tgt: [ 0.0, 0.9,  0.2] },
       top:        { pos: [ 0.0, 23.6,  0.4], tgt: [ 0.0, 0.5,  0.0] },
-      mastereye:  { pos: [ 3.15, 1.85,  0.15], tgt: [ 5.55, 1.15, -1.05] },
-      suite:      { pos: [ 2.8, 10.2,  2.4], tgt: [ 4.2, 0.7,  0.0] },
-      batheye:    { pos: [ 2.95, 1.85,  2.35], tgt: [ 5.75, 1.10,  2.25] },
-      masterdesk: { pos: [ 4.35, 3.2, -1.65], tgt: [ 5.35, 0.95,  0.55] },
-      sinks:      { pos: [ 5.0,  3.1,  1.45], tgt: [ 5.15, 1.25, 3.15] },
-      kitcheneye: { pos: [ 2.45, 2.15, -2.55], tgt: [ 5.15, 1.10, -4.55] },
-      livingeye:  { pos: [-5.35, 2.10,  4.45], tgt: [-5.15, 1.25,  0.55] },
-      study:      { pos: [-0.25, 4.9,  0.05], tgt: [-0.67, 0.85, 2.55] },
-      sitout:     { pos: [-2.6,  4.4,  9.4], tgt: [-0.3, 0.9,  4.9] },
-      well:       { pos: [-9.2,  7.4,-11.8], tgt: [-1.4, 0.9, -2.8] },
+      mastereye:  { pos: [ 3.65, 2.05, -0.15], tgt: [ 5.45, 1.05, -1.65] },
+      roomaeye:   { pos: [ 0.45, 2.05, -0.35], tgt: [-1.05, 1.05, -1.85] },
+      batheye:    { pos: [ 3.25, 2.15,  2.30], tgt: [ 5.85, 0.95,  2.55] },
+      kitcheneye: { pos: [ 1.65, 2.15, -3.55], tgt: [ 5.25, 1.05, -4.40] },
+      masterdesk: { pos: [ 4.55, 2.25, -0.85], tgt: [ 2.75, 0.95, -0.90] },
+      closet:     { pos: [ 3.35, 3.85,  0.65], tgt: [ 3.35, 1.05,  3.05] },
+      livingeye:  { pos: [-5.35, 2.15,  4.45], tgt: [-5.15, 1.25,  0.55] },
+      study:      { pos: [-0.25, 4.90,  0.05], tgt: [-0.67, 0.85,  2.55] },
+      sitout:     { pos: [-2.60, 4.40,  9.40], tgt: [-0.30, 0.90,  4.90] },
+      well:       { pos: [-9.20, 7.40,-11.80], tgt: [-1.40, 0.90, -2.80] },
     };
 
     let tween = null;
@@ -644,7 +644,7 @@
     const COMP_CATS = [
       ['Master Suite', [
         'Master_King_Bed', 'Master_Work_Desk_Setup', 'Master_TV_Console',
-        'Dressing_Glass_Wardrobe', 'Dressing_Jewelry_Island', 'Dressing_Vanity_Mirror',
+        'Dressing_Glass_Wardrobe', 'Dressing_Vanity_Mirror',
         'Bath_Double_Vanity', 'Bath_Soaking_Tub', 'Bath_Rain_Shower', 'Bath_Smart_Toilet',
       ]],
       ['Living, Kitchen & Sit-Out', [
