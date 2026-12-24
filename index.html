@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>Modern Residence — Interactive 3D Floor Plan</title>
+  <title>Modern Residence — Realistic 3D Floor Plan</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #dce3eb; color: #19212b;
+      background: #cfd9e4; color: #19212b;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -22,10 +22,16 @@
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(25,35,45,0.14);
       border-radius: 9px; padding: 3px 8px;
-      box-shadow: 0 3px 12px rgba(15,25,35,0.12);
+      box-shadow: 0 3px 12px rgba(15,25,35,0.14);
       text-align: center; white-space: nowrap;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, background 0.25s ease, color 0.25s ease;
     }
+    body.night .room-label {
+      background: rgba(20,26,36,0.78);
+      border-color: rgba(255,220,170,0.22);
+    }
+    body.night .room-label .rn { color: #f6efe4; }
+    body.night .room-label .rd { color: #c8b89f; }
     .room-label .rn { font-size: 10.5px; font-weight: 700; color: #18222d; line-height: 1.2; }
     .room-label .rd { font-size: 9px; font-weight: 600; color: #4b5c6b; line-height: 1.15; }
     .dim-label {
@@ -44,25 +50,39 @@
     }
     .glass {
       pointer-events: auto;
-      background: rgba(255,255,255,0.86); backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.84); backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(25,35,45,0.11);
-      border-radius: 13px; box-shadow: 0 6px 22px rgba(15,25,35,0.11);
+      border: 1px solid rgba(25,35,45,0.12);
+      border-radius: 13px; box-shadow: 0 6px 24px rgba(15,25,35,0.13);
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
+    body.night .glass {
+      background: rgba(18,23,33,0.78);
+      border-color: rgba(255,222,175,0.16);
+      color: #f3ece2;
+    }
+    body.night .brand p { color: #b8c0cb; }
     .brand { padding: 8px 13px; }
     .brand h1 { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
     .brand p { font-size: 10.5px; color: #52606e; margin-top: 1px; }
 
     .toolbar { display: flex; gap: 5px; padding: 5px; flex-wrap: wrap; align-items: center; }
+    .sep { width: 1px; height: 18px; background: rgba(25,35,45,0.14); margin: 0 2px; }
+    body.night .sep { background: rgba(255,255,255,0.16); }
     .btn {
       pointer-events: auto; cursor: pointer;
       border: 1px solid rgba(25,35,45,0.10);
       background: rgba(255,255,255,0.92); color: #1b242e;
-      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 650;
-      transition: all 0.15s ease; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 650;
+      transition: all 0.15s ease; white-space: nowrap; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    body.night .btn {
+      background: rgba(34,42,56,0.92); color: #ede5d8; border-color: rgba(255,225,180,0.14);
     }
     .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; }
     .btn.active { background: #224635; color: #fff; border-color: #224635; }
+    .btn.mood.active { background: #9c6a24; color: #fff; border-color: #b47c2d; }
 
     /* Side Collapsible Drawer (Components / Styling / Downloads) */
     #side-drawer {
@@ -80,6 +100,7 @@
       flex: 1; text-align: center; padding: 6px 4px; border-radius: 7px; font-size: 11px; font-weight: 650;
       cursor: pointer; border: none; background: transparent; color: #4a5968;
     }
+    body.night .dtab { color: #c0cad4; }
     .dtab.active { background: #224635; color: #fff; }
     .drawer-body { flex: 1; overflow-y: auto; padding: 10px 12px; font-size: 12px; }
     .quick-row { display: flex; gap: 6px; margin-bottom: 8px; }
@@ -90,16 +111,20 @@
       background: rgba(242,245,248,0.85); border: 1px solid rgba(25,35,45,0.06);
       cursor: pointer;
     }
+    body.night .comp-item { background: rgba(42,50,65,0.75); border-color: rgba(255,255,255,0.06); }
     .comp-item:hover { background: #e8eef4; }
+    body.night .comp-item:hover { background: rgba(60,72,92,0.85); }
     .comp-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; font-size: 11.5px; flex: 1; }
     .comp-item input { accent-color: #224635; width: 14px; height: 14px; }
     .comp-cat { font-size: 9.5px; font-weight: 800; color: #5b6977; text-transform: uppercase; letter-spacing: 0.05em; margin: 10px 0 4px; }
+    body.night .comp-cat { color: #d6b681; }
 
     /* Swatches tab */
     .swatch-row { display: flex; align-items: center; gap: 9px; padding: 6px 0; border-bottom: 1px solid rgba(25,35,45,0.06); }
     .sw { width: 24px; height: 24px; border-radius: 7px; border: 1px solid rgba(0,0,0,0.14); flex-shrink: 0; }
     .sw-info .st { font-size: 11.5px; font-weight: 700; }
     .sw-info .sd { font-size: 10px; color: #5a6774; }
+    body.night .sw-info .sd { color: #a9b4c2; }
 
     /* Download tab */
     .dl-card {
@@ -107,10 +132,12 @@
       background: rgba(242,245,248,0.9); border: 1px solid rgba(25,35,45,0.09);
       text-decoration: none; color: #19212b; transition: all 0.15s ease;
     }
+    body.night .dl-card { background: rgba(42,50,65,0.82); color: #f1e9de; border-color: rgba(255,255,255,0.09); }
     .dl-card:hover { background: #224635; color: #fff; border-color: #224635; }
     .dl-card:hover .dm { color: rgba(255,255,255,0.82); }
     .dl-card .dt { font-size: 12px; font-weight: 700; }
     .dl-card .dm { font-size: 10.5px; color: #566472; margin-top: 2px; }
+    body.night .dl-card .dm { color: #aeb9c6; }
 
     /* Bottom Camera Presets */
     #hud-bottom {
@@ -122,13 +149,13 @@
 
     /* Loader */
     #loader {
-      position: fixed; inset: 0; z-index: 30; background: #dce3eb;
+      position: fixed; inset: 0; z-index: 30; background: #e8e2d8;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       transition: opacity 0.35s ease;
     }
     .spinner {
       width: 38px; height: 38px; border: 3px solid rgba(30,40,50,0.14);
-      border-top-color: #224635; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 12px;
+      border-top-color: #9c6a24; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 12px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     #err { color: #b42318; font-size: 12.5px; margin-top: 8px; padding: 0 20px; text-align: center; }
@@ -153,16 +180,20 @@
 
   <div id="loader">
     <div class="spinner"></div>
-    <div style="font-size:13px;font-weight:700;color:#27323d">Loading 3D residence &amp; individual furniture…</div>
+    <div style="font-size:13px;font-weight:700;color:#27323d">Loading exact 2D-matched 3D residence…</div>
     <div id="err"></div>
   </div>
 
   <div id="hud-top">
     <div class="glass brand">
-      <h1>Modern Residence — 3D Floor Plan</h1>
-      <p>Drag to orbit · Scroll/pinch to zoom · Right-drag to pan</p>
+      <h1>Modern Residence — Live 3D Floor Plan</h1>
+      <p>Exact 2D layout · Realistic WebGL lighting, LEDs &amp; PBR materials</p>
     </div>
     <div class="glass toolbar">
+      <button class="btn mood" data-mood="day">Day</button>
+      <button class="btn mood active" data-mood="warm">Warm</button>
+      <button class="btn mood" data-mood="night">Night</button>
+      <div class="sep"></div>
       <button id="btn-2d" class="btn">2D Plan</button>
       <button id="btn-labels" class="btn active">Labels</button>
       <button id="btn-dims" class="btn">Dims</button>
@@ -207,18 +238,18 @@
       <div class="swatch-row"><div class="sw" style="background:#636661"></div><div class="sw-info"><div class="st">Bluestone Pavers (R11)</div><div class="sd">Sit-out deck, walkway &amp; well patio</div></div></div>
     </div>
     <div id="tab-dl" class="drawer-body" style="display:none">
-      <div class="comp-cat" style="margin-top:2px">Share &amp; Download Assets</div>
+      <div class="comp-cat" style="margin-top:2px">Share &amp; Download Assets (v14)</div>
       <a class="dl-card" href="./model.glb" download="floorplan_3d_mobile.glb">
         <div class="dt">⬇ Mobile-Optimized GLB</div>
-        <div class="dm">3.8 MB · Fast 50-mesh file for mobile &amp; AR</div>
+        <div class="dm">4.2 MB · Fast 50-mesh file for mobile &amp; AR</div>
       </a>
       <a class="dl-card" href="./components_scene.glb" download="floorplan_3d_individual_components.glb">
         <div class="dt">⬇ Full Components GLB</div>
-        <div class="dm">4.3 MB · Every bed, desk, tub &amp; sofa separate</div>
+        <div class="dm">4.7 MB · Every door, bed, desk, tub &amp; sofa separate</div>
       </a>
       <a class="dl-card" href="./walkthrough.mp4" download="floorplan_3d_walkthrough.mp4">
         <div class="dt">⬇ 10s HD Walkthrough Video</div>
-        <div class="dm">3.9 MB · 1280×720 H.264 MP4</div>
+        <div class="dm">1280×720 H.264 MP4</div>
       </a>
     </div>
   </div>
@@ -226,14 +257,14 @@
   <div id="hud-bottom" class="glass">
     <button class="btn active" data-view="hero">Hero</button>
     <button class="btn" data-view="top">Top Plan</button>
+    <button class="btn" data-view="mastereye">Master Eye</button>
     <button class="btn" data-view="suite">Master Suite</button>
+    <button class="btn" data-view="batheye">Dressing→Bath</button>
     <button class="btn" data-view="masterdesk">Master Desk</button>
-    <button class="btn" data-view="bath">Bathroom Tub</button>
     <button class="btn" data-view="sinks">Sinks Detail</button>
-    <button class="btn" data-view="closet">Cupboard</button>
-    <button class="btn" data-view="kitchen">Kitchen Island</button>
-    <button class="btn" data-view="study">Work Desk</button>
-    <button class="btn" data-view="living">TV Living</button>
+    <button class="btn" data-view="kitcheneye">Kitchen Eye</button>
+    <button class="btn" data-view="livingeye">Living Eye</button>
+    <button class="btn" data-view="study">Study B</button>
     <button class="btn" data-view="sitout">Sit-Out</button>
     <button class="btn" data-view="well">Stone Well</button>
   </div>
@@ -243,65 +274,209 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xdbe3ec);
+
+    // Smooth gradient architectural sky dome
+    const skyGeo = new THREE.SphereGeometry(90, 32, 20);
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: {
+        topColor: { value: new THREE.Color('#7ca3cf') },
+        horizonColor: { value: new THREE.Color('#f4e2c9') },
+        bottomColor: { value: new THREE.Color('#cbbca8') },
+      },
+      vertexShader: `
+        varying vec3 vPos;
+        void main() {
+          vPos = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform vec3 topColor;
+        uniform vec3 horizonColor;
+        uniform vec3 bottomColor;
+        varying vec3 vPos;
+        void main() {
+          float h = normalize(vPos).y;
+          vec3 col = h >= 0.0
+            ? mix(horizonColor, topColor, pow(clamp(h, 0.0, 1.0), 0.55))
+            : mix(horizonColor, bottomColor, clamp(-h * 2.5, 0.0, 1.0));
+          gl_FragColor = vec4(col, 1.0);
+        }`,
+    });
+    const skyDome = new THREE.Mesh(skyGeo, skyMat);
+    scene.add(skyDome);
+    scene.fog = new THREE.Fog('#e9dccb', 34, 82);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.55;
+    scene.environmentIntensity = 0.62;
 
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.08, 180);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
-    controls.maxPolarAngle = Math.PI * 0.49;
-    controls.minDistance = 2.6;
+    controls.maxPolarAngle = Math.PI * 0.56;
+    controls.minDistance = 0.55;
     controls.maxDistance = 44.0;
 
-    // Studio daylight lighting
-    scene.add(new THREE.HemisphereLight(0xf3f7ff, 0x8f8a7c, 0.85));
-    const sun = new THREE.DirectionalLight(0xfff5e4, 2.25);
-    sun.position.set(14, 24, 16);
+    // Post-processing bloom for warm 3000K LED halos (with safe fallback)
+    let composer = null;
+    let bloomPass = null;
+    try {
+      composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(window.innerWidth, window.innerHeight),
+        0.28, // strength
+        0.48, // radius
+        0.88  // threshold
+      );
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+    } catch (err) {
+      composer = null;
+    }
+
+    // Exterior architectural sun + sky bounce
+    const hemi = new THREE.HemisphereLight(0xf6f0e4, 0x7b7163, 0.72);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(0xffe1b8, 2.35);
+    sun.position.set(16, 17, 14);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
     sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
     sun.shadow.camera.near = 2; sun.shadow.camera.far = 65;
-    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.025;
+    sun.shadow.bias = -0.00045; sun.shadow.normalBias = 0.022;
     scene.add(sun);
 
-    const fill = new THREE.DirectionalLight(0xcfe0ff, 0.65);
-    fill.position.set(-14, 10, -12);
+    const fill = new THREE.DirectionalLight(0xbcd3f5, 0.52);
+    fill.position.set(-14, 11, -12);
     scene.add(fill);
 
-    // Camera presets (glTF Y-up)
+    // Subtle soft ground horizon shadow-catcher beneath diorama
+    const groundMat = new THREE.MeshStandardMaterial({ color: '#d7cab8', roughness: 0.96, metalness: 0.0 });
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.015;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Warm 3000K interior point lights placed inside exact rooms of the 2D floor plan (glTF Y-up)
+    const ROOM_LIGHTS_DEF = [
+      { pos: [ 4.75, 2.15, -0.82], dist: 6.8, base: 5.5 }, // Master Bedroom C
+      { pos: [ 5.55, 1.50, -0.82], dist: 3.8, base: 3.8 }, // Master Headboard LED wash
+      { pos: [ 3.38, 2.05,  2.29], dist: 5.0, base: 5.0 }, // Walk-In Dressing Area
+      { pos: [ 5.45, 2.05,  2.29], dist: 5.2, base: 5.2 }, // Spa Bathroom D
+      { pos: [ 4.28, 2.25, -4.12], dist: 7.4, base: 5.8 }, // Kitchen E Dining Island
+      { pos: [-5.27, 2.15,  1.82], dist: 8.0, base: 6.0 }, // TV Living Room
+      { pos: [-0.78, 1.95,  5.00], dist: 5.6, base: 3.6 }, // Sit-Out Patio
+      { pos: [ 2.32, 2.20,  5.09], dist: 6.0, base: 4.0 }, // Front Living Hall
+      { pos: [-0.67, 2.05,  2.29], dist: 5.4, base: 3.8 }, // Study Room B
+      { pos: [-0.53, 2.10, -1.25], dist: 6.4, base: 4.2 }, // Bedroom A
+    ];
+    const roomLights = ROOM_LIGHTS_DEF.map(d => {
+      const pl = new THREE.PointLight(0xffcb88, d.base, d.dist, 1.65);
+      pl.position.set(...d.pos);
+      scene.add(pl);
+      return { light: pl, base: d.base };
+    });
+
+    // Materials tracked for mood scaling
+    const glowMaterials = [];
+    const tvMaterials = [];
+
+    const MOODS = {
+      day: {
+        top: '#6fa0d8', horizon: '#e6eff8', bottom: '#d2d8df', fog: '#e3ecf5',
+        ground: '#d5dde5', hemiTop: 0xf4f8ff, hemiBot: 0x8e897c, hemiInt: 0.90,
+        sunCol: 0xfff7ea, sunInt: 2.30, sunPos: [14, 24, 16],
+        fillCol: 0xcfe0ff, fillInt: 0.65, envInt: 0.68, exposure: 1.00,
+        roomScale: 0.25, glowEm: 1.15, tvEm: 0.65, bloom: 0.10, thresh: 0.95, night: false,
+      },
+      warm: {
+        top: '#6e94c2', horizon: '#f4dec2', bottom: '#c9b8a3', fog: '#eadbc7',
+        ground: '#d4c6b3', hemiTop: 0xf6efe3, hemiBot: 0x7a6f60, hemiInt: 0.68,
+        sunCol: 0xffddb0, sunInt: 2.25, sunPos: [16, 15, 13],
+        fillCol: 0xb7cff2, fillInt: 0.48, envInt: 0.56, exposure: 1.05,
+        roomScale: 0.95, glowEm: 2.45, tvEm: 1.15, bloom: 0.28, thresh: 0.86, night: false,
+      },
+      night: {
+        top: '#0c1424', horizon: '#24324d', bottom: '#111622', fog: '#1c263b',
+        ground: '#1b2230', hemiTop: 0x455b8a, hemiBot: 0x1b1f29, hemiInt: 0.26,
+        sunCol: 0x8fb0eb, sunInt: 0.35, sunPos: [-12, 18, -10],
+        fillCol: 0x3b4d70, fillInt: 0.22, envInt: 0.18, exposure: 1.12,
+        roomScale: 1.85, glowEm: 3.45, tvEm: 1.55, bloom: 0.48, thresh: 0.72, night: true,
+      },
+    };
+
+    let activeMood = 'warm';
+    function applyMood(name) {
+      const m = MOODS[name];
+      if (!m) return;
+      activeMood = name;
+      document.body.classList.toggle('night', m.night);
+      document.querySelectorAll('.mood').forEach(b => b.classList.toggle('active', b.dataset.mood === name));
+      skyMat.uniforms.topColor.value.set(m.top);
+      skyMat.uniforms.horizonColor.value.set(m.horizon);
+      skyMat.uniforms.bottomColor.value.set(m.bottom);
+      scene.fog.color.set(m.fog);
+      groundMat.color.set(m.ground);
+      hemi.color.setHex(m.hemiTop);
+      hemi.groundColor.setHex(m.hemiBot);
+      hemi.intensity = m.hemiInt;
+      sun.color.setHex(m.sunCol);
+      sun.intensity = m.sunInt;
+      sun.position.set(...m.sunPos);
+      fill.color.setHex(m.fillCol);
+      fill.intensity = m.fillInt;
+      scene.environmentIntensity = m.envInt;
+      renderer.toneMappingExposure = m.exposure;
+      roomLights.forEach(r => { r.light.intensity = r.base * m.roomScale; });
+      glowMaterials.forEach(mat => { mat.emissiveIntensity = m.glowEm; });
+      tvMaterials.forEach(mat => { mat.emissiveIntensity = m.tvEm; });
+      if (bloomPass) {
+        bloomPass.strength = m.bloom;
+        bloomPass.threshold = m.thresh;
+      }
+    }
+    applyMood('warm');
+
+    // Camera presets including true inside-room eye-level views (glTF Y-up)
     const VIEWS = {
-      hero:       { pos: [ 8.8, 12.8, 16.8], tgt: [ 0.0, 0.9,  0.2] },
+      hero:       { pos: [ 8.8, 12.2, 16.5], tgt: [ 0.0, 0.9,  0.2] },
       top:        { pos: [ 0.0, 23.6,  0.4], tgt: [ 0.0, 0.5,  0.0] },
-      suite:      { pos: [ 2.8, 10.8,  2.4], tgt: [ 4.2, 0.7,  0.0] },
-      masterdesk: { pos: [ 4.4,  6.2, -3.6], tgt: [ 5.2, 0.9,  0.5] },
-      bath:       { pos: [ 4.2,  6.8,  2.4], tgt: [ 4.6, 0.5,  1.2] },
-      sinks:      { pos: [ 5.0,  3.6,  1.6], tgt: [ 5.1, 1.35, 3.2] },
-      closet:     { pos: [ 3.2,  5.6, -1.2], tgt: [ 3.4, 1.0,  3.1] },
-      kitchen:    { pos: [ 5.8,  7.2, -9.2], tgt: [ 3.8, 1.0, -4.0] },
-      study:      { pos: [-0.2,  6.2, -0.4], tgt: [-0.6, 0.8,  2.7] },
-      living:     { pos: [-10.5, 7.8,  2.8], tgt: [-5.2, 1.0,  1.6] },
-      sitout:     { pos: [-2.8,  6.6, 11.4], tgt: [-0.2, 0.9,  5.0] },
-      well:       { pos: [-9.2,  8.6,-12.8], tgt: [-1.0, 0.9, -2.5] },
+      mastereye:  { pos: [ 3.15, 1.85,  0.15], tgt: [ 5.55, 1.15, -1.05] },
+      suite:      { pos: [ 2.8, 10.2,  2.4], tgt: [ 4.2, 0.7,  0.0] },
+      batheye:    { pos: [ 2.95, 1.85,  2.35], tgt: [ 5.75, 1.10,  2.25] },
+      masterdesk: { pos: [ 4.35, 3.2, -1.65], tgt: [ 5.35, 0.95,  0.55] },
+      sinks:      { pos: [ 5.0,  3.1,  1.45], tgt: [ 5.15, 1.25, 3.15] },
+      kitcheneye: { pos: [ 2.45, 2.15, -2.55], tgt: [ 5.15, 1.10, -4.55] },
+      livingeye:  { pos: [-5.35, 2.10,  4.45], tgt: [-5.15, 1.25,  0.55] },
+      study:      { pos: [-0.25, 4.9,  0.05], tgt: [-0.67, 0.85, 2.55] },
+      sitout:     { pos: [-2.6,  4.4,  9.4], tgt: [-0.3, 0.9,  4.9] },
+      well:       { pos: [-9.2,  7.4,-11.8], tgt: [-1.4, 0.9, -2.8] },
     };
 
     let tween = null;
@@ -312,7 +487,7 @@
       if (instant) {
         camera.position.set(...v.pos); controls.target.set(...v.tgt); controls.update(); tween = null; return;
       }
-      tween = { t: 0, dur: 0.7, p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos), t0: controls.target.clone(), t1: new THREE.Vector3(...v.tgt) };
+      tween = { t: 0, dur: 0.75, p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos), t0: controls.target.clone(), t1: new THREE.Vector3(...v.tgt) };
     }
     goTo('hero', true);
 
@@ -391,6 +566,80 @@
       }
     }
 
+    // Upgrade GLTF Standard materials into richer physical PBR materials
+    function enhanceMaterial(mat) {
+      if (!mat) return mat;
+      const n = mat.name || '';
+      const isMirror = false;
+
+      if (n === 'Lamp_Glow') {
+        mat.emissive = new THREE.Color('#ffcb80');
+        mat.emissiveIntensity = MOODS[activeMood].glowEm;
+        mat.roughness = 0.2;
+        if (!glowMaterials.includes(mat)) glowMaterials.push(mat);
+        return mat;
+      }
+      if (n === 'TV_Screen') {
+        mat.emissive = new THREE.Color('#3a5570');
+        mat.emissiveIntensity = MOODS[activeMood].tvEm;
+        mat.roughness = 0.08;
+        mat.envMapIntensity = 1.3;
+        if (!tvMaterials.includes(mat)) tvMaterials.push(mat);
+        return mat;
+      }
+      if (n === 'Glass_Clear' || n === 'Glass_Shower') {
+        mat.envMapIntensity = 1.45;
+        mat.roughness = n === 'Glass_Clear' ? 0.04 : 0.14;
+        mat.depthWrite = false;
+        return mat;
+      }
+      if (n === 'Marble_Top' || n === 'Ceramic_White' || n === 'Wall_BathTile' || n === 'Well_Water') {
+        const phys = new THREE.MeshPhysicalMaterial({
+          name: mat.name,
+          color: mat.color.clone(),
+          map: mat.map || null,
+          normalMap: mat.normalMap || null,
+          roughnessMap: mat.roughnessMap || null,
+          roughness: n === 'Well_Water' ? 0.05 : (n === 'Marble_Top' ? 0.14 : (n === 'Ceramic_White' ? 0.12 : 0.18)),
+          metalness: n === 'Well_Water' ? 0.18 : 0.0,
+          clearcoat: n === 'Well_Water' ? 0.9 : (n === 'Marble_Top' ? 0.62 : 0.50),
+          clearcoatRoughness: 0.10,
+          envMapIntensity: n === 'Well_Water' ? 1.65 : 1.05,
+        });
+        return phys;
+      }
+      if (n === 'Floor_Hall' || n === 'Floor_Lounge' || n === 'Floor_Kitchen' || n === 'Floor_Bath') {
+        const phys = new THREE.MeshPhysicalMaterial({
+          name: mat.name,
+          color: mat.color.clone(),
+          map: mat.map || null,
+          normalMap: mat.normalMap || null,
+          roughnessMap: mat.roughnessMap || null,
+          roughness: n === 'Floor_Bath' ? 0.36 : 0.24,
+          metalness: 0.0,
+          clearcoat: n === 'Floor_Bath' ? 0.14 : 0.34,
+          clearcoatRoughness: 0.20,
+          envMapIntensity: 0.85,
+        });
+        return phys;
+      }
+      if (n === 'Wood_Walnut' || n === 'Wood_LightOak' || n === 'Floor_Oak' || n === 'Leather_Dark') {
+        mat.envMapIntensity = 0.88;
+        mat.roughness = Math.min(mat.roughness ?? 0.4, 0.36);
+        return mat;
+      }
+      if (n === 'Brass_Gold' || n === 'Chrome' || n === 'Steel_Brush' || n === 'Frame_Bronze') {
+        mat.envMapIntensity = n === 'Chrome' ? 1.85 : 1.50;
+        if (n === 'Brass_Gold') mat.roughness = 0.20;
+        return mat;
+      }
+      if (n === 'Wall_Plaster') {
+        mat.envMapIntensity = 0.45;
+        return mat;
+      }
+      return mat;
+    }
+
     // Component toggle catalog
     const COMP_CATS = [
       ['Master Suite', [
@@ -413,6 +662,7 @@
     ];
     const ARCH_KEEP = new Set(['Architecture_Walls_Openings', 'Architecture_Site_Floors', 'Passage_Door_Assembly', 'Interior_Doors_All', 'Staircase_U_Shape', 'Stone_Well']);
     const compNodes = {};
+    const enhancedCache = new Map();
 
     const loader = new GLTFLoader();
     loader.load('./components_scene.glb?v=' + Date.now(), (gltf) => {
@@ -421,14 +671,28 @@
         if (obj.isMesh) {
           obj.castShadow = true;
           obj.receiveShadow = true;
-          if (obj.material && obj.material.transparent) {
-            obj.castShadow = false;
-            obj.material.depthWrite = false;
+          if (obj.material) {
+            // Make true mirror meshes ultra-reflective chrome mirrors
+            if (obj.name.includes('Mir') && !obj.name.includes('Glow')) {
+              obj.material = new THREE.MeshStandardMaterial({
+                color: '#f2f5f8', metalness: 0.98, roughness: 0.04, envMapIntensity: 1.9,
+              });
+            } else {
+              if (!enhancedCache.has(obj.material.uuid)) {
+                enhancedCache.set(obj.material.uuid, enhanceMaterial(obj.material));
+              }
+              obj.material = enhancedCache.get(obj.material.uuid);
+            }
+            if (obj.material.transparent) {
+              obj.castShadow = false;
+              obj.material.depthWrite = false;
+            }
           }
         }
       });
       root.children.forEach(ch => { compNodes[ch.name] = ch; });
       scene.add(root);
+      applyMood(activeMood);
 
       const listEl = document.getElementById('comp-list');
       for (const [cat, names] of COMP_CATS) {
@@ -463,6 +727,10 @@
     const btnPanel = document.getElementById('btn-panel');
     const btnSpin = document.getElementById('btn-spin');
     const drawer = document.getElementById('side-drawer');
+
+    document.querySelectorAll('.mood').forEach(b => {
+      b.addEventListener('click', () => applyMood(b.dataset.mood));
+    });
 
     let mode2D = false;
     btn2D.addEventListener('click', () => {
@@ -515,12 +783,12 @@
       });
     });
     btnSpin.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate; controls.autoRotateSpeed = 1.0;
+      controls.autoRotate = !controls.autoRotate; controls.autoRotateSpeed = 0.9;
       btnSpin.classList.toggle('active', controls.autoRotate);
     });
     document.getElementById('btn-reset').addEventListener('click', () => {
       controls.autoRotate = false; btnSpin.classList.remove('active');
-      mode2D = false; btn2D.classList.remove('active'); goTo('hero');
+      mode2D = false; btn2D.classList.remove('active'); applyMood('warm'); goTo('hero');
     });
     controls.addEventListener('start', () => { tween = null; });
 
@@ -528,6 +796,8 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      if (composer) composer.setSize(window.innerWidth, window.innerHeight);
+      if (bloomPass) bloomPass.resolution.set(window.innerWidth, window.innerHeight);
     });
 
     const clock = new THREE.Clock();
@@ -542,7 +812,8 @@
         if (tween.t >= 1) tween = null;
       }
       controls.update();
-      renderer.render(scene, camera);
+      if (composer) composer.render();
+      else renderer.render(scene, camera);
       updateOverlays();
     }
     animate();
