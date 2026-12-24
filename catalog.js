@@ -154,7 +154,7 @@ export const PALETTES = [
       Floor_Kitchen:  { color: '#CCC6BA', roughness: 0.28, clearcoat: 0.28 }, // Warm Greige Vitrified
       Floor_Hall:     { color: '#DDD5C7', roughness: 0.24, clearcoat: 0.36 }, // Cream Travertine Limestone
       Floor_Lounge:   { color: '#D6CBB8', roughness: 0.26, clearcoat: 0.30 }, // Accessible Beige SW 7036 stone
-      Floor_Oak:      { color: '#BA986B', roughness: 0.36 }, // Natural White Oak SPC
+      Floor_Oak:      { color: '#D6CCB9', roughness: 0.25, clearcoat: 0.34 }, // Warm Sand Travertine 600×1200 PGVT (India-proof!)
       Wood_LightOak:  { color: '#C8A97E', roughness: 0.38 }, // Fluted Rift White Oak
       Wood_Walnut:    { color: '#5C402B', roughness: 0.36 }, // Warm Smoked Walnut
       Marble_Top:     { color: '#F0EDE7', roughness: 0.13, clearcoat: 0.68 }, // Honed Warm Calacatta Quartz
@@ -176,7 +176,7 @@ export const PALETTES = [
       Floor_Kitchen: 'Warm Greige Matte Vitrified',
       Floor_Hall: 'Cream Limestone Satin PGVT',
       Floor_Lounge: 'Sand Travertine (Accessible Beige tone)',
-      Floor_Oak: 'Natural White Oak SPC',
+      Floor_Oak: 'Warm Sand Travertine PGVT 600×1200 (India-proof)',
       Wood_LightOak: 'Rift-Cut Fluted White Oak',
       Wood_Walnut: 'Warm Smoked Walnut Veneer',
       Marble_Top: 'Bianco Calacatta Honed Quartz',
@@ -208,7 +208,7 @@ export const PALETTES = [
       Floor_Kitchen:  { color: '#C4C0B7', roughness: 0.28, clearcoat: 0.28 },
       Floor_Hall:     { color: '#E5D8C1', roughness: 0.22, clearcoat: 0.38 }, // Classic Ivory glow
       Floor_Lounge:   { color: '#DECFAF', roughness: 0.25, clearcoat: 0.32 },
-      Floor_Oak:      { color: '#A67545', roughness: 0.34 }, // Warm Indian Teak-Oak
+      Floor_Oak:      { color: '#E2D8C7', roughness: 0.24, clearcoat: 0.36 }, // Classic Ivory 600×1200 PGVT (no wood!)
       Wood_LightOak:  { color: '#B88B58', roughness: 0.36 },
       Wood_Walnut:    { color: '#4B2F1A', roughness: 0.35 },
       Marble_Top:     { color: '#F3F1EC', roughness: 0.12, clearcoat: 0.72 },
@@ -225,7 +225,7 @@ export const PALETTES = [
       Wall_BathTile: 'Cream Pie Glossy Ceramic (L152 tone)',
       Floor_Bath: 'Rolling Stone Anti-Skid Slate R11',
       Floor_Hall: 'Classic Ivory (0315) PGVT',
-      Floor_Oak: 'Warm Honey Teak-Oak SPC',
+      Floor_Oak: 'Classic Ivory (0315) PGVT 600×1200',
       Brass_Gold: 'Jaquar PVD Satin Brass',
     },
   },
@@ -253,7 +253,7 @@ export const PALETTES = [
       Floor_Kitchen:  { color: '#ABA59B', roughness: 0.30, clearcoat: 0.25 },
       Floor_Hall:     { color: '#CFC4B4', roughness: 0.24, clearcoat: 0.34 },
       Floor_Lounge:   { color: '#C8B9A6', roughness: 0.26, clearcoat: 0.28 },
-      Floor_Oak:      { color: '#8C6745', roughness: 0.35 },
+      Floor_Oak:      { color: '#C8BFAE', roughness: 0.26, clearcoat: 0.32 }, // Warm Stone PGVT 600×1200 (no wood!)
       Wood_LightOak:  { color: '#9C7853', roughness: 0.36 },
       Wood_Walnut:    { color: '#3E291B', roughness: 0.34 },
       Marble_Top:     { color: '#E8E3DB', roughness: 0.13, clearcoat: 0.68 },
@@ -317,11 +317,11 @@ export const BOQ_DATA = [
     ['tl_labf', 'Floor & Outdoor Tile Laying Labor', 'Standard + large format cutting, leveling & grouting', '', 1556, 'sq ft', 30, 42, 65, '₹25–₹80/sq ft labor', 1, ['kajaria'], 'floor_hall'],
     ['tl_labw', 'Bath D Full-Height Wall Tile Laying Labor', 'Precision brick/vertical pattern + epoxy grout', '', 259, 'sq ft', 40, 52, 70, '₹30–₹60/sq ft labor', 1, ['kajaria'], 'bath_tiles'],
   ]},
-  { cat: '3. Wooden Flooring (Rooms A, B, C, Dressing & Stairs)', items: [
-    ['wd_flr', 'White/Honey Oak Click-Lock Flooring (562 sq ft +10%)', 'Value: SPC 5mm · Mid: SPC 6mm · Lux: Engineered Oak', '#BA986B', 562, 'sq ft', 135, 220, 380, 'SPC ₹100–₹300; Eng. ₹180–₹500/sq ft', 0, ['woodenstreet'], 'floor_master'],
-    ['wd_und', 'Acoustic Underlay + Skirting Profiles', '2 mm IXPE foam underlay + matching walnut/oak skirting', '', 562, 'sq ft', 22, 32, 48, '₹20–₹50/sq ft', 0, ['woodenstreet'], 'floor_master'],
-    ['wd_str', 'U-Shaped Staircase Oak Treads & Black Balusters', 'Solid wood treads (18 steps) + MS powder-coated railing', '#C8A97E', 1, 'set', 42000, 68000, 115000, 'Custom fab ₹42k–₹1.15L', 0, ['woodenstreet'], 'staircase'],
-    ['wd_lab', 'Wooden Flooring Install Labor', 'Click-lock floating installation + skirting', '', 562, 'sq ft', 25, 38, 85, '₹20–₹120/sq ft', 1, ['woodenstreet'], 'floor_master'],
+  { cat: '3. Bedroom, Study, Dressing & Stair Tiles (India-Proof Vitrified)', items: [
+    ['wd_flr', 'Warm Sand Travertine PGVT (600×1200 mm, +10% wastage)', 'Kajaria / Somany Matte Vitrified R10 — waterproof, termite-proof & cool underfoot', '#D6CCB9', 562, 'sq ft', 62, 92, 138, '₹55–₹145/sq ft (zero wood!)', 0, ['kajaria'], 'floor_master'],
+    ['wd_und', 'Tile Adhesive + Tonal Epoxy Grout + Skirting Tiles', 'MYK Laticrete 305 adhesive + SP-100 stain-free grout + 4" tile skirting', '#C4B9A6', 562, 'sq ft', 20, 28, 42, '₹18–₹45/sq ft', 0, ['laticrete','kajaria'], 'floor_master'],
+    ['wd_str', 'U-Shaped Staircase Flamed Granite / Step Tiles & Balusters', 'Anti-slip granite treads with bullnose + MS powder-coated railing (18 steps)', '#6B655D', 1, 'set', 36000, 56000, 92000, 'Granite + MS rail ₹36k–₹92k', 0, ['kajaria'], 'staircase'],
+    ['wd_lab', 'Large-Format PGVT Laying & Leveling Labor', 'Precision 2 mm spacer leveling clips + skirting + grouting', '', 562, 'sq ft', 28, 40, 62, '₹25–₹65/sq ft labor', 1, ['kajaria'], 'floor_master'],
   ]},
   { cat: '4. Kitchen E — Modular, Quartz, 2 Separate Sinks & Appliances', items: [
     ['kt_cab', 'HDHMR Modular Cabinets + Sage PU & Rift Oak Uppers', 'North run + East tall wall + Island base + 15" deep oak uppers (~125 sq ft fascia, soft-close Hettich)', '#7D8778', 125, 'sq ft', 1500, 2200, 2900, '₹1,200–₹3,000/sq ft', 0, ['hettich','carysil'], 'kitchen_cabinets'],
@@ -424,7 +424,7 @@ export const MATERIAL_META = {
   Plinth_Stone:    { label: 'Stone Plinth Band', hex: '#888279', finish: 'Flamed granite/stone cladding', brand: 'Local natural stone' },
   Marble_Top:      { label: 'Carrara / Calacatta Quartz', hex: '#E7E5E0', finish: '20 mm honed / low-sheen quartz', brand: 'KalingaStone / AGL', boqId: 'kt_qtz' },
   Floor_Hall:      { label: 'Cream Limestone PGVT', hex: '#C8BEAE', finish: '600×600 satin vitrified R10', brand: 'Kajaria', boqId: 'tl_hal' },
-  Floor_Oak:       { label: 'Honey / White Oak Planks', hex: '#87592D', finish: '180×1220 click-lock SPC / Eng. Oak', brand: 'Pergo / Kronospan / Kajaria', boqId: 'wd_flr' },
+  Floor_Oak:       { label: 'Warm Sand Travertine PGVT (600×1200)', hex: '#D6CCB9', finish: 'India-proof matte vitrified R10 (no wood!)', brand: 'Kajaria / Somany', boqId: 'wd_flr' },
   Floor_Lounge:    { label: 'Sand Travertine Vitrified', hex: '#BDAE9A', finish: '600×600 matte vitrified R10', brand: 'Kajaria', boqId: 'tl_liv' },
   Floor_Kitchen:   { label: 'Warm Grey Porcelain', hex: '#ACA9A2', finish: '600×600 matte stain-proof R10', brand: 'Kajaria', boqId: 'tl_kit' },
   Grass:           { label: 'Natural Lawn Turf', hex: '#4D7B3A', finish: 'Landscaped ground cover', brand: 'Site landscaping' },
@@ -802,8 +802,8 @@ export const OBJECT_CATALOG = [
     prefixes: ['RC_W'],
     boqIds: ['fn_mdk'],
     elevationNote: '75 cm desk surface beneath West window for natural side daylight',
-    materialSpec: 'Rift honey oak top, brushed brass legs, sage upholstered task chair, monitor + laptop + desk lamp',
-    brands: ['WoodenStreet', 'Wakefit', 'IKEA'],
+    materialSpec: 'Rift honey oak top, brushed brass legs, breathable ergonomic mesh chair (Wakefit Gravita Pro / IKEA Markus class), monitor + laptop + desk lamp',
+    brands: ['Wakefit', 'IKEA', 'WoodenStreet'],
     sourceKeys: ['woodenstreet','wakefit'],
     designNote: 'Perpendicular window orientation avoids screen glare while creating a calm private WFH corner inside the master suite.',
     youtubeRef: 'bedroom',
@@ -851,7 +851,7 @@ export const OBJECT_CATALOG = [
     prefixes: ['SB_Bk_','SB_Ch','SB_Desk','SB_DL','SB_Dr','SB_Keyb','SB_Lamp','SB_Lp','SB_Mon','SB_Mouse','SB_Mug','SB_Pen','SB_Rug','SB_Shelf','SB_Suc'],
     boqIds: ['fn_stb'],
     elevationNote: '75 cm worktop facing natural south daylight window',
-    materialSpec: 'Rift honey oak top, espresso leather ergonomic chair, walnut bookcase, sage woven rug',
+    materialSpec: 'Rift honey oak top, high-back breathable Korean mesh ergonomic chair (Wakefit Gravita Pro / WoodenStreet Jupiter Superb class), walnut bookcase, sage woven rug',
     brands: ['Wakefit', 'WoodenStreet', 'IKEA'],
     sourceKeys: ['wakefit','woodenstreet'],
     designNote: 'Purpose-built quiet home office with rich vertical bookcase backdrop ideal for video calls.',
@@ -868,8 +868,8 @@ export const OBJECT_CATALOG = [
     prefixes: ['FL_SA','FL_SB','FL_SC','FL_Cu','FL_Cup','FL_CT','FL_Art','FL_Lamp','FL_Rug','FL_Candle','FL_Remote'],
     boqIds: ['fn_lvs','lt_fix'],
     elevationNote: 'Anchored on wide woven sage rug facing TV slat feature wall',
-    materialSpec: 'Solid kiln-dried wood frame, HR-40 foam, cream stain-guard bouclé, honed marble coffee tables, brushed brass floor lamp',
-    brands: ['WoodenStreet', 'Wakefit', 'Jaipur Rugs'],
+    materialSpec: 'Kiln-dried wood frame, HR-40 foam, cream stain-guard bouclé (IKEA KIVIK / WoodenStreet Oasis class), honed marble coffee tables, brushed brass floor lamp',
+    brands: ['IKEA', 'WoodenStreet', 'Urban Ladder'],
     sourceKeys: ['woodenstreet','wakefit'],
     designNote: 'High-contrast soft bouclé + earthy sage rug + marble-oak nesting tables create a calm designer lounge without visual clutter.',
     youtubeRef: 'bedroom',
@@ -1049,19 +1049,19 @@ export const OBJECT_CATALOG = [
     careTip: 'Avoid glossy polish tiles in kitchens — wet spills turn dangerously slippery.',
   },
   {
-    id: 'floor_master', title: 'Wooden Flooring — Bedrooms, Study & Dressing', subtitle: 'Click-Lock White/Honey Oak SPC or Engineered Oak',
+    id: 'floor_master', title: 'Vitrified Tile Flooring — Bedrooms, Study & Dressing', subtitle: '600×1200 mm Warm Sand Travertine PGVT R10 (India-Proof)',
     room: 'Rooms A / B / C / Dressing', roomDims: '562 sq ft (+10%)', category: 'Flooring', view: 'mastereye',
     prefixes: ['Floor_RoomA','Floor_StudyB','Floor_RoomC','Floor_Dressing'],
     boqIds: ['wd_flr','wd_und','wd_lab'],
-    elevationNote: 'Interior slab top +0.48 m over 2 mm acoustic IXPE underlay',
-    materialSpec: '180×1220 mm waterproof SPC (Value/Mid) or Engineered Oak (Lux) with matching skirting',
-    brands: ['Kajaria', 'Pergo', 'WoodenStreet'],
-    sourceKeys: ['kajaria','woodenstreet'],
-    designNote: 'Warm wood planks visually unify all private rooms and add tactile underfoot comfort.',
-    youtubeRef: 'bedroom',
-    audit: 'PASS · Total 562 sq ft (+10% wastage) directly measured from 3D slabs.',
-    installSpec: 'Level subfloor (<2 mm/m) + floating click-lock + 8 mm perimeter expansion gap under skirting.',
-    careTip: 'Choose SPC in humid climates for 100% waterproof stability vs HDF laminate.',
+    elevationNote: 'Interior slab top +0.48 m · 100% waterproof, termite-proof & pocha-safe',
+    materialSpec: 'Kajaria 600×1200 mm Travein Crema / Traverto Beige matte vitrified R10 + 2 mm tonal MYK Laticrete SP-100 epoxy grout (zero wood!)',
+    brands: ['Kajaria', 'Somany', 'MYK Laticrete'],
+    sourceKeys: ['kajaria','laticrete'],
+    designNote: 'Switched from wood to cool-underfoot large-format stone-look vitrified tiles specifically for Indian monsoons, daily wet mopping, and zero termite risk.',
+    youtubeRef: 'bath_tiles',
+    audit: 'PASS · Total 562 sq ft (+10% wastage) measured from 3D slabs; saves ~₹86k vs SPC/Engineered wood.',
+    installSpec: 'Polymer tile adhesive + leveling clips (<1 mm lippage) + matching 4" skirting tiles + epoxy grout.',
+    careTip: 'Buy all boxes from ONE batch/dye-lot; matte/satin R10 prevents slips with wet feet and hides dust.',
   },
   {
     id: 'floor_hall', title: 'Hall, Corridor & Stair Bay Flooring', subtitle: 'Cream Limestone Satin PGVT 600×600 R10',

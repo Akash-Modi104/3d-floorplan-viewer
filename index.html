@@ -382,7 +382,8 @@
       <button id="btn-dims" class="btn">Dims</button>
       <button id="btn-palettes" class="btn">Palettes</button>
       <button id="btn-panel" class="btn">Explore</button>
-      <a class="btn gold" href="./cost.html">₹ BOQ</a>
+      <a class="btn gold" href="./renders.html">Renders</a>
+      <a class="btn" href="./cost.html" style="background:var(--accent);color:#fff;border-color:var(--accent)">₹ BOQ</a>
       <button id="btn-spin" class="btn">Orbit</button>
       <button id="btn-reset" class="btn">Reset</button>
     </div>
@@ -1371,7 +1372,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=20', (gltf) => {
+    loader.load('./components_scene.glb?v=21', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
