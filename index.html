@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Modern Residence — Interactive 3D Floor Plan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #dce3eb; color: #19212b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #canvas-wrap { position: fixed; inset: 0; }
+    #overlay-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 4; }
+
+    /* Room & Dimension floating 3D-projected badges */
+    .room-label {
+      position: absolute; transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(25,35,45,0.14);
+      border-radius: 9px; padding: 3px 8px;
+      box-shadow: 0 3px 12px rgba(15,25,35,0.12);
+      text-align: center; white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .room-label .rn { font-size: 10.5px; font-weight: 700; color: #18222d; line-height: 1.2; }
+    .room-label .rd { font-size: 9px; font-weight: 600; color: #4b5c6b; line-height: 1.15; }
+    .dim-label {
+      position: absolute; transform: translate(-50%, -50%);
+      background: #1c2c24; color: #f6f8f7;
+      border-radius: 6px; padding: 2px 6px;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.01em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22); white-space: nowrap;
+    }
+
+    /* Top HUD */
+    #hud-top {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      pointer-events: none; gap: 8px; flex-wrap: wrap;
+    }
+    .glass {
+      pointer-events: auto;
+      background: rgba(255,255,255,0.86); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(25,35,45,0.11);
+      border-radius: 13px; box-shadow: 0 6px 22px rgba(15,25,35,0.11);
+    }
+    .brand { padding: 8px 13px; }
+    .brand h1 { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 10.5px; color: #52606e; margin-top: 1px; }
+
+    .toolbar { display: flex; gap: 5px; padding: 5px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      pointer-events: auto; cursor: pointer;
+      border: 1px solid rgba(25,35,45,0.10);
+      background: rgba(255,255,255,0.92); color: #1b242e;
+      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 650;
+      transition: all 0.15s ease; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; }
+    .btn.active { background: #224635; color: #fff; border-color: #224635; }
+
+    /* Side Collapsible Drawer (Components / Styling / Downloads) */
+    #side-drawer {
+      position: fixed; top: 68px; right: 12px; bottom: 72px; width: 278px; max-width: calc(100vw - 24px);
+      z-index: 11; display: none; flex-direction: column; overflow: hidden;
+    }
+    #side-drawer.open { display: flex; }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 13px; border-bottom: 1px solid rgba(25,35,45,0.08);
+      font-size: 12.5px; font-weight: 700;
+    }
+    .drawer-tabs { display: flex; border-bottom: 1px solid rgba(25,35,45,0.08); padding: 4px 8px; gap: 4px; }
+    .dtab {
+      flex: 1; text-align: center; padding: 6px 4px; border-radius: 7px; font-size: 11px; font-weight: 650;
+      cursor: pointer; border: none; background: transparent; color: #4a5968;
+    }
+    .dtab.active { background: #224635; color: #fff; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 10px 12px; font-size: 12px; }
+    .quick-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .quick-row .btn { flex: 1; justify-content: center; padding: 5px 8px; font-size: 11px; }
+    .comp-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 8px; border-radius: 8px; margin-bottom: 4px;
+      background: rgba(242,245,248,0.85); border: 1px solid rgba(25,35,45,0.06);
+      cursor: pointer;
+    }
+    .comp-item:hover { background: #e8eef4; }
+    .comp-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; font-size: 11.5px; flex: 1; }
+    .comp-item input { accent-color: #224635; width: 14px; height: 14px; }
+    .comp-cat { font-size: 9.5px; font-weight: 800; color: #5b6977; text-transform: uppercase; letter-spacing: 0.05em; margin: 10px 0 4px; }
+
+    /* Swatches tab */
+    .swatch-row { display: flex; align-items: center; gap: 9px; padding: 6px 0; border-bottom: 1px solid rgba(25,35,45,0.06); }
+    .sw { width: 24px; height: 24px; border-radius: 7px; border: 1px solid rgba(0,0,0,0.14); flex-shrink: 0; }
+    .sw-info .st { font-size: 11.5px; font-weight: 700; }
+    .sw-info .sd { font-size: 10px; color: #5a6774; }
+
+    /* Download tab */
+    .dl-card {
+      display: block; padding: 10px 11px; border-radius: 10px; margin-bottom: 8px;
+      background: rgba(242,245,248,0.9); border: 1px solid rgba(25,35,45,0.09);
+      text-decoration: none; color: #19212b; transition: all 0.15s ease;
+    }
+    .dl-card:hover { background: #224635; color: #fff; border-color: #224635; }
+    .dl-card:hover .dm { color: rgba(255,255,255,0.82); }
+    .dl-card .dt { font-size: 12px; font-weight: 700; }
+    .dl-card .dm { font-size: 10.5px; color: #566472; margin-top: 2px; }
+
+    /* Bottom Camera Presets */
+    #hud-bottom {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 10;
+      display: flex; gap: 5px; padding: 6px; border-radius: 14px;
+      max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
+    }
+    #hud-bottom::-webkit-scrollbar { display: none; }
+
+    /* Loader */
+    #loader {
+      position: fixed; inset: 0; z-index: 30; background: #dce3eb;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.35s ease;
+    }
+    .spinner {
+      width: 38px; height: 38px; border: 3px solid rgba(30,40,50,0.14);
+      border-top-color: #224635; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #err { color: #b42318; font-size: 12.5px; margin-top: 8px; padding: 0 20px; text-align: center; }
+
+    @media (max-width: 700px) {
+      .brand p { display: none; }
+      #side-drawer { top: auto; bottom: 68px; left: 12px; right: 12px; width: auto; height: 46vh; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="overlay-layer"></div>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <div style="font-size:13px;font-weight:700;color:#27323d">Loading 3D residence &amp; individual furniture…</div>
+    <div id="err"></div>
+  </div>
+
+  <div id="hud-top">
+    <div class="glass brand">
+      <h1>Modern Residence — 3D Floor Plan</h1>
+      <p>Drag to orbit · Scroll/pinch to zoom · Right-drag to pan</p>
+    </div>
+    <div class="glass toolbar">
+      <button id="btn-2d" class="btn">2D Plan</button>
+      <button id="btn-labels" class="btn active">Labels</button>
+      <button id="btn-dims" class="btn">Dims</button>
+      <button id="btn-panel" class="btn">Menu</button>
+      <button id="btn-spin" class="btn">Orbit</button>
+      <button id="btn-reset" class="btn">Reset</button>
+    </div>
+  </div>
+
+  <div id="side-drawer" class="glass">
+    <div class="drawer-head">
+      <span>Inspector &amp; Assets</span>
+      <button id="btn-close-drawer" class="btn" style="padding:3px 8px;font-size:11px">✕</button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="dtab active" data-tab="comps">Furniture</button>
+      <button class="dtab" data-tab="style">Colors</button>
+      <button class="dtab" data-tab="dl">Download</button>
+    </div>
+    <div id="tab-comps" class="drawer-body">
+      <div class="quick-row">
+        <button id="btn-show-all" class="btn">Show All</button>
+        <button id="btn-hide-furn" class="btn">Shell Only</button>
+      </div>
+      <div id="comp-list"></div>
+    </div>
+    <div id="tab-style" class="drawer-body" style="display:none">
+      <div class="comp-cat" style="margin-top:2px">Paints, Wood &amp; Stone</div>
+      <div class="swatch-row"><div class="sw" style="background:#DDD6C8"></div><div class="sw-info"><div class="st">Warm Alabaster Plaster</div><div class="sd">#DDD6C8 · All interior &amp; exterior walls</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#343942"></div><div class="sw-info"><div class="st">Anthracite Slate Cap</div><div class="sd">#343942 · Wall tops &amp; TV backing</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#472914"></div><div class="sw-info"><div class="st">American Walnut</div><div class="sd">#472914 · Slats, wardrobe, vanity, doors</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#946A3A"></div><div class="sw-info"><div class="st">Honey Oak Planks</div><div class="sd">#946A3A · Bedrooms, dressing, desks, stairs</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#D1A64D"></div><div class="sw-info"><div class="st">Brushed Satin Brass</div><div class="sd">#D1A64D · Fixtures, rain shower, sconces</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#4D6354"></div><div class="sw-info"><div class="st">Eucalyptus Sage</div><div class="sd">#4D6354 · Matte shaker kitchen cabinets</div></div></div>
+      <div class="comp-cat">Floor &amp; Wall Tiles</div>
+      <div class="swatch-row"><div class="sw" style="background:#E8E6E0"></div><div class="sw-info"><div class="st">Carrara Marble (60×120 cm)</div><div class="sd">Bath dry floor, island, vanity tops</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#8A969B"></div><div class="sw-info"><div class="st">Matte Slate Wet Tile (30×30)</div><div class="sd">Bathroom D east wet room (anti-slip)</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#C8D3D6"></div><div class="sw-info"><div class="st">Ice-Sage Subway Tile</div><div class="sd">Bathroom D walls (1.85 m high)</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#B3B0A8"></div><div class="sw-info"><div class="st">Warm Grey Porcelain (60×60)</div><div class="sd">Kitchen E floor · Stone grey grout</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#D1C7B8"></div><div class="sw-info"><div class="st">Cream Limestone (60×60)</div><div class="sd">Front living, corridor &amp; stairwell</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#C6B7A3"></div><div class="sw-info"><div class="st">Sand Travertine (60×60)</div><div class="sd">Left wing TV living room</div></div></div>
+      <div class="swatch-row"><div class="sw" style="background:#636661"></div><div class="sw-info"><div class="st">Bluestone Pavers (R11)</div><div class="sd">Sit-out deck, walkway &amp; well patio</div></div></div>
+    </div>
+    <div id="tab-dl" class="drawer-body" style="display:none">
+      <div class="comp-cat" style="margin-top:2px">Share &amp; Download Assets</div>
+      <a class="dl-card" href="./model.glb" download="floorplan_3d_mobile.glb">
+        <div class="dt">⬇ Mobile-Optimized GLB</div>
+        <div class="dm">3.8 MB · Fast 50-mesh file for mobile &amp; AR</div>
+      </a>
+      <a class="dl-card" href="./components_scene.glb" download="floorplan_3d_individual_components.glb">
+        <div class="dt">⬇ Full Components GLB</div>
+        <div class="dm">4.3 MB · Every bed, desk, tub &amp; sofa separate</div>
+      </a>
+      <a class="dl-card" href="./walkthrough.mp4" download="floorplan_3d_walkthrough.mp4">
+        <div class="dt">⬇ 10s HD Walkthrough Video</div>
+        <div class="dm">3.9 MB · 1280×720 H.264 MP4</div>
+      </a>
+    </div>
+  </div>
+
+  <div id="hud-bottom" class="glass">
+    <button class="btn active" data-view="hero">Hero</button>
+    <button class="btn" data-view="top">Top Plan</button>
+    <button class="btn" data-view="suite">Master Suite</button>
+    <button class="btn" data-view="masterdesk">Master Desk</button>
+    <button class="btn" data-view="bath">Bathroom Tub</button>
+    <button class="btn" data-view="closet">Cupboard</button>
+    <button class="btn" data-view="kitchen">Kitchen Island</button>
+    <button class="btn" data-view="study">Work Desk</button>
+    <button class="btn" data-view="living">TV Living</button>
+    <button class="btn" data-view="sitout">Sit-Out</button>
+    <button class="btn" data-view="well">Stone Well</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const wrap = document.getElementById('canvas-wrap');
+    const overlay = document.getElementById('overlay-layer');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    wrap.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xdbe3ec);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.55;
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.minDistance = 2.6;
+    controls.maxDistance = 44.0;
+
+    // Studio daylight lighting
+    scene.add(new THREE.HemisphereLight(0xf3f7ff, 0x8f8a7c, 0.85));
+    const sun = new THREE.DirectionalLight(0xfff5e4, 2.25);
+    sun.position.set(14, 24, 16);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
+    sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
+    sun.shadow.camera.near = 2; sun.shadow.camera.far = 65;
+    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.025;
+    scene.add(sun);
+
+    const fill = new THREE.DirectionalLight(0xcfe0ff, 0.65);
+    fill.position.set(-14, 10, -12);
+    scene.add(fill);
+
+    // Camera presets (glTF Y-up)
+    const VIEWS = {
+      hero:       { pos: [ 8.8, 12.8, 16.8], tgt: [ 0.0, 0.9,  0.2] },
+      top:        { pos: [ 0.0, 23.6,  0.4], tgt: [ 0.0, 0.5,  0.0] },
+      suite:      { pos: [ 2.8, 10.8,  2.4], tgt: [ 4.2, 0.7,  0.0] },
+      masterdesk: { pos: [ 4.4,  6.2, -3.6], tgt: [ 5.2, 0.9,  0.5] },
+      bath:       { pos: [ 4.2,  6.8,  2.4], tgt: [ 4.6, 0.5,  1.2] },
+      closet:     { pos: [ 3.2,  5.6, -1.2], tgt: [ 3.4, 1.0,  3.1] },
+      kitchen:    { pos: [ 5.8,  7.2, -9.2], tgt: [ 3.8, 1.0, -4.0] },
+      study:      { pos: [-0.2,  6.2, -0.4], tgt: [-0.6, 0.8,  2.7] },
+      living:     { pos: [-10.5, 7.8,  2.8], tgt: [-5.2, 1.0,  1.6] },
+      sitout:     { pos: [-2.8,  6.6, 11.4], tgt: [-0.2, 0.9,  5.0] },
+      well:       { pos: [-9.2,  8.6,-12.8], tgt: [-1.0, 0.9, -2.5] },
+    };
+
+    let tween = null;
+    function goTo(name, instant = false) {
+      const v = VIEWS[name];
+      if (!v) return;
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      if (instant) {
+        camera.position.set(...v.pos); controls.target.set(...v.tgt); controls.update(); tween = null; return;
+      }
+      tween = { t: 0, dur: 0.7, p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos), t0: controls.target.clone(), t1: new THREE.Vector3(...v.tgt) };
+    }
+    goTo('hero', true);
+
+    // Room labels
+    const ROOM_LABELS = [
+      { name: 'Well',         dim: "Ø 8' 8\"",           pos: [-3.47, 2.35, -5.36] },
+      { name: 'TV Living',    dim: "11' 0\" × 22' 6\"",  pos: [-5.27, 3.25,  1.82] },
+      { name: 'Room A',       dim: "11' 5\" × 14' 10\"", pos: [-0.53, 3.25, -1.25] },
+      { name: 'Study B',      dim: "11' 5\" × 8' 5\"",   pos: [-0.67, 3.25,  2.29] },
+      { name: 'Sit-Out',      dim: "12' 0\" × 9' 4\"",   pos: [-0.78, 2.15,  5.00] },
+      { name: 'Front Living', dim: "8' 8\" × 10' 1\"",   pos: [ 2.32, 2.05,  5.09] },
+      { name: 'Kitchen E',    dim: "18' 5\" × 9' 8\"",   pos: [ 4.28, 3.25, -4.12] },
+      { name: 'Master Bed C', dim: "14' 5\" × 12' 0\"",  pos: [ 4.76, 3.25, -0.82] },
+      { name: 'Dressing',     dim: "6' 2\" × 8' 5\"",    pos: [ 3.38, 3.25,  2.29] },
+      { name: 'Spa Bath D',   dim: "8' 3\" × 8' 5\"",    pos: [ 5.58, 3.25,  2.29] },
+      { name: 'Stairs',       dim: "10' 0\" × 10' 1\"",  pos: [ 5.20, 3.25,  5.11] },
+    ];
+    const labelEls = ROOM_LABELS.map(l => {
+      const el = document.createElement('div');
+      el.className = 'room-label';
+      el.innerHTML = `<div class="rn">${l.name}</div><div class="rd">${l.dim}</div>`;
+      overlay.appendChild(el);
+      return { el, vec: new THREE.Vector3(...l.pos) };
+    });
+
+    // Architectural 3D Dimension lines
+    const DIMS = [
+      { label: "40' 2\"", a: [ 6.91, 0.55,  6.64], b: [ 7.40, 0.55, -5.60] },
+      { label: "18' 5\"", a: [ 1.55, 0.55, -5.91], b: [ 7.16, 0.55, -5.91] },
+      { label: "11' 0\"", a: [-6.95, 0.55, -1.89], b: [-3.60, 0.55, -1.89] },
+      { label: "22' 6\"", a: [-7.28, 0.55,  5.25], b: [-7.28, 0.55, -1.61] },
+      { label: "12' 0\"", a: [-2.68, 0.55,  6.75], b: [ 0.98, 0.55,  6.75] },
+      { label: "10' 0\"", a: [ 3.60, 0.55,  6.95], b: [ 6.65, 0.55,  6.95] },
+      { label: "14' 5\"", a: [ 2.50, 3.28,  0.76], b: [ 6.90, 3.28,  0.76] },
+      { label: "4' 6\"",  a: [ 1.20, 3.28, -0.98], b: [ 2.57, 3.28, -0.98] },
+    ];
+    const dimGroup = new THREE.Group();
+    dimGroup.visible = false;
+    scene.add(dimGroup);
+    const dimMat = new THREE.LineBasicMaterial({ color: 0x1c2c24 });
+    const dimLabelEls = DIMS.map(d => {
+      const va = new THREE.Vector3(...d.a);
+      const vb = new THREE.Vector3(...d.b);
+      const geo = new THREE.BufferGeometry().setFromPoints([va, vb]);
+      dimGroup.add(new THREE.Line(geo, dimMat));
+      const mid = va.clone().add(vb).multiplyScalar(0.5);
+      const el = document.createElement('div');
+      el.className = 'dim-label';
+      el.textContent = d.label;
+      el.style.display = 'none';
+      overlay.appendChild(el);
+      return { el, vec: mid };
+    });
+
+    let showLabels = true;
+    let showDims = false;
+
+    const projVec = new THREE.Vector3();
+    function updateOverlays() {
+      const w = window.innerWidth, h = window.innerHeight;
+      for (const item of labelEls) {
+        if (!showLabels) { item.el.style.display = 'none'; continue; }
+        projVec.copy(item.vec).project(camera);
+        if (projVec.z > 1 || projVec.z < -1) { item.el.style.display = 'none'; continue; }
+        item.el.style.display = 'block';
+        item.el.style.left = ((projVec.x * 0.5 + 0.5) * w) + 'px';
+        item.el.style.top  = ((-projVec.y * 0.5 + 0.5) * h) + 'px';
+      }
+      for (const item of dimLabelEls) {
+        if (!showDims) { item.el.style.display = 'none'; continue; }
+        projVec.copy(item.vec).project(camera);
+        if (projVec.z > 1 || projVec.z < -1) { item.el.style.display = 'none'; continue; }
+        item.el.style.display = 'block';
+        item.el.style.left = ((projVec.x * 0.5 + 0.5) * w) + 'px';
+        item.el.style.top  = ((-projVec.y * 0.5 + 0.5) * h) + 'px';
+      }
+    }
+
+    // Component toggle catalog
+    const COMP_CATS = [
+      ['Master Suite', [
+        'Master_King_Bed', 'Master_Work_Desk_Setup', 'Master_TV_Console',
+        'Dressing_Glass_Wardrobe', 'Dressing_Jewelry_Island', 'Dressing_Vanity_Mirror',
+        'Bath_Double_Vanity', 'Bath_Soaking_Tub', 'Bath_Rain_Shower', 'Bath_Smart_Toilet',
+      ]],
+      ['Living, Kitchen & Sit-Out', [
+        'Kitchen_Dining_Island', 'Kitchen_L_Cabinets',
+        'Living_TV_Feature_Wall', 'Living_Sectional_Sofa', 'Living_Reading_Nook',
+        'SitOut_Outdoor_Lounge', 'Front_Living_Lounge',
+      ]],
+      ['Bedrooms, Stairs & Well', [
+        'Study_B_Desk_Setup', 'Room_A_Bedroom_Set',
+        'Staircase_U_Shape', 'Stone_Well', 'Passage_Door_Assembly',
+      ]],
+      ['Architecture & Site', [
+        'Architecture_Walls_Openings', 'Architecture_Site_Floors', 'Landscaping_Plants',
+      ]],
+    ];
+    const ARCH_KEEP = new Set(['Architecture_Walls_Openings', 'Architecture_Site_Floors', 'Passage_Door_Assembly', 'Staircase_U_Shape', 'Stone_Well']);
+    const compNodes = {};
+
+    const loader = new GLTFLoader();
+    loader.load('./components_scene.glb?v=' + Date.now(), (gltf) => {
+      const root = gltf.scene;
+      root.traverse(obj => {
+        if (obj.isMesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          if (obj.material && obj.material.transparent) {
+            obj.castShadow = false;
+            obj.material.depthWrite = false;
+          }
+        }
+      });
+      root.children.forEach(ch => { compNodes[ch.name] = ch; });
+      scene.add(root);
+
+      const listEl = document.getElementById('comp-list');
+      for (const [cat, names] of COMP_CATS) {
+        const ch = document.createElement('div');
+        ch.className = 'comp-cat';
+        ch.textContent = cat;
+        listEl.appendChild(ch);
+        for (const nm of names) {
+          if (!compNodes[nm]) continue;
+          const row = document.createElement('div');
+          row.className = 'comp-item';
+          const pretty = nm.replace(/_/g, ' ');
+          row.innerHTML = `<label><input type="checkbox" checked data-comp="${nm}" /><span>${pretty}</span></label>`;
+          row.querySelector('input').addEventListener('change', (e) => {
+            if (compNodes[nm]) compNodes[nm].visible = e.target.checked;
+          });
+          listEl.appendChild(row);
+        }
+      }
+
+      const ld = document.getElementById('loader');
+      ld.style.opacity = '0';
+      setTimeout(() => ld.remove(), 350);
+    }, undefined, (e) => {
+      document.getElementById('err').textContent = 'Load failed: ' + (e?.message || e);
+    });
+
+    // UI events
+    const btn2D = document.getElementById('btn-2d');
+    const btnLabels = document.getElementById('btn-labels');
+    const btnDims = document.getElementById('btn-dims');
+    const btnPanel = document.getElementById('btn-panel');
+    const btnSpin = document.getElementById('btn-spin');
+    const drawer = document.getElementById('side-drawer');
+
+    let mode2D = false;
+    btn2D.addEventListener('click', () => {
+      mode2D = !mode2D;
+      btn2D.classList.toggle('active', mode2D);
+      controls.autoRotate = false; btnSpin.classList.remove('active');
+      if (mode2D) {
+        showLabels = true; showDims = true;
+        btnLabels.classList.add('active'); btnDims.classList.add('active'); dimGroup.visible = true;
+        goTo('top');
+      } else {
+        showDims = false; btnDims.classList.remove('active'); dimGroup.visible = false;
+        goTo('hero');
+      }
+    });
+    btnLabels.addEventListener('click', () => {
+      showLabels = !showLabels; btnLabels.classList.toggle('active', showLabels);
+    });
+    btnDims.addEventListener('click', () => {
+      showDims = !showDims; dimGroup.visible = showDims; btnDims.classList.toggle('active', showDims);
+    });
+    btnPanel.addEventListener('click', () => {
+      drawer.classList.toggle('open'); btnPanel.classList.toggle('active', drawer.classList.contains('open'));
+    });
+    document.getElementById('btn-close-drawer').addEventListener('click', () => {
+      drawer.classList.remove('open'); btnPanel.classList.remove('active');
+    });
+    document.querySelectorAll('.dtab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.dtab').forEach(x => x.classList.toggle('active', x === t));
+        ['comps','style','dl'].forEach(id => {
+          document.getElementById('tab-' + id).style.display = (t.dataset.tab === id) ? 'block' : 'none';
+        });
+      });
+    });
+    document.getElementById('btn-show-all').addEventListener('click', () => {
+      Object.values(compNodes).forEach(n => n.visible = true);
+      document.querySelectorAll('[data-comp]').forEach(cb => cb.checked = true);
+    });
+    document.getElementById('btn-hide-furn').addEventListener('click', () => {
+      Object.entries(compNodes).forEach(([k, n]) => n.visible = ARCH_KEEP.has(k));
+      document.querySelectorAll('[data-comp]').forEach(cb => cb.checked = ARCH_KEEP.has(cb.dataset.comp));
+    });
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        controls.autoRotate = false; btnSpin.classList.remove('active');
+        mode2D = btn.dataset.view === 'top'; btn2D.classList.toggle('active', mode2D);
+        goTo(btn.dataset.view);
+      });
+    });
+    btnSpin.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate; controls.autoRotateSpeed = 1.0;
+      btnSpin.classList.toggle('active', controls.autoRotate);
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      controls.autoRotate = false; btnSpin.classList.remove('active');
+      mode2D = false; btn2D.classList.remove('active'); goTo('hero');
+    });
+    controls.addEventListener('start', () => { tween = null; });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      if (tween) {
+        tween.t = Math.min(1, tween.t + dt / tween.dur);
+        const k = 1 - Math.pow(1 - tween.t, 3);
+        camera.position.lerpVectors(tween.p0, tween.p1, k);
+        controls.target.lerpVectors(tween.t0, tween.t1, k);
+        if (tween.t >= 1) tween = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      updateOverlays();
+    }
+    animate();
+  </script>
+</body>
+</html>
