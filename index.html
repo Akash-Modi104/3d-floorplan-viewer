@@ -526,13 +526,13 @@
         );
         m.position.set(...pos); m.rotation.set(...rot); envScene.add(m);
       };
-      // Warm sun softbox + cool north skylight + HIGH-CONTRAST dark studio negative-fill strips
-      // (Creates real jewelry/architectural specular bands on chrome, steel, brass, quartz & glass!)
-      addPanel([10, 9, 8],     [-0.6, 0.7, 0],     5.5, 5.5, '#ffe8c6', 5.2);
+      // Warm sun softbox + cool north skylight + balanced architectural bounce panels (keeps mirrors luminous & metals crisp!)
+      addPanel([10, 9, 8],     [-0.6, 0.7, 0],     5.5, 5.5, '#ffe8c6', 4.8);
       addPanel([-11, 7, -6],   [-0.4, -2.2, 0],    8.0, 5.0, '#cce0ff', 2.8);
-      addPanel([0, 12, 0],     [Math.PI/2, 0, 0],  10, 10,   '#fffaf2', 1.4);
-      addPanel([0, 1.5, 12],   [0, Math.PI, 0],    24, 5.0,  '#26292e', 0.45);
-      addPanel([-12, 2, 0],    [0, Math.PI/2, 0],  24, 4.5,  '#2c2f34', 0.50);
+      addPanel([0, 12, 0],     [Math.PI/2, 0, 0],  10, 10,   '#fffaf2', 1.5);
+      addPanel([0, 2.0, 12],   [0, Math.PI, 0],    20, 4.5,  '#dce3eb', 1.35);
+      addPanel([0, -1, 12],    [0, Math.PI, 0],    24, 3.0,  '#26292e', 0.45);
+      addPanel([-12, 2, 0],    [0, Math.PI/2, 0],  24, 4.5,  '#30343a', 0.55);
       addPanel([12, 2.5, -2],  [0, -Math.PI/2, 0], 14, 3.0,  '#fff0da', 2.4);
       addPanel([0, 4.5, -12],  [0, 0, 0],          24, 2.2,  '#e9f2ff', 2.2);
       addPanel([0, -1, 0],     [-Math.PI/2, 0, 0], 26, 26,   '#383430', 0.55);
@@ -725,10 +725,10 @@
       top:        { pos: [ 0.0, 23.6,  0.4], tgt: [ 0.0, 0.5,  0.0] },
       mastereye:  { pos: [ 3.65, 2.05, -0.15], tgt: [ 5.45, 1.05, -1.65] },
       roomaeye:   { pos: [ 0.45, 2.05, -0.35], tgt: [-1.05, 1.05, -1.85] },
-      batheye:    { pos: [ 5.10, 4.55,  0.35], tgt: [ 5.55, 0.90,  2.75] },
-      kitcheneye: { pos: [ 1.95, 3.95, -1.85], tgt: [ 4.35, 1.10, -4.65] },
+      batheye:    { pos: [ 5.35, 4.10,  1.25], tgt: [ 5.55, 0.88,  2.75] },
+      kitcheneye: { pos: [ 2.85, 3.95, -2.85], tgt: [ 4.35, 1.05, -4.65] },
       masterdesk: { pos: [ 4.55, 2.25, -0.85], tgt: [ 2.75, 0.95, -0.90] },
-      closet:     { pos: [ 3.35, 3.85,  0.65], tgt: [ 3.35, 1.05,  3.05] },
+      closet:     { pos: [ 3.35, 3.45,  1.35], tgt: [ 3.35, 1.15,  3.10] },
       livingeye:  { pos: [-5.35, 2.15,  4.45], tgt: [-5.15, 1.25,  0.55] },
       study:      { pos: [-0.25, 4.90,  0.05], tgt: [-0.67, 0.85,  2.55] },
       sitout:     { pos: [-2.60, 4.40,  9.40], tgt: [-0.30, 0.90,  4.90] },
@@ -836,8 +836,16 @@
         return mat;
       }
       if (n === 'Glass_Clear' || n === 'Glass_Shower') {
-        mat.envMapIntensity = 1.65;
-        mat.roughness = n === 'Glass_Clear' ? 0.03 : 0.16;
+        if (n === 'Glass_Clear') {
+          mat.color.set('#3d4246');
+          mat.opacity = 0.14;
+          mat.roughness = 0.04;
+          mat.envMapIntensity = 1.15;
+        } else {
+          mat.opacity = 0.28;
+          mat.roughness = 0.16;
+          mat.envMapIntensity = 1.35;
+        }
         mat.depthWrite = false;
         return mat;
       }
@@ -1369,9 +1377,9 @@
         if (obj.isMesh) {
           obj.castShadow = true; obj.receiveShadow = true;
           if (obj.material) {
-            if (obj.name.includes('Mir') && !obj.name.includes('Glow')) {
+            if (obj.name.includes('Mir') && !obj.name.includes('Glow') && !obj.name.includes('Rim')) {
               obj.material = new THREE.MeshStandardMaterial({
-                name: 'Mirror_Silver', color: '#f4f7fa', metalness: 0.99, roughness: 0.03, envMapIntensity: 2.1,
+                name: 'Mirror_Silver', color: '#e6edf4', metalness: 0.90, roughness: 0.09, envMapIntensity: 1.65,
               });
             } else {
               if (!enhancedCache.has(obj.material.uuid)) {
