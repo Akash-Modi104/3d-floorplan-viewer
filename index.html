@@ -194,6 +194,54 @@
     .tn-bar-fill { height: 100%; width: 0%; background: #ffffff; transition: width 0.12s linear; }
     .tn-wave { width: 7px; height: 7px; border-radius: 50%; background: #34d399; display: inline-block; animation: pulseDot 1.1s ease-in-out infinite; }
     .tn-wave.muted { background: #737373; animation: none; }
+
+    /* Photorealistic Cycles AgX 360° Panorama Mode (Mobbin Dark Glass, Zero Tailwind) */
+    #pano-bar {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 24;
+      display: none; align-items: center; gap: 6px; flex-wrap: nowrap;
+      max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
+      background: rgba(20,20,20,0.90); color: #ffffff;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 9999px;
+      padding: 6px 8px; box-shadow: 0 14px 44px rgba(0,0,0,0.34);
+    }
+    #pano-bar::-webkit-scrollbar { display: none; }
+    body.pano-mode #pano-bar { display: flex; }
+    .pano-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.18); flex-shrink: 0; }
+    .pano-btn {
+      cursor: pointer; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.10); color: #fff;
+      border-radius: 9999px; padding: 6px 12px; font-size: 11px; font-weight: 600; font-family: inherit;
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      transition: background 0.14s ease, transform 0.14s var(--spring);
+    }
+    .pano-btn:hover { background: rgba(255,255,255,0.20); }
+    .pano-btn.active { background: #ffffff; color: #141414; border-color: #ffffff; }
+    #pano-caption {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 23;
+      display: none; background: rgba(20,20,20,0.82); color: rgba(255,255,255,0.92);
+      backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.12); border-radius: 9999px;
+      padding: 6px 14px; font-size: 10.6px; font-weight: 600; white-space: nowrap;
+      max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+    }
+    body.pano-mode #pano-caption { display: block; }
+    body.pano-mode #tour-narration.open ~ #pano-caption { display: none; }
+    body.pano-mode #tour-narration { bottom: 18px; }
+    #pano-loading {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 25;
+      display: none; background: rgba(20,20,20,0.90); color: #fff; padding: 11px 18px;
+      border-radius: 9999px; font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(20px);
+    }
+    body.pano-mode #hud-top,
+    body.pano-mode #hud-bottom,
+    body.pano-mode #overlay-layer,
+    body.pano-mode #hint-pill,
+    body.pano-mode #inspector,
+    body.pano-mode #side-drawer,
+    body.pano-mode #motion-panel,
+    body.pano-mode #family-panel,
+    body.pano-mode #vignette,
+    body.pano-mode #hover-tip { display: none !important; }
     .motion-dot {
       width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: none;
       box-shadow: 0 0 0 3px rgba(224,180,98,0.32); animation: pulseDot 1.3s ease-in-out infinite;
@@ -549,6 +597,19 @@
     </div>
   </div>
 
+  <!-- Floating Dark-Glass Bar for Photorealistic Cycles AgX 360° Mode -->
+  <div id="pano-bar" role="toolbar" aria-label="Photorealistic 360 Panorama Controls">
+    <button class="pano-btn active" id="pano-exit">← Back to 3D Plan</button>
+    <div class="pano-sep"></div>
+    <div id="pano-rooms" style="display:flex;gap:5px;align-items:center"></div>
+    <div class="pano-sep"></div>
+    <button class="pano-btn" id="pano-spin">Auto-Spin</button>
+    <button class="pano-btn" id="pano-gyro">Gyro</button>
+    <button class="pano-btn" id="pano-tour">▶ Hindi Audio</button>
+  </div>
+  <div id="pano-loading">Loading Cycles 360° panorama…</div>
+  <div id="pano-caption">Exact CAD Cycles AgX 360° · Drag to look around · Scroll or pinch to zoom · All-tile floor (0% wood)</div>
+
   <div id="loader">
     <div class="spinner"></div>
     <div style="font-size:14px;font-weight:700;color:#141414">Preparing 3D Studio &amp; Hindi Audio Tour…</div>
@@ -564,7 +625,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch color palette">Organic Modern 2026</span>
-        <span class="audit-pill" id="ui-ver-pill" title="v30 English UI + Hindi Audio Tour + v28 Room A">v30 · HI Audio</span>
+        <span class="audit-pill" id="ui-ver-pill" title="v31 English UI + Hindi Audio + Cycles Photo 360°">v31 · Photo 360°</span>
         <button class="lang-pill" id="btn-lang" title="Switch website UI language (English / Hindi)">हि</button>
       </div>
     </div>
@@ -578,13 +639,14 @@
       <button id="btn-motion" class="btn" title="Auto-Tour, WASD walkthrough &amp; speed"><span class="motion-dot"></span>Motion</button>
       <button id="btn-gyro" class="btn" title="Phone Gyroscope tilt-to-orbit"><span class="motion-dot"></span>Gyro</button>
       <button id="btn-family" class="btn" title="Place 6-person joint family &amp; analyze">Family 6</button>
+      <button id="btn-pano" class="btn active" title="View photorealistic Cycles AgX 360° interior panorama">Photo 360°</button>
       <button id="btn-2d" class="btn">2D</button>
       <button id="btn-labels" class="btn active">Labels</button>
       <button id="btn-dims" class="btn">Dims</button>
       <button id="btn-palettes" class="btn">Palettes</button>
       <button id="btn-panel" class="btn">Explore</button>
-      <a class="btn" id="lnk-gallery" href="./renders.html?v=30">Gallery</a>
-      <a class="btn gold" id="lnk-boq" href="./cost.html?v=30">₹ BOQ</a>
+      <a class="btn" id="lnk-gallery" href="./renders.html?v=31">Gallery</a>
+      <a class="btn gold" id="lnk-boq" href="./cost.html?v=31">₹ BOQ</a>
       <button id="btn-reset" class="btn">Reset</button>
     </div>
   </div>
@@ -775,6 +837,7 @@
       <button class="btn" id="dock-motion-btn" title="Motion &amp; Gyro controls" style="padding:5px 9px">Motion</button>
       <button class="btn" id="dock-gyro-btn" title="Phone Gyroscope" style="padding:5px 9px">Gyro</button>
       <button class="btn" id="dock-fam-btn" title="Family of 6 Simulator" style="padding:5px 9px">Family 6</button>
+      <button class="btn" id="dock-pano-btn" title="Photorealistic Cycles AgX 360° Panorama" style="padding:5px 9px">Photo 360°</button>
     </div>
     <button class="btn active" data-view="hero">Hero</button>
     <button class="btn" data-view="top">Top Plan</button>
@@ -806,12 +869,12 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js?v=29';
+    } from './catalog.js?v=31';
     import {
       SLAB_TOP as FAM_SLAB, FAMILY_MEMBERS, FAMILY_SCENARIOS,
       buildHumanFigure, buildStatusRing,
-    } from './family_sim.js?v=29';
-    import { TOUR_STOPS } from './tour_hindi.js?v=29';
+    } from './family_sim.js?v=31';
+    import { TOUR_STOPS } from './tour_hindi.js?v=31';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -1721,7 +1784,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=30', (gltf) => {
+    loader.load('./components_scene.glb?v=31', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
@@ -1777,6 +1840,10 @@
       if (focusParam && CATALOG_BY_ID[focusParam]) {
         setTimeout(() => selectObject(focusParam, { fly: true, openPanel: true }), 260);
       }
+      const panoParam = params.get('pano');
+      if (panoParam && PANO_ROOMS.some(r => r.id === panoParam)) {
+        setTimeout(() => enterPanoMode(panoParam), 180);
+      }
 
       const ld = document.getElementById('loader');
       ld.style.opacity = '0'; setTimeout(() => ld.remove(), 350);
@@ -1806,7 +1873,7 @@
       const now = performance.now();
       if (now - lastMove < 35) return;
       lastMove = now;
-      if (e.buttons > 0 || isMobile) { hoverTip.style.display = 'none'; return; }
+      if (e.buttons > 0 || isMobile || panoMode) { hoverTip.style.display = 'none'; return; }
       const hit = pickAt(e.clientX, e.clientY);
       if (hit) {
         const id = hit.userData.catalogId;
@@ -1834,6 +1901,7 @@
 
     renderer.domElement.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
     renderer.domElement.addEventListener('pointerup', (e) => {
+      if (panoMode) return;
       const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
       if (moved > 5) return; // Drag/orbit — do not trigger click selection
       const hit = pickAt(e.clientX, e.clientY);
@@ -1953,6 +2021,7 @@
       document.getElementById('btn-motion').lastChild.textContent = hi ? 'मोशन' : 'Motion';
       document.getElementById('btn-gyro').lastChild.textContent = hi ? 'जायरो' : 'Gyro';
       document.getElementById('btn-family').textContent = hi ? 'परिवार 6' : 'Family 6';
+      document.getElementById('btn-pano').textContent = hi ? 'फ़ोटो 360°' : 'Photo 360°';
       document.getElementById('btn-labels').textContent = hi ? 'नाम' : 'Labels';
       document.getElementById('btn-dims').textContent = hi ? 'नाप' : 'Dims';
       document.getElementById('btn-palettes').textContent = hi ? 'रंग' : 'Palettes';
@@ -1963,6 +2032,9 @@
       document.getElementById('dock-motion-btn').textContent = hi ? 'मोशन' : 'Motion';
       document.getElementById('dock-gyro-btn').textContent = gyroOn ? (hi ? 'जायरो चालू' : 'Gyro On') : (hi ? 'जायरो' : 'Gyro');
       document.getElementById('dock-fam-btn').textContent = hi ? 'परिवार 6' : 'Family 6';
+      document.getElementById('dock-pano-btn').textContent = hi ? 'फ़ोटो 360°' : 'Photo 360°';
+      document.getElementById('pano-exit').textContent = hi ? '← 3D प्लान पर लौटें' : '← Back to 3D Plan';
+      renderPanoRoomButtons();
       document.getElementById('tn-prev').textContent = hi ? '◀ पिछला' : '◀ Prev';
       document.getElementById('tn-next').textContent = hi ? 'अगला ▶' : 'Next ▶';
       document.getElementById('tn-close').textContent = hi ? '✕ बंद' : '✕ Close';
@@ -2039,6 +2111,7 @@
     }
 
     function toggleTour() {
+      if (panoMode) { togglePanoTour(); return; }
       if (tourPlaying) { stopTour(false); }
       else {
         tourPlaying = true;
@@ -2046,19 +2119,19 @@
         startTourStep(tourIdx);
       }
     }
-    document.getElementById('tn-prev').onclick = () => { tourPlaying = true; startTourStep(tourIdx - 1); };
-    document.getElementById('tn-next').onclick = () => { tourPlaying = true; startTourStep(tourIdx + 1); };
+    document.getElementById('tn-prev').onclick = () => { if (panoMode) exitPanoMode(); tourPlaying = true; startTourStep(tourIdx - 1); };
+    document.getElementById('tn-next').onclick = () => { if (panoMode) exitPanoMode(); tourPlaying = true; startTourStep(tourIdx + 1); };
     document.getElementById('tn-play').onclick = toggleTour;
-    document.getElementById('tn-close').onclick = () => stopTour(true);
+    document.getElementById('tn-close').onclick = () => { panoTourPlaying = false; stopTour(true); };
     tnAudioLangBtn.onclick = () => {
       audioLang = audioLang === 'hi' ? 'en' : 'hi';
-      if (tourPlaying && tourAudioOn) speakCurrentStop(TOUR_ORDER[tourIdx].stop);
+      if ((tourPlaying || panoTourPlaying) && tourAudioOn) speakCurrentStop(TOUR_ORDER[tourIdx].stop);
       syncMotionUI();
     };
     document.getElementById('tn-audio').onclick = () => {
       tourAudioOn = !tourAudioOn;
       if (!tourAudioOn) { cancelTourSpeech(); tourSpeechDone = true; tnWave.classList.add('muted'); }
-      else if (tourPlaying) { speakCurrentStop(TOUR_ORDER[tourIdx].stop); }
+      else if (tourPlaying || panoTourPlaying) { speakCurrentStop(TOUR_ORDER[tourIdx].stop); }
       syncMotionUI();
     };
 
@@ -2201,12 +2274,15 @@
       btnGyro.classList.toggle('running', gyroOn);
       dockGyroBtn.classList.toggle('active', gyroOn);
       dockGyroBtn.textContent = gyroOn ? 'Gyro On' : 'Gyro';
+      const pgb = document.getElementById('pano-gyro');
+      if (pgb) { pgb.classList.toggle('active', gyroOn); pgb.textContent = gyroOn ? 'Gyro On' : 'Gyro'; }
       btnGyroPanel.textContent = gyroOn ? 'Disable Gyroscope' : 'Enable Gyroscope';
       btnGyroPanel.classList.toggle('gold', gyroOn);
       gyroStatus.textContent = gyroOn ? (gyroGotEvent ? 'Live' : 'Listening…') : 'Off';
     }
     function calibrateGyro() {
       gyroBase = null;
+      gyroPanoBase = { lon: panoTargetLon, lat: panoTargetLat };
       gyroOff.copy(camera.position).sub(controls.target);
       gyroSph.setFromVector3(gyroOff);
       gyroBaseCam = { theta: gyroSph.theta, phi: gyroSph.phi, radius: gyroSph.radius };
@@ -2234,11 +2310,16 @@
       }
       const dYawDeg = wrapAngleDeg(a - gyroBase.a) + wrapAngleDeg(g - gyroBase.g) * 0.45;
       const dPitchDeg = THREE.MathUtils.clamp(b - gyroBase.b, -65, 65);
-      gyroTargetTheta = gyroBaseCam.theta + THREE.MathUtils.degToRad(dYawDeg) * gyroSens;
-      gyroTargetPhi = THREE.MathUtils.clamp(
-        gyroBaseCam.phi - THREE.MathUtils.degToRad(dPitchDeg) * gyroSens,
-        0.10, controls.maxPolarAngle
-      );
+      if (panoMode) {
+        panoTargetLon = gyroPanoBase.lon - dYawDeg * gyroSens;
+        panoTargetLat = THREE.MathUtils.clamp(gyroPanoBase.lat + dPitchDeg * 0.65 * gyroSens, -78, 78);
+      } else {
+        gyroTargetTheta = gyroBaseCam.theta + THREE.MathUtils.degToRad(dYawDeg) * gyroSens;
+        gyroTargetPhi = THREE.MathUtils.clamp(
+          gyroBaseCam.phi - THREE.MathUtils.degToRad(dPitchDeg) * gyroSens,
+          0.10, controls.maxPolarAngle
+        );
+      }
       gyroReadout.textContent = `α ${a.toFixed(0)}° · β ${b.toFixed(0)}° · γ ${g.toFixed(0)}°`;
       gyroStatus.textContent = 'Live';
     }
@@ -2417,10 +2498,207 @@
     const WORLD_UP = new THREE.Vector3(0, 1, 0);
     const isTypingTarget = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
 
+    // ---------- Photorealistic Cycles AgX 360° Equirectangular Sphere Viewer ----------
+    const PANO_ROOMS = [
+      {
+        id: 'tv_living',
+        url: './renders/pano_tv_living_360.jpg?v=31',
+        label: 'TV Living · Cycles 360°',
+        labelHi: 'टीवी लिविंग · 360° फ़ोटो',
+        caption: 'TV Living (11\'0" × 22\'6") · True Blender Cycles AgX 360° · Drag to look · Scroll/pinch to zoom · 0% wood floor',
+        tourIdx: 2,
+        initLon: 180,
+        initLat: -3,
+      },
+    ];
+    let panoMode = false, activePanoId = 'tv_living';
+    let panoLon = 180, panoLat = -3, panoTargetLon = 180, panoTargetLat = -3;
+    let panoDragging = false, panoDragX = 0, panoDragY = 0, panoDragLon = 180, panoDragLat = -3;
+    let panoAutoSpin = false, panoTourPlaying = false, panoTourOrbit = 0, panoTourStartLon = 180;
+    let gyroPanoBase = { lon: 180, lat: -3 };
+    const panoScene = new THREE.Scene();
+    const panoCamera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 100);
+    panoCamera.position.set(0, 0, 0);
+    const panoGeo = new THREE.SphereGeometry(40, 64, 40);
+    panoGeo.scale(-1, 1, 1); // Inside-out sphere, un-mirrored
+    const panoMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const panoMesh = new THREE.Mesh(panoGeo, panoMat);
+    panoScene.add(panoMesh);
+    const panoTexCache = new Map();
+    const panoLoader = new THREE.TextureLoader();
+    const panoLoadingEl = document.getElementById('pano-loading');
+    const panoCaptionEl = document.getElementById('pano-caption');
+    const panoSpinBtn = document.getElementById('pano-spin');
+    const panoTourBtn = document.getElementById('pano-tour');
+    const panoGyroBtn = document.getElementById('pano-gyro');
+    const panoTargetVec = new THREE.Vector3();
+
+    function renderPanoRoomButtons() {
+      const box = document.getElementById('pano-rooms');
+      if (!box) return;
+      const hi = currentLang === 'hi';
+      box.innerHTML = PANO_ROOMS.map(r =>
+        `<button class="pano-btn ${r.id === activePanoId ? 'active' : ''}" data-pano-id="${r.id}">${hi ? r.labelHi : r.label}</button>`
+      ).join('');
+      box.querySelectorAll('[data-pano-id]').forEach(b => {
+        b.onclick = () => loadPanoRoom(b.dataset.panoId);
+      });
+    }
+
+    function loadPanoRoom(roomId) {
+      const r = PANO_ROOMS.find(x => x.id === roomId) || PANO_ROOMS[0];
+      activePanoId = r.id;
+      panoLon = panoTargetLon = r.initLon;
+      panoLat = panoTargetLat = r.initLat;
+      gyroPanoBase = { lon: r.initLon, lat: r.initLat };
+      panoCaptionEl.textContent = r.caption;
+      renderPanoRoomButtons();
+      if (panoTexCache.has(r.url)) {
+        panoMat.map = panoTexCache.get(r.url);
+        panoMat.needsUpdate = true;
+        panoLoadingEl.style.display = 'none';
+        return;
+      }
+      panoLoadingEl.style.display = 'block';
+      panoLoader.load(r.url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+        panoTexCache.set(r.url, tex);
+        if (activePanoId === r.id) {
+          panoMat.map = tex;
+          panoMat.needsUpdate = true;
+        }
+        panoLoadingEl.style.display = 'none';
+      }, undefined, () => {
+        panoLoadingEl.textContent = 'Panorama failed to load — click Back to 3D Plan';
+      });
+    }
+
+    function enterPanoMode(roomId = 'tv_living') {
+      stopTour(true);
+      panoTourPlaying = false;
+      panoAutoSpin = false;
+      panoSpinBtn.classList.remove('active');
+      panoTourBtn.classList.remove('active');
+      controls.autoRotate = false; btnSpin.classList.remove('active');
+      controls.enabled = false;
+      tween = null;
+      panoMode = true;
+      document.body.classList.add('pano-mode');
+      hoverTip.style.display = 'none';
+      panoCamera.aspect = window.innerWidth / window.innerHeight;
+      panoCamera.fov = isMobile ? 74 : 66;
+      panoCamera.updateProjectionMatrix();
+      loadPanoRoom(roomId);
+      syncGyroUI();
+    }
+
+    function exitPanoMode() {
+      if (!panoMode) return;
+      panoMode = false;
+      panoTourPlaying = false;
+      panoAutoSpin = false;
+      cancelTourSpeech();
+      tnCard.classList.remove('open');
+      panoLoadingEl.style.display = 'none';
+      document.body.classList.remove('pano-mode');
+      controls.enabled = true;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      syncMotionUI();
+    }
+
+    function togglePanoTour() {
+      const r = PANO_ROOMS.find(x => x.id === activePanoId) || PANO_ROOMS[0];
+      if (panoTourPlaying) {
+        panoTourPlaying = false;
+        panoTourBtn.classList.remove('active');
+        panoTourBtn.textContent = '▶ Hindi Audio';
+        cancelTourSpeech();
+        tnWave.classList.add('muted');
+        tnPlay.textContent = '▶ Resume';
+        return;
+      }
+      tourIdx = r.tourIdx;
+      const stop = TOUR_ORDER[tourIdx].stop;
+      panoTourPlaying = true;
+      panoAutoSpin = false;
+      panoSpinBtn.classList.remove('active');
+      panoTourOrbit = 0;
+      panoTourStartLon = panoLon;
+      panoTourBtn.classList.add('active');
+      panoTourBtn.textContent = '⏸ Stop Audio';
+      tnCard.classList.add('open');
+      const hi = currentLang === 'hi';
+      tnStep.textContent = `360° Photo`;
+      tnTitle.textContent = hi ? stop.hi.title : stop.en.title;
+      tnWhy.textContent = hi ? stop.hi.why : stop.en.why;
+      tnDeg.textContent = '0° / 360°';
+      tnFill.style.width = '0%';
+      tnPlay.textContent = '⏸ Pause';
+      speakCurrentStop(stop);
+      syncMotionUI();
+    }
+
+    document.getElementById('btn-pano').onclick = () => enterPanoMode(activePanoId);
+    document.getElementById('dock-pano-btn').onclick = () => enterPanoMode(activePanoId);
+    document.getElementById('pano-exit').onclick = exitPanoMode;
+    panoSpinBtn.onclick = () => {
+      panoAutoSpin = !panoAutoSpin;
+      panoSpinBtn.classList.toggle('active', panoAutoSpin);
+    };
+    panoGyroBtn.onclick = toggleGyro;
+    panoTourBtn.onclick = togglePanoTour;
+
+    // Pano pointer drag + pinch/wheel zoom (does not touch 3D OrbitControls)
+    const panoPts = new Map();
+    let panoPinchDist = null;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (!panoMode) return;
+      panoPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (panoPts.size === 2) {
+        const [a, b] = [...panoPts.values()];
+        panoPinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+        panoDragging = false;
+        return;
+      }
+      panoDragging = true;
+      panoDragX = e.clientX; panoDragY = e.clientY;
+      panoDragLon = panoTargetLon; panoDragLat = panoTargetLat;
+      if (panoTourPlaying) { panoTourPlaying = false; panoTourBtn.classList.remove('active'); panoTourBtn.textContent = '▶ Hindi Audio'; }
+      panoAutoSpin = false; panoSpinBtn.classList.remove('active');
+    });
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (!panoMode) return;
+      if (panoPts.has(e.pointerId)) panoPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (panoPts.size === 2 && panoPinchDist) {
+        const [a, b] = [...panoPts.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        panoCamera.fov = THREE.MathUtils.clamp(panoCamera.fov + (panoPinchDist - d) * 0.14, 35, 88);
+        panoCamera.updateProjectionMatrix();
+        panoPinchDist = d;
+        return;
+      }
+      if (!panoDragging) return;
+      panoTargetLon = panoDragLon + (panoDragX - e.clientX) * 0.16;
+      panoTargetLat = THREE.MathUtils.clamp(panoDragLat + (e.clientY - panoDragY) * 0.16, -78, 78);
+    });
+    const endPanoPtr = (e) => { panoPts.delete(e.pointerId); if (panoPts.size < 2) panoPinchDist = null; panoDragging = false; };
+    renderer.domElement.addEventListener('pointerup', endPanoPtr);
+    renderer.domElement.addEventListener('pointercancel', endPanoPtr);
+    renderer.domElement.addEventListener('pointerleave', endPanoPtr);
+    renderer.domElement.addEventListener('wheel', (e) => {
+      if (!panoMode) return;
+      e.preventDefault();
+      panoCamera.fov = THREE.MathUtils.clamp(panoCamera.fov + e.deltaY * 0.04, 35, 88);
+      panoCamera.updateProjectionMatrix();
+    }, { passive: false });
+
     window.addEventListener('keydown', (e) => {
       if (isTypingTarget(e.target)) return;
       const k = e.key.toLowerCase();
-      if (k === 'escape') { clearSelection(); stopTour(); stopGyro(); return; }
+      if (k === 'escape') { if (panoMode) exitPanoMode(); clearSelection(); stopTour(); stopGyro(); return; }
       if (e.code === 'Space') { e.preventDefault(); toggleTour(); return; }
       if (['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)) {
         if (k.startsWith('arrow')) e.preventDefault();
@@ -2513,6 +2791,7 @@
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      panoCamera.aspect = window.innerWidth / window.innerHeight; panoCamera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       if (composer) composer.setSize(window.innerWidth, window.innerHeight);
       if (gtaoPass) gtaoPass.setSize(window.innerWidth, window.innerHeight);
@@ -2622,6 +2901,38 @@
           startTourStep(tourIdx + 1);
         }
       }
+      if (panoMode) {
+        if (panoTourPlaying) {
+          const stepDeg = (360 / 16.0) * dt;
+          panoTourOrbit = Math.min(360, panoTourOrbit + stepDeg);
+          panoTargetLon = panoTourStartLon + panoTourOrbit;
+          tnFill.style.width = ((panoTourOrbit / 360) * 100).toFixed(1) + '%';
+          tnDeg.textContent = `${Math.round(panoTourOrbit)}° / 360°`;
+          if (panoTourOrbit >= 360 && tourSpeechDone) {
+            panoTourPlaying = false;
+            panoTourBtn.classList.remove('active');
+            panoTourBtn.textContent = '▶ Hindi Audio';
+            tnPlay.textContent = '▶ Replay';
+          }
+        } else if (panoAutoSpin && !panoDragging) {
+          panoTargetLon += dt * 11.0;
+        }
+        const pLerp = 1 - Math.exp(-dt * 10.0);
+        panoLon += (panoTargetLon - panoLon) * pLerp;
+        panoLat += (panoTargetLat - panoLat) * pLerp;
+        const phi = THREE.MathUtils.degToRad(90 - panoLat);
+        const theta = THREE.MathUtils.degToRad(panoLon);
+        panoTargetVec.set(
+          Math.sin(phi) * Math.cos(theta),
+          Math.cos(phi),
+          Math.sin(phi) * Math.sin(theta)
+        );
+        panoCamera.lookAt(panoTargetVec);
+        renderer.toneMapping = THREE.NoToneMapping;
+        renderer.render(panoScene, panoCamera);
+        return;
+      }
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
       controls.update();
       if (composer) composer.render(); else renderer.render(scene, camera);
       updateOverlays();
