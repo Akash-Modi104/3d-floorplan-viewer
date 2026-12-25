@@ -869,6 +869,7 @@
       <button class="tn-btn primary" id="sd-play">⏸ Pause</button>
       <button class="tn-btn" id="sd-next-beat">Beat ⏭</button>
       <button class="tn-btn" id="sd-next-room">Room ▶</button>
+      <button class="tn-btn primary" id="sd-rotate" title="Smooth continuous room rotation (works even with audio muted)">↻ Rotate</button>
       <button class="tn-btn" id="sd-rate">1.0×</button>
       <button class="tn-btn" id="sd-audio">🔊 HI</button>
       <button class="tn-btn" id="sd-lang">Voice: HI→EN</button>
@@ -923,7 +924,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch color palette">Organic Modern 2026</span>
-        <span class="audit-pill" id="ui-ver-pill" title="v33 Single Master App + ElevenLabs Hindi Studio Audio">v33 · ElevenLabs HI</span>
+        <span class="audit-pill" id="ui-ver-pill" title="v34 Refined Master + Dressing + Bath D + Room A + Timeless ElevenLabs Audio">v34 · Refined Suite</span>
         <button class="lang-pill" id="btn-lang" title="Switch website UI language (English / Hindi)">हि</button>
       </div>
     </div>
@@ -1176,9 +1177,9 @@
       buildHumanFigure, buildStatusRing,
     } from './family_sim.js?v=31';
     import { TOUR_STOPS } from './tour_hindi.js?v=31';
-    import { STORY_CHAPTERS } from './story_data.js?v=33';
-    import { createStoryEngine } from './story_engine.js?v=33';
-    import { mountGalleryView, mountBoqView } from './master_views.js?v=33';
+    import { STORY_CHAPTERS } from './story_data.js?v=34';
+    import { createStoryEngine } from './story_engine.js?v=34';
+    import { mountGalleryView, mountBoqView } from './master_views.js?v=34';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -2098,7 +2099,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=31', (gltf) => {
+    loader.load('./components_scene.glb?v=34', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
@@ -2903,15 +2904,37 @@
 
     let storySheetTab = 'story';
     let storyCamYielded = false;
-    let storyOrbitBase = null, storyOrbitRad = 0, storyOrbitTargetDeg = 16;
+    let storyAutoRotate = true; // Rotates smoothly around room EVEN when audio is muted/paused!
+    let storyOrbitBase = null, storyOrbitRad = 0, storyOrbitTargetDeg = 360;
     const storySph = new THREE.Spherical(), storyOff = new THREE.Vector3();
+    const sdRotateBtn = document.getElementById('sd-rotate');
+    const syncStoryRotateBtn = () => {
+      if (!sdRotateBtn) return;
+      const active = storyAutoRotate && !storyCamYielded;
+      sdRotateBtn.classList.toggle('primary', active);
+      sdRotateBtn.textContent = active ? '↻ Rotate On' : '↻ Rotate Off';
+    };
+    sdRotateBtn.onclick = () => {
+      if (storyAutoRotate && !storyCamYielded) {
+        storyAutoRotate = false;
+      } else {
+        storyAutoRotate = true;
+        storyCamYielded = false;
+        storyOff.copy(camera.position).sub(controls.target);
+        storySph.setFromVector3(storyOff);
+        storyOrbitBase = { theta: storySph.theta, phi: storySph.phi, radius: Math.max(1.5, storySph.radius) };
+        storyOrbitRad = 0;
+      }
+      syncStoryRotateBtn();
+    };
 
     const storyEngine = createStoryEngine({
       onCameraCue: (ch, beat) => {
         storyCamYielded = false;
         storyOrbitBase = null;
         storyOrbitRad = 0;
-        storyOrbitTargetDeg = beat.cam?.orbitDeg ?? 14;
+        storyOrbitTargetDeg = 360;
+        syncStoryRotateBtn();
         if (panoMode && ch.id === 'tv_living') {
           panoTourStartLon = panoLon;
           panoTourOrbit = 0;
@@ -3348,7 +3371,7 @@
     document.getElementById('btn-motion-reset').onclick = doResetAll;
     controls.addEventListener('start', () => {
       tween = null;
-      if (storyEngine.getState().open) { storyCamYielded = true; storyOrbitBase = null; }
+      if (storyEngine.getState().open) { storyCamYielded = true; storyOrbitBase = null; syncStoryRotateBtn(); }
       if (tourPlaying) stopTour();
       if (gyroOn && gyroGotEvent) calibrateGyro();
     });
@@ -3506,17 +3529,26 @@
       if (stNow.open) {
         storyEngine.tick(dt);
         sdProgFill.style.width = storyEngine.getProgressPct().toFixed(1) + '%';
-        if (!tween && stNow.playing && !storyCamYielded && !panoMode && storyOrbitBase) {
-          const maxRad = THREE.MathUtils.degToRad(Math.max(4, storyOrbitTargetDeg));
-          if (storyOrbitRad < maxRad) {
-            storyOrbitRad = Math.min(maxRad, storyOrbitRad + dt * 0.055 * motionSpeed);
-            storySph.set(storyOrbitBase.radius, storyOrbitBase.phi, storyOrbitBase.theta + storyOrbitRad * spinDir);
-            storyOff.setFromSpherical(storySph);
-            camera.position.copy(controls.target).add(storyOff);
+        // Smooth full 360° continuous room rotation INDEPENDENT of audio mute or play/pause!
+        if (!tween && storyAutoRotate && !storyCamYielded && !panoMode) {
+          if (!storyOrbitBase) {
+            storyOff.copy(camera.position).sub(controls.target);
+            storySph.setFromVector3(storyOff);
+            storyOrbitBase = { theta: storySph.theta, phi: storySph.phi, radius: Math.max(1.5, storySph.radius) };
+            storyOrbitRad = 0;
           }
+          // Gentle full-circle orbit (~22 sec per 360° turn, scaled by Motion Speed)
+          const rotSpeed = ((Math.PI * 2) / Math.max(10, 24.0 / Math.max(0.4, motionSpeed))) * spinDir;
+          storyOrbitRad = (storyOrbitRad + rotSpeed * dt) % (Math.PI * 2);
+          storySph.set(storyOrbitBase.radius, storyOrbitBase.phi, storyOrbitBase.theta + storyOrbitRad);
+          storyOff.setFromSpherical(storySph);
+          camera.position.copy(controls.target).add(storyOff);
         }
       }
       if (panoMode) {
+        if (stNow.open && storyAutoRotate && !panoDragging && !panoTourPlaying) {
+          panoTargetLon += dt * 11.5 * motionSpeed;
+        }
         if (panoTourPlaying) {
           const stepDeg = (360 / 16.0) * dt;
           panoTourOrbit = Math.min(360, panoTourOrbit + stepDeg);
