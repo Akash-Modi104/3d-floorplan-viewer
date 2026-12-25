@@ -724,9 +724,9 @@
     const VIEWS = {
       hero:       { pos: [ 8.4, 13.6, 16.0], tgt: [ 0.0, 0.9,  0.2] },
       top:        { pos: [ 0.0, 23.6,  0.4], tgt: [ 0.0, 0.5,  0.0] },
-      mastereye:  { pos: [ 3.65, 2.05, -0.15], tgt: [ 5.45, 1.05, -1.65] },
+      mastereye:  { pos: [ 3.35, 3.65, -2.05], tgt: [ 5.30, 0.90,  0.15] },
       roomaeye:   { pos: [ 0.45, 2.05, -0.35], tgt: [-1.05, 1.05, -1.85] },
-      batheye:    { pos: [ 5.35, 4.10,  1.25], tgt: [ 5.55, 0.88,  2.75] },
+      batheye:    { pos: [ 5.00, 4.35,  2.55], tgt: [ 5.55, 0.92,  1.65] },
       kitcheneye: { pos: [ 2.85, 3.95, -2.85], tgt: [ 4.35, 1.05, -4.65] },
       masterdesk: { pos: [ 4.55, 2.25, -0.85], tgt: [ 2.75, 0.95, -0.90] },
       closet:     { pos: [ 3.35, 3.45,  1.35], tgt: [ 3.35, 1.15,  3.10] },
@@ -1372,7 +1372,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=21', (gltf) => {
+    loader.load('./components_scene.glb?v=22', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
