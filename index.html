@@ -9,31 +9,37 @@
   <title>Modern Residence — Realistic 3D Studio &amp; Inspector</title>
   <style>
     :root {
-      --bg-glass: rgba(255,253,249,0.88);
-      --bg-card: rgba(245,241,234,0.92);
-      --bg-panel: rgba(255,253,249,0.95);
+      --bg-glass: rgba(255,253,249,0.84);
+      --bg-card: rgba(244,239,231,0.90);
+      --bg-panel: rgba(255,253,249,0.92);
+      --bg-tile: rgba(255,255,255,0.68);
       --ink: #1a2229;
       --muted: #5a6570;
       --accent: #224635;
-      --accent-soft: #e6efe9;
+      --accent-soft: #e4efe8;
       --gold: #a97b32;
       --gold-bright: #e0b462;
-      --line: rgba(25,35,45,0.11);
-      --shadow: 0 10px 32px rgba(15,24,34,0.16);
+      --line: rgba(25,35,45,0.10);
+      --bento-radius: 18px;
+      --tile-radius: 13px;
+      --bento-gap: 8px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow: 0 12px 34px rgba(15,24,34,0.14), inset 0 1px 0 rgba(255,255,255,0.55);
       --pass-bg: #e3f4ea;
       --pass-ink: #165c36;
     }
     body.night {
-      --bg-glass: rgba(16,22,32,0.82);
-      --bg-card: rgba(30,38,52,0.86);
-      --bg-panel: rgba(17,23,34,0.94);
+      --bg-glass: rgba(16,22,32,0.80);
+      --bg-card: rgba(28,36,50,0.86);
+      --bg-panel: rgba(15,21,32,0.92);
+      --bg-tile: rgba(34,44,62,0.68);
       --ink: #f2ebe0;
       --muted: #aab5c2;
       --accent: #3d7a5b;
-      --accent-soft: rgba(58,118,88,0.22);
+      --accent-soft: rgba(58,118,88,0.24);
       --gold: #d2a252;
-      --line: rgba(255,225,180,0.15);
-      --shadow: 0 12px 36px rgba(0,0,0,0.45);
+      --line: rgba(255,225,180,0.14);
+      --shadow: 0 14px 40px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,240,210,0.06);
       --pass-bg: rgba(39,122,76,0.28);
       --pass-ink: #8ce3b1;
     }
@@ -96,92 +102,112 @@
       white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* Glass Panels & Top HUD */
+    /* Glass Bento Panels & Top HUD */
     .glass {
       pointer-events: auto;
-      background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow);
-      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      background: var(--bg-glass); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--line); border-radius: var(--bento-radius); box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.22s var(--spring);
     }
     #hud-top {
       position: fixed; top: 10px; left: 10px; right: 10px; z-index: 12;
-      display: flex; align-items: flex-start; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       pointer-events: none; gap: 8px; flex-wrap: wrap;
     }
-    .brand { padding: 7px 12px; display: flex; align-items: center; gap: 10px; }
-    .brand h1 { font-size: 13px; font-weight: 850; letter-spacing: -0.015em; line-height: 1.2; }
-    .brand p { font-size: 10px; color: var(--muted); margin-top: 1px; }
+    .brand { padding: 7px 13px; display: flex; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 13px; font-weight: 850; letter-spacing: -0.02em; line-height: 1.18; }
+    .brand p { font-size: 9.8px; color: var(--muted); margin-top: 1px; }
+    .brand-badges { display: flex; align-items: center; gap: 5px; }
     .pal-pill {
-      font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+      font-size: 9.2px; font-weight: 760; padding: 3.5px 9px; border-radius: 99px;
       background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line);
-      cursor: pointer; white-space: nowrap;
+      cursor: pointer; white-space: nowrap; transition: transform 0.16s var(--spring);
     }
-    .toolbar { display: flex; gap: 4px; padding: 4px; flex-wrap: wrap; align-items: center; }
+    .pal-pill:hover { transform: translateY(-1px); }
+    .audit-pill {
+      font-size: 8.8px; font-weight: 800; padding: 3px 7px; border-radius: 99px;
+      background: var(--pass-bg); color: var(--pass-ink); border: 1px solid rgba(22,92,54,0.16);
+      white-space: nowrap;
+    }
+    .toolbar { display: flex; gap: 4px; padding: 4.5px; flex-wrap: wrap; align-items: center; }
+    .mood-seg { display: flex; gap: 2px; background: rgba(0,0,0,0.05); padding: 2px; border-radius: 11px; }
+    body.night .mood-seg { background: rgba(255,255,255,0.06); }
     .sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
     .btn {
       pointer-events: auto; cursor: pointer;
       border: 1px solid var(--line);
-      background: rgba(255,255,255,0.88); color: #1b242e;
-      border-radius: 8px; padding: 5.5px 8.5px; font-size: 10.8px; font-weight: 680;
-      transition: all 0.14s ease; white-space: nowrap; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 4px; font-family: inherit;
+      background: var(--bg-tile); color: var(--ink);
+      border-radius: 10px; padding: 5.5px 9px; font-size: 10.6px; font-weight: 690;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--spring);
+      white-space: nowrap; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-family: inherit;
+      user-select: none; -webkit-user-select: none;
     }
-    body.night .btn { background: rgba(34,42,56,0.92); color: #ede5d8; }
-    .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; }
+    .mood-seg .btn { border: none; background: transparent; border-radius: 9px; padding: 4.5px 8px; }
+    .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
     .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn.mood.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .btn.mood.active { background: var(--gold); color: #fff; }
     .btn.gold { background: var(--gold); color: #fff; border-color: var(--gold); }
-    .btn.gold:hover { background: #8f6522; }
-
-    /* LEFT: In-Page 15-Parameter Object Details Inspector */
-    #inspector {
-      position: fixed; top: 66px; left: 10px; bottom: 68px; width: 368px; max-width: calc(100vw - 20px);
-      z-index: 14; display: none; flex-direction: column; overflow: hidden;
-      background: var(--bg-panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(169,123,50,0.34); border-radius: 15px; box-shadow: 0 18px 46px rgba(10,16,24,0.28);
+    .btn.gold:hover { background: #8f6522; border-color: #8f6522; }
+    .motion-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: none;
+      box-shadow: 0 0 0 3px rgba(224,180,98,0.32); animation: pulseDot 1.3s ease-in-out infinite;
     }
-    #inspector.open { display: flex; animation: slideInL 0.2s cubic-bezier(.2,.8,.2,1); }
-    @keyframes slideInL { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
+    #btn-motion.running .motion-dot { display: inline-block; }
+    @keyframes pulseDot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.65; } }
+
+    /* LEFT: In-Page 15-Parameter Bento Object Inspector */
+    #inspector {
+      position: fixed; top: 66px; left: 10px; bottom: 72px; width: 374px; max-width: calc(100vw - 20px);
+      z-index: 14; display: none; flex-direction: column; overflow: hidden;
+      background: var(--bg-panel); backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(169,123,50,0.34); border-radius: var(--bento-radius);
+      box-shadow: 0 20px 50px rgba(10,16,24,0.26), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    #inspector.open { display: flex; animation: slideInL 0.28s var(--spring); }
+    @keyframes slideInL { from { opacity: 0; transform: translateX(-16px) scale(0.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
     .insp-head {
-      padding: 12px 14px 10px; border-bottom: 1px solid var(--line);
-      background: linear-gradient(135deg, rgba(169,123,50,0.12), rgba(34,70,53,0.08));
+      padding: 13px 14px 11px; border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(169,123,50,0.14), rgba(34,70,53,0.08));
     }
     .insp-badges { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; flex-wrap: wrap; }
     .badge {
-      font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
-      padding: 2px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent);
+      font-size: 8.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2.5px 7.5px; border-radius: 99px; background: var(--accent-soft); color: var(--accent);
     }
     .badge.gold { background: rgba(169,123,50,0.18); color: #8c611b; }
     body.night .badge.gold { color: #f0ca7d; }
     .insp-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .insp-title { font-size: 14.5px; font-weight: 850; line-height: 1.22; letter-spacing: -0.015em; }
-    .insp-sub { font-size: 10.8px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+    .insp-title { font-size: 14.5px; font-weight: 850; line-height: 1.22; letter-spacing: -0.02em; }
+    .insp-sub { font-size: 10.6px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
     .insp-actions {
       display: flex; gap: 4px; padding: 7px 12px; border-bottom: 1px solid var(--line);
       overflow-x: auto; scrollbar-width: none; background: rgba(0,0,0,0.02);
     }
     .insp-actions::-webkit-scrollbar { display: none; }
-    .insp-actions .btn { padding: 4.5px 8px; font-size: 10.2px; }
-    .insp-body { flex: 1; overflow-y: auto; padding: 10px 12px 16px; font-size: 11px; }
+    .insp-actions .btn { padding: 4.5px 8.5px; font-size: 10px; border-radius: 8px; }
+    .insp-body { flex: 1; overflow-y: auto; padding: 10px 11px 16px; font-size: 11px; display: flex; flex-direction: column; gap: 7px; }
 
-    /* 15-Parameter Cards */
+    /* 15-Parameter Bento Cards */
     .p-sec {
-      background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
-      padding: 8px 10px; margin-bottom: 7px;
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--tile-radius);
+      padding: 9px 10.5px; transition: border-color 0.16s ease, transform 0.16s var(--spring);
     }
+    .p-sec:hover { border-color: rgba(169,123,50,0.34); }
     .p-lbl {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 9.2px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--gold); margin-bottom: 4px;
+      font-size: 9px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.055em;
+      color: var(--gold); margin-bottom: 5px;
     }
     .p-num {
-      font-size: 8.5px; font-weight: 800; background: rgba(169,123,50,0.16);
-      color: var(--gold); padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, monospace;
+      font-size: 8.2px; font-weight: 800; background: rgba(169,123,50,0.16);
+      color: var(--gold); padding: 1.5px 5.5px; border-radius: 5px; font-family: ui-monospace, monospace;
     }
-    .p-val { font-size: 11px; color: var(--ink); line-height: 1.4; }
-    .p-muted { font-size: 10px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
-    .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 3px; }
-    .kv-box { background: rgba(255,255,255,0.62); border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; }
+    .p-val { font-size: 10.9px; color: var(--ink); line-height: 1.42; }
+    .p-muted { font-size: 9.8px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
+    .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
+    .kv-box { background: var(--bg-tile); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
     body.night .kv-box { background: rgba(15,20,30,0.5); }
     .kv-k { font-size: 8.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
     .kv-v { font-size: 10.6px; font-weight: 780; margin-top: 1px; font-variant-numeric: tabular-nums; }
@@ -248,13 +274,55 @@
     details.tech summary { cursor: pointer; font-weight: 750; font-size: 10px; color: var(--muted); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.2px; word-break: break-all; }
 
-    /* RIGHT: Explore / Palettes / Layers / Download Drawer */
+    /* RIGHT: Explore / Palettes / Layers / Download Bento Drawer */
     #side-drawer {
-      position: fixed; top: 66px; right: 10px; bottom: 68px; width: 306px; max-width: calc(100vw - 20px);
+      position: fixed; top: 66px; right: 10px; bottom: 72px; width: 314px; max-width: calc(100vw - 20px);
       z-index: 13; display: none; flex-direction: column; overflow: hidden;
     }
-    #side-drawer.open { display: flex; animation: slideInR 0.18s ease; }
-    @keyframes slideInR { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+    #side-drawer.open { display: flex; animation: slideInR 0.26s var(--spring); }
+    @keyframes slideInR { from { opacity: 0; transform: translateX(16px) scale(0.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+
+    /* RIGHT: Collapsible Motion Control Bento Panel */
+    #motion-panel {
+      position: fixed; top: 66px; right: 10px; width: 304px; max-width: calc(100vw - 20px); max-height: calc(100vh - 148px);
+      z-index: 14; display: none; flex-direction: column; overflow: hidden;
+    }
+    #motion-panel.open { display: flex; animation: slideInR 0.26s var(--spring); }
+    .motion-body { padding: 10px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mtile {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--tile-radius);
+      padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mtile.span2 { grid-column: span 2; }
+    .mt-hd { display: flex; align-items: center; justify-content: space-between; font-size: 9px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.055em; color: var(--gold); }
+    .mt-val { font-size: 9.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 1.5px 6px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+    .tour-bar { width: 100%; height: 4px; background: rgba(0,0,0,0.09); border-radius: 99px; overflow: hidden; }
+    body.night .tour-bar { background: rgba(255,255,255,0.12); }
+    .tour-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 99px; transition: width 0.12s linear; }
+    .tour-row { display: grid; grid-template-columns: auto 1fr auto; gap: 5px; }
+    .tour-room { font-size: 11.4px; font-weight: 820; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .speed-range { width: 100%; accent-color: var(--gold); cursor: pointer; height: 5px; }
+    .preset-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .preset-2x2 .btn { padding: 6px 5px; font-size: 9.8px; border-radius: 9px; }
+    .pad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .pad-grid .btn { padding: 6px 4px; font-size: 10.2px; border-radius: 9px; }
+    .key-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 9.4px; color: var(--muted); }
+    .kcap {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 5px;
+      border-radius: 6px; border: 1px solid var(--line); background: var(--bg-tile); color: var(--ink);
+      font-size: 9px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, monospace; box-shadow: 0 1px 0 var(--line);
+    }
+    .privacy-bento {
+      background: linear-gradient(135deg, rgba(34,70,53,0.09), rgba(169,123,50,0.09));
+      border: 1px solid rgba(34,70,53,0.22); border-radius: var(--tile-radius); padding: 9px 10px; margin-bottom: 10px;
+    }
+    .privacy-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; }
+    .pm-chip {
+      background: var(--bg-tile); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px;
+      font-size: 9px; line-height: 1.25; cursor: pointer; text-align: left; color: var(--ink); font-family: inherit;
+    }
+    .pm-chip:hover { border-color: var(--gold); }
+    .pm-chip b { display: block; font-size: 9px; color: var(--accent); }
     .drawer-head {
       display: flex; align-items: center; justify-content: space-between;
       padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 12.2px; font-weight: 800;
@@ -308,13 +376,15 @@
     .dl-card .dm { font-size: 9.8px; color: var(--muted); margin-top: 1px; }
     .dl-card:hover .dm { color: rgba(255,255,255,0.82); }
 
-    /* Bottom Camera Presets */
+    /* Bottom Camera & Tour Bento Dock */
     #hud-bottom {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 12;
-      display: flex; gap: 4px; padding: 5px; border-radius: 13px;
+      display: flex; align-items: center; gap: 4px; padding: 5px 6px; border-radius: var(--bento-radius);
       max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none;
     }
     #hud-bottom::-webkit-scrollbar { display: none; }
+    .dock-tour { display: flex; align-items: center; gap: 3px; padding-right: 4px; border-right: 1px solid var(--line); margin-right: 2px; }
+    #dock-tour-btn { min-width: 68px; }
 
     /* Loader */
     #loader {
@@ -331,14 +401,16 @@
     #err { color: #b42318; font-size: 12px; margin-top: 8px; padding: 0 20px; text-align: center; }
 
     @media (max-width: 780px) {
-      .brand p { display: none; }
-      #inspector {
-        top: auto; left: 8px; right: 8px; bottom: 62px; width: auto; height: 54vh;
+      .brand p, .audit-pill { display: none; }
+      #inspector, #side-drawer, #motion-panel {
+        top: auto; left: 8px; right: 8px; bottom: 64px; width: auto; max-height: 54vh;
       }
-      #side-drawer {
-        top: auto; left: 8px; right: 8px; bottom: 62px; width: auto; height: 52vh;
-      }
+      #inspector { height: 54vh; }
+      #side-drawer { height: 52vh; }
       #hint-pill { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.05ms !important; }
     }
   </style>
   <script type="importmap">
@@ -359,8 +431,8 @@
 
   <div id="loader">
     <div class="spinner"></div>
-    <div style="font-size:13.5px;font-weight:800;color:#232e38">Preparing realistic 3D studio &amp; metadata catalog…</div>
-    <div style="font-size:11px;color:#5a6570;margin-top:3px">940 clickable meshes · 4 sourced palettes · 15-parameter inspector</div>
+    <div style="font-size:13.5px;font-weight:800;color:#232e38">Preparing realistic 3D Bento studio &amp; metadata catalog…</div>
+    <div style="font-size:11px;color:#5a6570;margin-top:3px">985 clickable meshes · 4 sourced palettes · 88/88 audit PASS · 15-parameter inspector</div>
     <div id="err"></div>
   </div>
 
@@ -368,26 +440,102 @@
     <div class="glass brand">
       <div>
         <h1>Modern Residence — 3D Studio</h1>
-        <p>1,430 sq ft · Click any object for 15 specs, ₹ cost &amp; sources</p>
+        <p>1,430 sq ft · India-proof all-tile · Click any object for 15 specs</p>
       </div>
-      <span class="pal-pill" id="active-pal-pill" title="Switch modern color palette">Organic Modern 2026</span>
+      <div class="brand-badges">
+        <span class="pal-pill" id="active-pal-pill" title="Switch modern color palette">Organic Modern 2026</span>
+        <span class="audit-pill" title="v22 full physical clearance &amp; Master Suite privacy audit">v22 · 88/88</span>
+      </div>
     </div>
     <div class="glass toolbar">
-      <button class="btn mood" data-mood="day">Day</button>
-      <button class="btn mood active" data-mood="warm">Warm</button>
-      <button class="btn mood" data-mood="night">Night</button>
+      <div class="mood-seg">
+        <button class="btn mood" data-mood="day">Day</button>
+        <button class="btn mood active" data-mood="warm">Warm</button>
+        <button class="btn mood" data-mood="night">Night</button>
+      </div>
       <div class="sep"></div>
-      <button id="btn-2d" class="btn">2D Plan</button>
+      <button id="btn-2d" class="btn">2D</button>
       <button id="btn-labels" class="btn active">Labels</button>
       <button id="btn-dims" class="btn">Dims</button>
+      <button id="btn-motion" class="btn" title="Auto-Tour, WASD walkthrough, speed &amp; camera motion"><span class="motion-dot"></span>Motion</button>
       <button id="btn-palettes" class="btn">Palettes</button>
       <button id="btn-panel" class="btn">Explore</button>
       <a class="btn gold" href="./renders.html">Renders</a>
       <a class="btn" href="./cost.html" style="background:var(--accent);color:#fff;border-color:var(--accent)">₹ BOQ</a>
-      <button id="btn-spin" class="btn">Orbit</button>
       <button id="btn-reset" class="btn">Reset</button>
     </div>
   </div>
+
+  <!-- RIGHT: Collapsible Motion Control Bento Panel -->
+  <aside id="motion-panel" class="glass" aria-label="Motion Control Panel">
+    <div class="drawer-head">
+      <span>Motion &amp; Walkthrough</span>
+      <div style="display:flex;align-items:center;gap:5px">
+        <span id="reduced-badge" class="badge gold" style="display:none;font-size:7.8px">Reduced Motion</span>
+        <button id="btn-close-motion" class="btn" style="padding:2px 7px;font-size:11px">✕</button>
+      </div>
+    </div>
+    <div class="motion-body">
+      <div class="mtile span2">
+        <div class="mt-hd"><span>Guided Auto-Tour</span><span class="mt-val" id="tour-step-val">1 / 10</span></div>
+        <div class="tour-room" id="tour-room-name">Hero Cutaway</div>
+        <div class="tour-bar"><div class="tour-fill" id="tour-fill"></div></div>
+        <div class="tour-row">
+          <button class="btn" id="btn-tour-prev" title="Previous room">◀ Prev</button>
+          <button class="btn gold" id="btn-tour-play" title="Play or pause guided room tour (Space)">▶ Start Tour</button>
+          <button class="btn" id="btn-tour-next" title="Next room">Next ▶</button>
+        </div>
+      </div>
+
+      <div class="mtile span2">
+        <div class="mt-hd"><span>Motion Speed</span><span class="mt-val" id="speed-val">1.0×</span></div>
+        <input class="speed-range" id="speed-slider" type="range" min="0.4" max="2.5" step="0.1" value="1.0" />
+        <div style="display:flex;justify-content:space-between;font-size:8.6px;color:var(--muted)">
+          <span>0.4× Cinema</span><span>1.0× Natural</span><span>2.5× Fast</span>
+        </div>
+      </div>
+
+      <div class="mtile span2">
+        <div class="mt-hd"><span>Angle &amp; Elevation</span><span class="mt-val" id="elev-val">Presets</span></div>
+        <div class="preset-2x2">
+          <button class="btn" data-elev="eye">Eye Level 1.6m</button>
+          <button class="btn" data-elev="iso">Isometric 45°</button>
+          <button class="btn" data-elev="dollhouse">Dollhouse</button>
+          <button class="btn" data-elev="top">Top 2D</button>
+        </div>
+      </div>
+
+      <div class="mtile">
+        <div class="mt-hd"><span>Orbit &amp; Tilt</span></div>
+        <div class="pad-grid">
+          <button class="btn" data-hold="orbitL" title="Hold to orbit left">↶ L</button>
+          <button class="btn" data-hold="orbitR" title="Hold to orbit right">↷ R</button>
+          <button class="btn" data-hold="tiltU" title="Hold to raise camera">↑ Tilt</button>
+          <button class="btn" data-hold="tiltD" title="Hold to lower camera">↓ Tilt</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:4px">
+          <button class="btn" id="btn-spin" title="Continuous turntable auto-orbit">Auto-Orbit</button>
+          <button class="btn" id="btn-spin-dir" title="Reverse orbit direction" style="padding:5px 7px">⇄</button>
+        </div>
+      </div>
+
+      <div class="mtile">
+        <div class="mt-hd"><span>Zoom &amp; View</span></div>
+        <div class="pad-grid">
+          <button class="btn" data-hold="zoomIn" title="Hold to zoom in">＋ In</button>
+          <button class="btn" data-hold="zoomOut" title="Hold to zoom out">− Out</button>
+        </div>
+        <button class="btn" id="btn-motion-reset" style="width:100%">Reset Camera</button>
+        <div style="font-size:8.4px;color:var(--muted);line-height:1.25">Touch/trackpad friendly hold-or-tap controls.</div>
+      </div>
+
+      <div class="mtile span2">
+        <div class="mt-hd"><span>Keyboard Walkthrough</span><span class="mt-val">Live</span></div>
+        <div class="key-row"><span class="kcap">W</span><span class="kcap">A</span><span class="kcap">S</span><span class="kcap">D</span> or Arrows to walk</div>
+        <div class="key-row"><span class="kcap">Q</span><span class="kcap">E</span> elevation · <span class="kcap">Shift</span> sprint · <span class="kcap">Space</span> tour · <span class="kcap">Esc</span> clear</div>
+      </div>
+    </div>
+  </aside>
 
   <!-- LEFT: In-Page 15-Parameter Object Details Inspector -->
   <aside id="inspector" aria-label="Object Details Inspector"></aside>
@@ -409,6 +557,21 @@
       <div id="obj-list"></div>
     </div>
     <div id="tab-palettes" class="drawer-body" style="display:none">
+      <div class="privacy-bento">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+          <strong style="font-size:10.8px;color:var(--accent)">Master Suite v22 · 3-Layer Privacy</strong>
+          <span class="audit-pill">88/88 PASS</span>
+        </div>
+        <div style="font-size:9.2px;color:var(--muted);margin-top:2px;line-height:1.3">Tap any upgrade below to fly directly inside the rectified 3D Master Suite:</div>
+        <div class="privacy-mini-grid">
+          <button class="pm-chip" data-jump="door_dressing"><b>L1 · Solid 2'9.5"</b>Dressing entry (no glass)</button>
+          <button class="pm-chip" data-jump="door_master"><b>L2 · Solid 3'0"</b>Acoustic bedroom door</button>
+          <button class="pm-chip" data-jump="door_bath"><b>L3 · Solid 2'8"</b>Walnut Bath D slider</button>
+          <button class="pm-chip" data-jump="master_bed"><b>Head-South Bed</b>Off noisy Kitchen wall</button>
+          <button class="pm-chip" data-jump="master_tv"><b>55" TV North</b>Glare-free · 7'4" view</button>
+          <button class="pm-chip" data-jump="bath_vanity"><b>Bath D Vanity/WC</b>North vanity · SW WC</button>
+        </div>
+      </div>
       <div style="font-size:10px;color:var(--muted);line-height:1.38;margin-bottom:8px">
         Tap a palette to <b>re-color walls, tiles, kitchen cabinets, wood &amp; metals LIVE in 3D</b>. Every code comes directly from real paint &amp; tile sites.
       </div>
@@ -424,14 +587,18 @@
       <div id="comp-list"></div>
     </div>
     <div id="tab-dl" class="drawer-body" style="display:none">
-      <div class="cat-hd" style="margin-top:2px">Share &amp; Export Files (v18 Geometry)</div>
+      <div class="cat-hd" style="margin-top:2px">Share &amp; Export Files (v22 Geometry)</div>
       <a class="dl-card" href="./model.glb" download="floorplan_3d_mobile.glb">
         <div class="dt">⬇ Mobile-Optimized GLB</div>
-        <div class="dm">4.2 MB · Fast 50-mesh file for mobile &amp; AR</div>
+        <div class="dm">4.3 MB · Fast 50-mesh file for mobile &amp; AR</div>
       </a>
       <a class="dl-card" href="./components_scene.glb" download="floorplan_3d_individual_components.glb">
         <div class="dt">⬇ Full Components GLB</div>
-        <div class="dm">4.7 MB · 940 separate clickable meshes</div>
+        <div class="dm">4.9 MB · 985 separate clickable meshes</div>
+      </a>
+      <a class="dl-card" href="./renders.html">
+        <div class="dt">🖼 Photorealistic Renders Gallery</div>
+        <div class="dm">Bento gallery · Cycles CAD + AI furniture refs</div>
       </a>
       <a class="dl-card" href="./cost.html">
         <div class="dt">₹ Full Printable Cost BOQ Ledger</div>
@@ -445,6 +612,11 @@
   </aside>
 
   <div id="hud-bottom" class="glass">
+    <div class="dock-tour">
+      <button class="btn" id="dock-prev-btn" title="Previous tour room" style="padding:5px 7px">◀</button>
+      <button class="btn gold" id="dock-tour-btn" title="Start or pause Guided Auto-Tour">▶ Tour</button>
+      <button class="btn" id="dock-next-btn" title="Next tour room" style="padding:5px 7px">▶</button>
+    </div>
     <button class="btn active" data-view="hero">Hero</button>
     <button class="btn" data-view="top">Top Plan</button>
     <button class="btn" data-view="kitcheneye">Kitchen E</button>
@@ -474,7 +646,7 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js';
+    } from './catalog.js?v=23';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -736,11 +908,20 @@
       well:       { pos: [-9.20, 7.40,-11.80], tgt: [-1.40, 0.90, -2.80] },
     };
     let tween = null;
-    function goTo(name, instant = false) {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      const rb = document.getElementById('reduced-badge');
+      if (rb) rb.style.display = 'inline-block';
+    }
+    let motionSpeed = 1.0;
+    function goTo(name, instant = false, customDur = null) {
       const v = VIEWS[name]; if (!v) return;
       document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === name));
-      if (instant) { camera.position.set(...v.pos); controls.target.set(...v.tgt); controls.update(); tween = null; return; }
-      tween = { t: 0, dur: 0.72, p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos), t0: controls.target.clone(), t1: new THREE.Vector3(...v.tgt) };
+      if (instant || prefersReducedMotion) {
+        camera.position.set(...v.pos); controls.target.set(...v.tgt); controls.update(); tween = null; return;
+      }
+      const dur = customDur ?? Math.max(0.28, 0.72 / Math.max(0.4, motionSpeed));
+      tween = { t: 0, dur, ease: 'out', p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos), t0: controls.target.clone(), t1: new THREE.Vector3(...v.tgt) };
     }
     goTo('hero', true);
 
@@ -1235,7 +1416,7 @@
 
           <!-- 12 -->
           <div class="p-sec">
-            <div class="p-lbl"><span>v18 Audit &amp; Ergonomic Check</span><span class="p-num">P12</span></div>
+            <div class="p-lbl"><span>v22 Audit &amp; Ergonomic Check</span><span class="p-num">P12</span></div>
             <div class="audit-pass">✓ ${item.audit}</div>
           </div>
 
@@ -1493,18 +1674,90 @@
       }
     });
 
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') clearSelection(); });
+    // (Escape is handled in the keyboard walkthrough handler above)
 
-    // ---------- Toolbar & Drawer Controls ----------
+    // ---------- Toolbar, Motion Panel, Guided Tour & WASD Controls ----------
     const btn2D = document.getElementById('btn-2d');
     const btnLabels = document.getElementById('btn-labels');
     const btnDims = document.getElementById('btn-dims');
+    const btnMotion = document.getElementById('btn-motion');
     const btnPanel = document.getElementById('btn-panel');
     const btnPal = document.getElementById('btn-palettes');
     const btnSpin = document.getElementById('btn-spin');
+    const btnSpinDir = document.getElementById('btn-spin-dir');
     const drawer = document.getElementById('side-drawer');
+    const motionPanel = document.getElementById('motion-panel');
+    const speedSlider = document.getElementById('speed-slider');
+    const speedVal = document.getElementById('speed-val');
+    const tourStepVal = document.getElementById('tour-step-val');
+    const tourRoomName = document.getElementById('tour-room-name');
+    const tourFill = document.getElementById('tour-fill');
+    const btnTourPlay = document.getElementById('btn-tour-play');
+    const dockTourBtn = document.getElementById('dock-tour-btn');
+
+    const TOUR_ORDER = [
+      { view: 'hero',       label: 'Hero Cutaway',        dwell: 2.8 },
+      { view: 'sitout',     label: 'Sit-Out Lounge',      dwell: 2.4 },
+      { view: 'livingeye',  label: 'TV Living Room',      dwell: 2.6 },
+      { view: 'kitcheneye', label: 'Kitchen E (2 Sinks)', dwell: 2.9 },
+      { view: 'mastereye',  label: 'Master Bed C (v22)',  dwell: 2.9 },
+      { view: 'closet',     label: 'Walk-In Dressing',    dwell: 2.4 },
+      { view: 'batheye',    label: 'Spa Bath D (v22)',    dwell: 2.7 },
+      { view: 'roomaeye',   label: 'Room A + Desk',       dwell: 2.5 },
+      { view: 'study',      label: 'Study B',             dwell: 2.5 },
+      { view: 'well',       label: 'Stone Well (Ø 8\'8")',dwell: 2.5 },
+    ];
+    let tourPlaying = false, tourIdx = 0, tourPhase = 'idle', tourTimer = 0, spinDir = 1;
+
+    function syncMotionUI() {
+      const st = TOUR_ORDER[tourIdx];
+      tourStepVal.textContent = `${tourIdx + 1} / ${TOUR_ORDER.length}`;
+      tourRoomName.textContent = st.label;
+      btnTourPlay.textContent = tourPlaying ? '⏸ Pause Tour' : '▶ Start Tour';
+      dockTourBtn.textContent = tourPlaying ? '⏸ Pause' : '▶ Tour';
+      btnMotion.classList.toggle('running', tourPlaying || controls.autoRotate);
+      controls.autoRotateSpeed = 0.85 * motionSpeed * spinDir;
+    }
+
+    function startTourStep(idx, instant = false) {
+      tourIdx = (idx + TOUR_ORDER.length) % TOUR_ORDER.length;
+      const st = TOUR_ORDER[tourIdx];
+      controls.autoRotate = false; btnSpin.classList.remove('active');
+      mode2D = false; btn2D.classList.remove('active');
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === st.view));
+      const v = VIEWS[st.view];
+      const glideDur = (instant || prefersReducedMotion) ? 0.05 : Math.max(0.55, 1.45 / Math.max(0.4, motionSpeed));
+      tween = {
+        t: 0, dur: glideDur, ease: 'inout',
+        p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos),
+        t0: controls.target.clone(), t1: new THREE.Vector3(...v.tgt),
+      };
+      tourPhase = 'glide'; tourTimer = 0; tourFill.style.width = '0%';
+      syncMotionUI();
+    }
+
+    function stopTour() {
+      tourPlaying = false; tourPhase = 'idle'; tourFill.style.width = '0%';
+      syncMotionUI();
+    }
+
+    function toggleTour() {
+      if (tourPlaying) { stopTour(); }
+      else {
+        tourPlaying = true;
+        if (hintPill) hintPill.style.opacity = '0';
+        startTourStep(tourIdx);
+      }
+    }
+
+    function openMotionPanel(open) {
+      motionPanel.classList.toggle('open', open);
+      btnMotion.classList.toggle('active', open);
+      if (open) { drawer.classList.remove('open'); btnPanel.classList.remove('active'); }
+    }
 
     function openDrawerTab(tab) {
+      openMotionPanel(false);
       drawer.classList.add('open');
       btnPanel.classList.add('active');
       document.querySelectorAll('.dtab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
@@ -1512,8 +1765,12 @@
         document.getElementById('tab-' + id).style.display = (id === tab) ? 'block' : 'none';
       });
     }
+
+    btnMotion.onclick = () => openMotionPanel(!motionPanel.classList.contains('open'));
+    document.getElementById('btn-close-motion').onclick = () => openMotionPanel(false);
     btnPanel.onclick = () => {
       const open = !drawer.classList.contains('open');
+      if (open) openMotionPanel(false);
       drawer.classList.toggle('open', open); btnPanel.classList.toggle('active', open);
     };
     btnPal.onclick = () => openDrawerTab('palettes');
@@ -1522,13 +1779,120 @@
       drawer.classList.remove('open'); btnPanel.classList.remove('active');
     };
     document.querySelectorAll('.dtab').forEach(t => { t.onclick = () => openDrawerTab(t.dataset.tab); });
+    document.querySelectorAll('.pm-chip[data-jump]').forEach(btn => {
+      btn.onclick = () => {
+        stopTour();
+        const j = btn.dataset.jump;
+        // Door catalog IDs may fall back to room focus gracefully
+        const map = { door_dressing: 'doors_interior', door_master: 'door_french', door_bath: 'door_spa', master_tv: 'master_tv', master_bed: 'master_bed', bath_vanity: 'bath_vanity' };
+        const hit = map[j] || j;
+        if (hit && CATALOG_BY_ID[hit]) selectObject(hit, { fly: true, openPanel: true });
+        if (isMobile) drawer.classList.remove('open');
+      };
+    });
     document.getElementById('obj-search').addEventListener('input', renderObjectDirectory);
     document.querySelectorAll('.mood').forEach(b => { b.onclick = () => applyMood(b.dataset.mood); });
 
+    speedSlider.addEventListener('input', () => {
+      motionSpeed = parseFloat(speedSlider.value) || 1.0;
+      speedVal.textContent = motionSpeed.toFixed(1) + '×';
+      syncMotionUI();
+    });
+    btnTourPlay.onclick = toggleTour;
+    dockTourBtn.onclick = toggleTour;
+    document.getElementById('btn-tour-prev').onclick = () => { startTourStep(tourIdx - 1); };
+    document.getElementById('dock-prev-btn').onclick = () => { startTourStep(tourIdx - 1); };
+    document.getElementById('btn-tour-next').onclick = () => { startTourStep(tourIdx + 1); };
+    document.getElementById('dock-next-btn').onclick = () => { startTourStep(tourIdx + 1); };
+
+    // Elevation / Angle Presets
+    function applyElevation(kind) {
+      stopTour(); controls.autoRotate = false; btnSpin.classList.remove('active');
+      const tgt = controls.target.clone();
+      const offset = camera.position.clone().sub(tgt);
+      const sph = new THREE.Spherical().setFromVector3(offset);
+      let newPos = camera.position.clone(), newTgt = tgt.clone();
+      if (kind === 'eye') {
+        sph.phi = Math.PI * 0.44;
+        sph.radius = Math.min(6.2, Math.max(2.6, sph.radius));
+        newTgt.y = 1.45;
+        newPos.setFromSpherical(sph).add(newTgt);
+        newPos.y = 2.08; // 1.60m eye level above SLAB_TOP (0.48m)
+        mode2D = false;
+      } else if (kind === 'iso') {
+        sph.phi = Math.PI / 4; sph.radius = 19.8;
+        newTgt.set(0.0, 0.9, 0.2);
+        newPos.setFromSpherical(sph).add(newTgt);
+        mode2D = false;
+      } else if (kind === 'dollhouse') {
+        sph.phi = 0.62; sph.radius = 22.8;
+        newTgt.set(0.0, 0.7, 0.2);
+        newPos.setFromSpherical(sph).add(newTgt);
+        mode2D = false;
+      } else if (kind === 'top') {
+        mode2D = true; btn2D.classList.add('active'); goTo('top'); return;
+      }
+      btn2D.classList.toggle('active', mode2D);
+      if (prefersReducedMotion) {
+        camera.position.copy(newPos); controls.target.copy(newTgt); controls.update(); tween = null;
+      } else {
+        tween = { t: 0, dur: Math.max(0.32, 0.72 / Math.max(0.4, motionSpeed)), ease: 'out', p0: camera.position.clone(), p1: newPos, t0: controls.target.clone(), t1: newTgt };
+      }
+    }
+    document.querySelectorAll('[data-elev]').forEach(b => { b.onclick = () => applyElevation(b.dataset.elev); });
+
+    // Hold-or-Tap Tactile Orbit / Tilt / Zoom Buttons
+    let activeHold = null;
+    const holdSph = new THREE.Spherical();
+    const holdVec = new THREE.Vector3();
+    function applyHoldStep(action, amt) {
+      tween = null; stopTour();
+      holdVec.copy(camera.position).sub(controls.target);
+      holdSph.setFromVector3(holdVec);
+      if (action === 'orbitL') holdSph.theta += 0.85 * amt;
+      else if (action === 'orbitR') holdSph.theta -= 0.85 * amt;
+      else if (action === 'tiltU') holdSph.phi = THREE.MathUtils.clamp(holdSph.phi - 0.62 * amt, 0.08, controls.maxPolarAngle);
+      else if (action === 'tiltD') holdSph.phi = THREE.MathUtils.clamp(holdSph.phi + 0.62 * amt, 0.08, controls.maxPolarAngle);
+      else if (action === 'zoomIn') holdSph.radius = THREE.MathUtils.clamp(holdSph.radius * Math.pow(0.42, amt), controls.minDistance, controls.maxDistance);
+      else if (action === 'zoomOut') holdSph.radius = THREE.MathUtils.clamp(holdSph.radius * Math.pow(2.35, amt), controls.minDistance, controls.maxDistance);
+      holdVec.setFromSpherical(holdSph);
+      camera.position.copy(controls.target).add(holdVec);
+    }
+    document.querySelectorAll('[data-hold]').forEach(btn => {
+      const act = btn.dataset.hold;
+      const start = (e) => { e.preventDefault(); activeHold = act; applyHoldStep(act, 0.24 * Math.min(1.5, motionSpeed)); };
+      const stop = () => { if (activeHold === act) activeHold = null; };
+      btn.addEventListener('pointerdown', start);
+      btn.addEventListener('pointerup', stop);
+      btn.addEventListener('pointerleave', stop);
+      btn.addEventListener('pointercancel', stop);
+    });
+
+    // Damped WASD / Arrow / Q-E / Shift Keyboard Walkthrough
+    const keysDown = new Set();
+    const moveVel = new THREE.Vector3();
+    const moveFwd = new THREE.Vector3(), moveRight = new THREE.Vector3(), moveDir = new THREE.Vector3();
+    const WORLD_UP = new THREE.Vector3(0, 1, 0);
+    const isTypingTarget = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+
+    window.addEventListener('keydown', (e) => {
+      if (isTypingTarget(e.target)) return;
+      const k = e.key.toLowerCase();
+      if (k === 'escape') { clearSelection(); stopTour(); return; }
+      if (e.code === 'Space') { e.preventDefault(); toggleTour(); return; }
+      if (['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)) {
+        if (k.startsWith('arrow')) e.preventDefault();
+        keysDown.add(k);
+        if (k !== 'shift') { tween = null; stopTour(); controls.autoRotate = false; btnSpin.classList.remove('active'); }
+      }
+    });
+    window.addEventListener('keyup', (e) => { keysDown.delete(e.key.toLowerCase()); });
+    window.addEventListener('blur', () => { keysDown.clear(); activeHold = null; });
+
     let mode2D = false;
     btn2D.onclick = () => {
-      mode2D = !mode2D; btn2D.classList.toggle('active', mode2D);
-      controls.autoRotate = false; btnSpin.classList.remove('active');
+      stopTour(); mode2D = !mode2D; btn2D.classList.toggle('active', mode2D);
+      controls.autoRotate = false; btnSpin.classList.remove('active'); syncMotionUI();
       goTo(mode2D ? 'top' : 'hero');
     };
     btnLabels.onclick = () => { showLabels = !showLabels; btnLabels.classList.toggle('active', showLabels); };
@@ -1545,21 +1909,31 @@
     };
     document.querySelectorAll('[data-view]').forEach(btn => {
       btn.onclick = () => {
-        controls.autoRotate = false; btnSpin.classList.remove('active');
+        stopTour(); controls.autoRotate = false; btnSpin.classList.remove('active');
         mode2D = btn.dataset.view === 'top'; btn2D.classList.toggle('active', mode2D);
+        const idx = TOUR_ORDER.findIndex(t => t.view === btn.dataset.view);
+        if (idx >= 0) tourIdx = idx;
+        syncMotionUI();
         goTo(btn.dataset.view);
       };
     });
     btnSpin.onclick = () => {
-      controls.autoRotate = !controls.autoRotate; controls.autoRotateSpeed = 0.85;
+      if (tourPlaying) stopTour();
+      controls.autoRotate = !controls.autoRotate;
       btnSpin.classList.toggle('active', controls.autoRotate);
+      syncMotionUI();
     };
-    document.getElementById('btn-reset').onclick = () => {
-      controls.autoRotate = false; btnSpin.classList.remove('active');
+    btnSpinDir.onclick = () => { spinDir *= -1; syncMotionUI(); };
+    const doResetAll = () => {
+      stopTour(); controls.autoRotate = false; btnSpin.classList.remove('active');
       mode2D = false; btn2D.classList.remove('active');
-      clearSelection(); applyMood('warm'); goTo('hero');
+      moveVel.set(0, 0, 0);
+      clearSelection(); applyMood('warm'); syncMotionUI(); goTo('hero');
     };
-    controls.addEventListener('start', () => { tween = null; });
+    document.getElementById('btn-reset').onclick = doResetAll;
+    document.getElementById('btn-motion-reset').onclick = doResetAll;
+    controls.addEventListener('start', () => { tween = null; if (tourPlaying) stopTour(); });
+    syncMotionUI();
 
     // ---------- Overlays & Animation Loop ----------
     const projVec = new THREE.Vector3();
@@ -1607,12 +1981,55 @@
       if (selCornerGroup) {
         selCornerGroup.material.opacity = 0.06 + Math.sin(elapsed * 3.0) * 0.035;
       }
+      if (activeHold) applyHoldStep(activeHold, dt * motionSpeed);
+
+      // Damped WASD / Arrows / Q-E walkthrough
+      moveDir.set(0, 0, 0);
+      if (keysDown.size) {
+        camera.getWorldDirection(moveFwd); moveFwd.y = 0;
+        if (moveFwd.lengthSq() > 1e-6) moveFwd.normalize();
+        moveRight.crossVectors(moveFwd, WORLD_UP).normalize();
+        if (keysDown.has('w') || keysDown.has('arrowup'))    moveDir.add(moveFwd);
+        if (keysDown.has('s') || keysDown.has('arrowdown'))  moveDir.sub(moveFwd);
+        if (keysDown.has('d') || keysDown.has('arrowright')) moveDir.add(moveRight);
+        if (keysDown.has('a') || keysDown.has('arrowleft'))  moveDir.sub(moveRight);
+        if (keysDown.has('e')) moveDir.y += 1;
+        if (keysDown.has('q')) moveDir.y -= 1;
+        if (moveDir.lengthSq() > 1e-6) moveDir.normalize();
+      }
+      const sprint = keysDown.has('shift') ? 2.1 : 1.0;
+      const targetSpd = 4.6 * motionSpeed * sprint;
+      const accel = 1 - Math.exp(-dt * (moveDir.lengthSq() > 0 ? 11 : 9));
+      moveVel.x += (moveDir.x * targetSpd - moveVel.x) * accel;
+      moveVel.y += (moveDir.y * targetSpd * 0.72 - moveVel.y) * accel;
+      moveVel.z += (moveDir.z * targetSpd - moveVel.z) * accel;
+      if (moveVel.lengthSq() > 1e-5) {
+        const dx = moveVel.x * dt, dy = moveVel.y * dt, dz = moveVel.z * dt;
+        camera.position.x = THREE.MathUtils.clamp(camera.position.x + dx, -20, 20);
+        camera.position.z = THREE.MathUtils.clamp(camera.position.z + dz, -20, 20);
+        camera.position.y = THREE.MathUtils.clamp(camera.position.y + dy, 0.9, 32);
+        controls.target.x = THREE.MathUtils.clamp(controls.target.x + dx, -14, 14);
+        controls.target.z = THREE.MathUtils.clamp(controls.target.z + dz, -14, 14);
+        controls.target.y = THREE.MathUtils.clamp(controls.target.y + dy, 0.2, 8);
+      }
+
       if (tween) {
         tween.t = Math.min(1, tween.t + dt / tween.dur);
-        const k = 1 - Math.pow(1 - tween.t, 3);
+        const u = tween.t;
+        const k = tween.ease === 'inout'
+          ? (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2)
+          : (1 - Math.pow(1 - u, 3));
         camera.position.lerpVectors(tween.p0, tween.p1, k);
         controls.target.lerpVectors(tween.t0, tween.t1, k);
-        if (tween.t >= 1) tween = null;
+        if (tween.t >= 1) {
+          tween = null;
+          if (tourPlaying && tourPhase === 'glide') { tourPhase = 'dwell'; tourTimer = 0; }
+        }
+      } else if (tourPlaying && tourPhase === 'dwell') {
+        const dwellDur = Math.max(0.9, TOUR_ORDER[tourIdx].dwell / Math.max(0.4, motionSpeed));
+        tourTimer += dt;
+        tourFill.style.width = Math.min(100, (tourTimer / dwellDur) * 100).toFixed(1) + '%';
+        if (tourTimer >= dwellDur) startTourStep(tourIdx + 1);
       }
       controls.update();
       if (composer) composer.render(); else renderer.render(scene, camera);

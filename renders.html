@@ -4,105 +4,254 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Photorealistic Renders &amp; Real Furniture Gallery — Modern Residence</title>
+  <title>Bento Renders Gallery &amp; Master Suite Privacy Audit — Modern Residence</title>
   <style>
     :root {
-      --bg: #f3efe7; --card: #ffffff; --ink: #1a2229; --muted: #5a6570;
-      --accent: #224635; --gold: #a97b32; --line: #e2ddd4;
+      --bg: #f1ede5; --card: #fffdf9; --ink: #1a2229; --muted: #5a6570;
+      --accent: #224635; --accent-soft: #e3eee7; --gold: #a97b32; --gold-soft: #faf1dc;
+      --line: rgba(25,35,45,0.10); --radius: 18px; --radius-sm: 12px;
+      --shadow: 0 8px 26px rgba(15,24,34,0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 64px; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(255,253,249,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 12px 20px; }
-    .hwrap { max-width: 1320px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    h1 { font-size: 16.5px; font-weight: 850; }
-    header p { font-size: 11.5px; color: var(--muted); }
-    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 9px; padding: 7px 12px; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.14s ease; }
-    .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.48; padding-bottom: 70px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(249,246,240,0.86); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line); padding: 12px 20px; }
+    .hwrap { max-width: 1340px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: 16.5px; font-weight: 860; letter-spacing: -0.02em; }
+    header p { font-size: 11.2px; color: var(--muted); }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 11px; padding: 7px 12px; font-size: 11.8px; font-weight: 720; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.16s var(--spring); }
+    .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; transform: translateY(-1px); }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn.gold { background: var(--gold); color: #fff; border-color: var(--gold); }
-    main { max-width: 1320px; margin: 24px auto 0; padding: 0 20px; }
-    .sec-head { margin: 26px 0 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .sec-head h2 { font-size: 19px; font-weight: 850; letter-spacing: -0.02em; }
-    .badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 99px; background: #fff3d6; color: #855814; border: 1px solid #ead29c; }
-    .badge.exact { background: #e3f4ea; color: #165c36; border-color: #b7dfc6; }
-    .note { background: #fffaf0; border: 1px solid #edd9ad; border-radius: 12px; padding: 11px 15px; font-size: 12px; color: #5c4317; margin-bottom: 16px; }
+
+    main { max-width: 1340px; margin: 20px auto 0; padding: 0 20px; }
+
+    /* Top Bento Hero Intro Strip */
+    .hero-bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-bottom: 24px; }
+    .btile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); transition: transform 0.2s var(--spring), box-shadow 0.2s ease; }
+    .btile:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(15,24,34,0.09); }
+    .btile.span8 { grid-column: span 8; }
+    .btile.span4 { grid-column: span 4; }
+    .btile.dark { background: linear-gradient(135deg, #1b382a 0%, #2a5540 100%); color: #fff; border: none; display: flex; flex-direction: column; justify-content: space-between; }
+    .kicker { font-size: 10px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 5px; }
+    .btile.dark .kicker { color: #e8c47a; }
+    .btile h2 { font-size: 20px; font-weight: 860; letter-spacing: -0.025em; line-height: 1.2; }
+    .mini-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .mk { background: #f4efe6; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; }
+    .mk .mv { font-size: 17px; font-weight: 860; color: var(--accent); letter-spacing: -0.02em; }
+    .mk .ml { font-size: 10px; font-weight: 680; color: var(--muted); }
+
+    .sec-head { margin: 28px 0 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 19px; font-weight: 860; letter-spacing: -0.02em; }
+    .badge { font-size: 9.8px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.05em; padding: 3.5px 10px; border-radius: 99px; background: var(--gold-soft); color: #855814; border: 1px solid #ead29c; }
+    .badge.exact { background: var(--accent-soft); color: #165c36; border-color: #b7dfc6; }
+    .note { background: #fffaf0; border: 1px solid #edd9ad; border-radius: var(--radius-sm); padding: 11px 15px; font-size: 11.8px; color: #5c4317; margin-bottom: 16px; }
     .note.exact { background: #eef7f1; border-color: #c2e0cc; color: #1d4a32; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; box-shadow: 0 6px 24px rgba(15,24,34,0.06); display: flex; flex-direction: column; }
-    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; cursor: zoom-in; background: #e7e1d6; transition: transform 0.25s ease; }
-    .card img:hover { transform: scale(1.015); }
-    .cbody { padding: 13px 15px 15px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .ctitle { font-size: 14.5px; font-weight: 820; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .cdim { font-size: 10.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
-    .cdesc { font-size: 12px; color: var(--muted); line-height: 1.45; }
-    .cfoot { margin-top: auto; padding-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip { font-size: 10.2px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); text-decoration: none; color: var(--accent); background: #f8fbf9; }
-    .chip:hover { background: var(--accent); color: #fff; }
+
+    /* Asymmetrical 6-Column Bento Magazine Grid */
+    .bento-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      transition: transform 0.24s var(--spring), box-shadow 0.24s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(15,24,34,0.11); }
+    .card.c-hero { grid-column: span 4; grid-row: span 2; }
+    .card.c-sm { grid-column: span 2; }
+    .card.c-half { grid-column: span 3; }
+    .img-wrap { overflow: hidden; background: #e6dfd4; position: relative; aspect-ratio: 16 / 10; }
+    .card.c-hero .img-wrap { flex: 1; min-height: 290px; aspect-ratio: auto; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; transition: transform 0.35s var(--spring); }
+    .card:hover .img-wrap img { transform: scale(1.028); }
+    .float-tag { position: absolute; top: 10px; left: 10px; background: rgba(18,26,32,0.74); backdrop-filter: blur(8px); color: #f6efe4; font-size: 9.2px; font-weight: 780; padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.16); pointer-events: none; }
+    .cbody { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 5px; }
+    .card.c-hero .cbody { padding: 16px 19px 18px; }
+    .ctitle { font-size: 14.2px; font-weight: 840; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .card.c-hero .ctitle { font-size: 17px; }
+    .cdim { font-size: 10.2px; font-weight: 760; color: var(--gold); white-space: nowrap; }
+    .cdesc { font-size: 11.6px; color: var(--muted); line-height: 1.44; }
+    .cfoot { margin-top: 6px; display: flex; gap: 5px; flex-wrap: wrap; }
+    .chip { font-size: 10px; font-weight: 720; padding: 3.5px 9px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; color: var(--accent); background: #f6fbf8; transition: all 0.14s ease; }
+    .chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Master Suite v22 3-Layer Privacy Bento Audit */
+    .privacy-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 13px; margin-top: 8px; }
+    .pcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; grid-column: span 4; }
+    .pcard.wide { grid-column: span 6; background: linear-gradient(135deg, #fffdf9, #f5f0e6); }
+    .pcard.banner { grid-column: span 12; background: linear-gradient(135deg, #1d3b2c, #29523e); color: #fff; border: none; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .pnum { font-size: 9.2px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.055em; color: var(--accent); background: var(--accent-soft); padding: 2.5px 8px; border-radius: 99px; width: fit-content; }
+    .pcard h3 { font-size: 13.8px; font-weight: 840; letter-spacing: -0.015em; }
+    .pcard p { font-size: 11.4px; color: var(--muted); line-height: 1.42; }
+    .pcard.banner p { color: rgba(255,255,255,0.82); }
+    .pfix { font-size: 10.6px; padding: 6px 9px; border-radius: 10px; background: #f2f7f4; border: 1px solid #cce2d4; color: #195334; font-weight: 700; margin-top: auto; }
+    .pfix b { color: #103c25; }
+
     #lb { position: fixed; inset: 0; background: rgba(10,14,18,0.92); z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
     #lb.open { display: flex; }
-    #lb img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } main { padding: 0 12px; } }
+    #lb img { max-width: 96vw; max-height: 92vh; border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,0.62); }
+
+    @media (max-width: 960px) {
+      .btile.span8, .btile.span4 { grid-column: span 12; }
+      .card.c-hero, .card.c-half { grid-column: span 6; grid-row: span 1; }
+      .card.c-hero .img-wrap { min-height: 220px; aspect-ratio: 16 / 10; }
+      .card.c-sm { grid-column: span 3; }
+      .pcard, .pcard.wide { grid-column: span 6; }
+      .mini-kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      main { padding: 0 12px; }
+      .card.c-hero, .card.c-sm, .card.c-half, .pcard, .pcard.wide { grid-column: span 12; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .card.c-hero, .card.c-sm, .card.c-half { grid-column: span 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.05ms !important; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="hwrap">
       <div>
-        <h1>Photorealistic Renders &amp; Real Furniture Gallery</h1>
-        <p>India-Proof All-Tile Flooring (600×1200 mm Kajaria Travertine/Limestone — ZERO Wooden Floor) · Real Market Furniture</p>
+        <h1>Photorealistic Bento Gallery &amp; Master Suite Audit</h1>
+        <p>India-Proof All-Tile Flooring (600×1200 mm Kajaria Travertine — ZERO Wood Floor) · Real Market Furniture · v23 Bento</p>
       </div>
       <div style="display:flex;gap:7px;flex-wrap:wrap">
-        <a class="btn primary" href="./index.html">← Interactive 3D Plan</a>
+        <a class="btn primary" href="./index.html">← 3D Studio + Motion</a>
         <a class="btn gold" href="./cost.html">₹ Cost BOQ</a>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="sec-head" style="margin-top:6px">
-      <h2>1. Photorealistic Real-Furniture &amp; Lighting Concepts</h2>
+    <section class="hero-bento">
+      <div class="btile span8">
+        <div class="kicker">Honest Architectural Overview · v22 Geometry / v23 Bento UI</div>
+        <h2>Real Market Indian Home — All-Tile, Zero Cardboard, 3-Layer Private</h2>
+        <p style="font-size:12.2px;color:var(--muted);margin-top:6px">
+          Explore DSLR-style <b>AI-assisted real-furniture reference photos</b> (explicitly labeled below) alongside <b>true ray-traced Blender Cycles AgX CAD renders</b> and the rectified <b>v22 Master Suite 3-Layer Privacy Audit</b>.
+        </p>
+        <div class="mini-kpis">
+          <div class="mk"><div class="mv">1,430</div><div class="ml">Sq Ft Exact 2D Plan</div></div>
+          <div class="mk"><div class="mv">0%</div><div class="ml">Wooden Flooring</div></div>
+          <div class="mk"><div class="mv">88 / 88</div><div class="ml">Audit PASS · 0 Collisions</div></div>
+          <div class="mk"><div class="mv">2 Sinks</div><div class="ml">Kitchen E · 83.1" Apart</div></div>
+        </div>
+      </div>
+      <div class="btile span4 dark">
+        <div>
+          <div class="kicker">Interactive Walkthrough</div>
+          <h2 style="font-size:18px;margin-top:2px">Tour every room with live motion controls &amp; 15-spec clicks</h2>
+          <p style="font-size:11.6px;color:rgba(255,255,255,0.8);margin-top:6px">
+            Open the live 3D studio to launch the Guided Auto-Tour, walk with WASD/QE, switch 4 paint palettes live, and inspect costs in ₹ INR.
+          </p>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:14px">
+          <a class="btn gold" href="./index.html" style="border:none">▶ Open 3D Studio</a>
+          <a class="btn" href="./cost.html" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22)">₹ 28.41 L BOQ</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec-head" style="margin-top:8px">
+      <h2>1. Real-Furniture &amp; Lighting Concept Bento</h2>
       <span class="badge">AI Concept Photography · Style &amp; Real Furniture Reference</span>
     </div>
     <div class="note">
-      <b>Honest Transparency:</b> These 6 DSLR-style concept photographs visualize <b>real buyable Indian-market furniture silhouettes</b> (plush cream bouclé L-sectional, Wakefit/IKEA-class ergonomic mesh chairs, workstations, curved faucets, fabrics &amp; <b>100% tile flooring — zero wood!</b>) matched to your room themes &amp; palette. For exact wall-to-wall dimensions, door swings, and clearances, refer to Section 2 (true Blender Cycles geometry) and the <a href="./index.html" style="color:#855814;font-weight:700">Interactive 3D Studio</a>.
+      <b>Honest Transparency:</b> These 6 DSLR-style concept photographs visualize <b>real buyable Indian-market furniture silhouettes</b> (plush cream bouclé L-sectional, Wakefit/IKEA-class ergonomic mesh chairs, curved faucets, fabrics &amp; <b>100% tile flooring — zero wood!</b>) matched to your room themes &amp; palette. For exact wall-to-wall dimensions, door swings, and clearances, see Section 2 (true Blender Cycles CAD) and the <a href="./index.html" style="color:#855814;font-weight:700">Interactive 3D Studio</a>.
     </div>
 
-    <div class="grid" id="concept-grid"></div>
+    <div class="bento-grid" id="concept-grid"></div>
 
     <div class="sec-head">
-      <h2>2. Exact 2D-Matched Blender Cycles AgX Path-Traced Renders (v21)</h2>
+      <h2>2. Master Suite v22 — 3-Layer Privacy Audit (7 Flaws Rectified)</h2>
+      <span class="badge exact">88 PASS / 0 FAIL / 0 COLLISIONS · Verified Live in 3D</span>
+    </div>
+    <div class="privacy-grid">
+      <div class="pcard banner">
+        <div>
+          <div class="kicker" style="color:#e8c47a;margin-bottom:2px">Door-by-Door Privacy &amp; Acoustic Engineering</div>
+          <h3 style="font-size:17px;color:#fff">Zero sightlines into bed or WC · Zero Kitchen wall noise behind pillows · Zero frosted-glass light leak</h3>
+          <p style="margin-top:3px">Every door, bed orientation, TV glare angle, vanity wall, and WC acoustic wall was questioned and re-engineered inside Blender v22 without altering your exact 2D room dimensions.</p>
+        </div>
+        <a class="btn gold" href="./index.html?focus=master_bed" style="border:none">Inspect Master Suite in 3D →</a>
+      </div>
+
+      <div class="pcard">
+        <span class="pnum">Layer 1 · Entry</span>
+        <h3>Solid 2'9.5" Dressing Entry Door</h3>
+        <p>Removed the previous frosted glass strip from the corridor entry so guests walking down the 4'6" hall see a warm solid BWP walnut door — zero silhouette or light leak.</p>
+        <div class="pfix"><b>v22 Fix:</b> Door_DR_Entry solid leaf (2.80' wide), 20.3" clear of makeup stool.</div>
+      </div>
+
+      <div class="pcard">
+        <span class="pnum">Layer 2 · Acoustic Suite</span>
+        <h3>Solid 3'0" Bedroom Door (Replaced 5'3" French)</h3>
+        <p>Oversized double glass French doors leaked Bath D/Dressing light and noise straight onto the bed. Replaced with a single solid-core acoustic walnut door swinging NW clear of the desk.</p>
+        <div class="pfix"><b>v22 Fix:</b> Door_RC_Master 3.00' solid walnut — ₹14k BOQ (blocks noise &amp; glare).</div>
+      </div>
+
+      <div class="pcard">
+        <span class="pnum">Layer 3 · Spa Wet Zone</span>
+        <h3>Solid 2'8" Top-Hung Walnut Bath Slider</h3>
+        <p>Replaced the leaky 5'6" frosted-glass slider with a solid opaque moisture-proof walnut barn-track door sliding South along solid wall — zero silhouette visibility into Bathroom D.</p>
+        <div class="pfix"><b>v22 Fix:</b> Door_BD_Spa 2.70' opaque walnut slider — ₹16.5k BOQ.</div>
+      </div>
+
+      <div class="pcard wide">
+        <span class="pnum">Flaws 4 &amp; 5 · Master Bed C (14'5" × 12'0")</span>
+        <h3>Head-South Vastu Bed + Glare-Free 55" North TV</h3>
+        <p><b>Before:</b> Headboard backed directly onto the noisy shared Kitchen E wall (clatter, chimney, plumbing!). <b>After:</b> Moved headboard onto the <b>solid South wall (Head-South Vastu #1)</b> screened from the doorway, and shifted <b>55" TV + console + raceway to the solid North wall</b> at 90° to the West window (zero screen glare).</p>
+        <div class="pfix"><b>v22 Audit:</b> 24.8" West desk gap (≥24" PASS) · 1.0" clean East wall · 7'4" exact 4K TV distance.</div>
+        <div class="cfoot"><a class="chip" href="./index.html?focus=master_bed">3D Master Bed →</a><a class="chip" href="./index.html?focus=master_tv">3D 55" TV →</a></div>
+      </div>
+
+      <div class="pcard wide">
+        <span class="pnum">Flaws 6 &amp; 7 · Spa Bath D (8'3" × 8'5")</span>
+        <h3>Quiet North Vanity + Private SW WC Backing Stairs</h3>
+        <p><b>Before:</b> Vanity/WC plumbing risked transmitting sound into Master Bed pillows. <b>After:</b> Moved the <b>42" floating walnut vanity, oval basin &amp; round backlit mirror onto the quiet North wall</b> (19.9" clear of NE linen tower), and tucked the <b>Wall-Hung Smart WC into the private SW alcove backing the Staircase wall</b> behind a 1.92 m privacy wing (22.0" clear of soaking tub).</p>
+        <div class="pfix"><b>v22 Audit:</b> Full-height 2.68 m 4-wall tiles · 0 collisions · 100% acoustically decoupled.</div>
+        <div class="cfoot"><a class="chip" href="./index.html?focus=bath_vanity">3D Bath Vanity →</a><a class="chip" href="./index.html?focus=bath_toilet">3D Hidden WC →</a></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>3. Exact 2D-Matched Blender Cycles AgX CAD Renders</h2>
       <span class="badge exact">True Ray-Traced CAD Geometry · 100% Exact Dimensions</span>
     </div>
     <div class="note exact">
-      Rendered directly from your exact measured <b>v21 ALL-TILE Blender model</b> (<code>84/84</code> audit PASS, <code>0</code> collisions, <b>zero wooden floor</b> — <code>600×1200 mm</code> warm sand travertine vitrified tiles in every bedroom, study &amp; dressing room) using Blender Cycles path-tracing on Apple Silicon Metal GPU.
+      Rendered directly from your exact measured <b>ALL-TILE Blender model</b> using Blender Cycles path-tracing (CPU + OIDN, <code>HOSEK_WILKIE</code> sky, <b>zero wooden floor</b>). Note: these 5 Cycles views reflect <b>v21 geometry</b>; <b>Master Bed C &amp; Bath D v22 privacy upgrades</b> (head-South bed, solid 3'0" door, solid 2'8" Bath slider, North vanity, SW WC) are live inside the <a href="./index.html?focus=master_bed" style="color:#165c36;font-weight:700">Interactive 3D Studio</a> (the obstructed v20 French-door Master shot remains intentionally excluded).
     </div>
 
-    <div class="grid" id="cycles-grid"></div>
+    <div class="bento-grid" id="cycles-grid"></div>
   </main>
 
   <div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" alt="Fullscreen render" /></div>
 
   <script>
     const CONCEPTS = [
-      { img: './renders/concept_kitchen_e.jpg', title: 'Modular Kitchen E', dim: "18' 5\" × 9' 8\"", desc: 'Two separate undermount SS304 sinks under both windows flanking the 4-burner hob & chimney, matte Evergreen Fog sage shaker lowers, 15" ceiling-flush rift oak uppers, Calacatta quartz full-height backsplash, waterfall island + brass pendant, and 600×600 warm greige porcelain tiles.', links: [['3D Kitchen E','./index.html?focus=kitchen_sink2'],['Kitchen BOQ','./cost.html?q=Kitchen'],['Kajaria Tiles','https://www.kajariaceramics.com/']] },
-      { img: './renders/concept_bath_d.jpg', title: 'Spa Bathroom D', dim: "8' 3\" × 8' 5\"", desc: 'Large-format warm limestone/travertine tiles floor-to-ceiling on all 4 walls, 42" floating walnut vanity + toe-kick LED + oval vessel basin + round backlit brass-rim mirror, alcove soaking tub + caddy + clear wet screen + LED shower niche, wall-hung WC w/ frosted screen & Indian jet spray.', links: [['3D Bath D','./index.html?focus=bath_vanity'],['Bath BOQ','./cost.html?q=Bath'],['Kohler India','https://www.kohler.co.in/']] },
-      { img: './renders/concept_dressing.jpg', title: 'Walk-In Dressing Room', dim: "6' 2\" × 8' 5\"", desc: '3-zone smoked-glass bronze wardrobe on travertine vitrified floor: Her waist-below oak drawers + upper shelves (left), 38 cm illuminated glass display bay (center), His shirts + pull-out brass trouser rack (right), backlit makeup mirror & mustard velvet stool.', links: [['3D Dressing','./index.html?focus=dressing_wardrobe'],['Wardrobe BOQ','./cost.html?q=Wardrobe']] },
-      { img: './renders/concept_master_c.jpg', title: 'Master Bedroom C + WFH Desk', dim: "14' 5\" × 12' 0\"", desc: '600×1200 mm cream-sand travertine tiles (zero wood floor!), fluted walnut headboard + warm edge LEDs, double-drawer nightstands, ceiling walnut curtain pelmet, and realistic ergonomic mesh-back workstation beside daylight window.', links: [['3D Master C','./index.html?focus=master_bed'],['3D Desk','./index.html?focus=master_desk'],['Wakefit Chairs','https://www.wakefit.co/']] },
-      { img: './renders/concept_tv_living.jpg', title: 'TV Living Room', dim: "11' 0\" × 22' 6\"", desc: '600×1200 mm matte cream limestone tiles, plush real cream bouclé L-sectional sofa on sage wool-jute rug, nested marble/oak coffee tables, arched brass lamp, vertical fluted walnut TV wall + 65" TV + soundbar, and reading nook beyond.', links: [['3D TV Living','./index.html?focus=living_sofa'],['Sofa BOQ','./cost.html?q=Sofa'],['IKEA India','https://www.ikea.com/in/en/']] },
-      { img: './renders/concept_study_b.jpg', title: 'Home Study & Workstation B', dim: "11' 5\" × 8' 5\"", desc: 'High-back breathable Korean mesh ergonomic chair (Wakefit Gravita Pro / IKEA Markus class), solid honey-oak desk w/ black steel legs facing south window, curved monitor + laptop + brass architect lamp, walnut bookcase & travertine tile floor.', links: [['3D Study B','./index.html?focus=study_desk'],['Study BOQ','./cost.html?q=Study'],['WoodenStreet','https://www.woodenstreet.com/']] },
+      { cls: 'c-hero', tag: 'Hero Concept · 2 Sinks', img: './renders/concept_kitchen_e.jpg', title: 'Modular Kitchen E', dim: "18' 5\" × 9' 8\"", desc: 'Two separate undermount SS304 sinks under both windows flanking the 4-burner hob & chimney, matte Evergreen Fog sage shaker lowers, 15" ceiling-flush rift oak uppers, Calacatta quartz full-height backsplash, waterfall island + brass pendant, and 600×600 warm greige porcelain tiles.', links: [['3D Kitchen E','./index.html?focus=kitchen_sink2'],['Kitchen BOQ','./cost.html?q=Kitchen'],['Kajaria Tiles','https://www.kajariaceramics.com/']] },
+      { cls: 'c-sm', tag: '4-Wall Tiles', img: './renders/concept_bath_d.jpg', title: 'Spa Bathroom D', dim: "8' 3\" × 8' 5\"", desc: 'Floor-to-ceiling warm limestone tiles on all 4 walls, 42" floating walnut vanity + LED toe-kick + round backlit mirror, soaking tub, shower niche & wall-hung WC w/ Indian jet spray.', links: [['3D Bath D','./index.html?focus=bath_vanity'],['Bath BOQ','./cost.html?q=Bath']] },
+      { cls: 'c-sm', tag: '3-Zone Closet', img: './renders/concept_dressing.jpg', title: 'Walk-In Dressing', dim: "6' 2\" × 8' 5\"", desc: 'Smoked-glass bronze wardrobe on travertine vitrified floor: Her drawers, 38 cm LED display bay, His shirts + brass trouser rack, backlit mirror & mustard stool.', links: [['3D Dressing','./index.html?focus=dressing_wardrobe'],['Wardrobe BOQ','./cost.html?q=Wardrobe']] },
+      { cls: 'c-sm', tag: 'All-Tile Living', img: './renders/concept_tv_living.jpg', title: 'TV Living Room', dim: "11' 0\" × 22' 6\"", desc: '600×1200 mm cream limestone tiles, plush cream bouclé L-sectional sofa, nested marble/oak coffee tables, fluted walnut TV wall + 65" TV & reading nook.', links: [['3D TV Living','./index.html?focus=living_sofa'],['IKEA India','https://www.ikea.com/in/en/']] },
+      { cls: 'c-sm', tag: 'Ergonomic WFH', img: './renders/concept_master_c.jpg', title: 'Master Bedroom C', dim: "14' 5\" × 12' 0\"", desc: 'Cream-sand travertine tiles (zero wood!), fluted walnut headboard + warm edge LEDs, double-drawer nightstands, ceiling pelmet & ergonomic workstation (v22 places bed Head-South in 3D!).', links: [['3D Master C','./index.html?focus=master_bed'],['Wakefit','https://www.wakefit.co/']] },
+      { cls: 'c-sm', tag: 'South Daylight', img: './renders/concept_study_b.jpg', title: 'Home Study B', dim: "11' 5\" × 8' 5\"", desc: 'High-back breathable mesh ergonomic chair (Wakefit Gravita Pro / IKEA Markus class), solid oak desk facing south window, curved monitor, bookcase & travertine floor.', links: [['3D Study B','./index.html?focus=study_desk'],['WoodenStreet','https://www.woodenstreet.com/']] },
     ];
     const CYCLES = [
-      { img: './renders/render_v20_hero_golden.jpg',  title: 'Exact 2D House — Golden-Hour Hero', dim: '1,430 sq ft', desc: 'True path-traced Cycles AgX cutaway of your entire measured 2D home with physical sky lighting and India-proof all-tile flooring.' },
-      { img: './renders/render_v20_kitchen_eye.jpg',  title: 'Exact 2D Kitchen E (Eye-Level)',   dim: "18' 5\" × 9' 8\"", desc: 'True Cycles render inside the enclosed Kitchen E showing both separate curved-faucet sinks, quartz backsplash, oak uppers & brass island pendant.' },
-      { img: './renders/render_v20_bath_eye.jpg',     title: 'Exact 2D Spa Bath D (Eye-Level)',  dim: "8' 3\" × 8' 5\"", desc: 'True Cycles render showing full-height 4-wall warm limestone tiles, oval basin, round backlit brass-rim mirror, tub & LED shower niche.' },
-      { img: './renders/render_v20_dressing_eye.jpg', title: 'Exact 2D Dressing Area',           dim: "6' 2\" × 8' 5\"", desc: 'True Cycles render showing the 3-zone glass wardrobe (brass trouser rack, display bay, Her drawers) and Bath D mirror beyond the frosted glass.' },
-      { img: './renders/render_v20_living_eye.jpg',   title: 'Exact 2D TV Living Room',          dim: "11' 0\" × 22' 6\"", desc: 'True Cycles render looking across the bouclé sectional, marble coffee tables & fluted walnut TV wall.' },
+      { cls: 'c-hero', tag: 'Blender Cycles AgX · Hero', img: './renders/render_v20_hero_golden.jpg',  title: 'Exact 2D House — Golden-Hour Cutaway', dim: '1,430 sq ft', desc: 'True path-traced Cycles AgX cutaway of your entire measured 2D home with physical sky lighting and India-proof all-tile flooring across every bedroom, study & dressing room.' },
+      { cls: 'c-sm', tag: 'Cycles · v21', img: './renders/render_v20_kitchen_eye.jpg',  title: 'Kitchen E (Eye-Level)', dim: "18' 5\" × 9' 8\"", desc: 'Enclosed Kitchen E showing both separate curved-faucet sinks, quartz backsplash, oak uppers & brass island pendant.' },
+      { cls: 'c-sm', tag: 'Cycles · v21', img: './renders/render_v20_bath_eye.jpg',     title: 'Spa Bath D (Eye-Level)', dim: "8' 3\" × 8' 5\"", desc: 'Full-height 4-wall warm limestone tiles, oval basin, round backlit brass-rim mirror, tub & LED shower niche.' },
+      { cls: 'c-half', tag: 'Cycles · v21', img: './renders/render_v20_dressing_eye.jpg', title: 'Walk-In Dressing Area', dim: "6' 2\" × 8' 5\"", desc: '3-zone glass wardrobe (brass trouser rack, display bay, Her drawers) on travertine vitrified floor (v22 upgrades entry & Bath slider to solid privacy walnut!).' },
+      { cls: 'c-half', tag: 'Cycles · v21', img: './renders/render_v20_living_eye.jpg',   title: 'TV Living Room', dim: "11' 0\" × 22' 6\"", desc: 'Looking across the bouclé sectional, marble coffee tables & vertical fluted walnut TV wall inside the 11\'0" × 22\'6" hall.' },
     ];
 
     const renderGrid = (elId, arr, hideMissing = false) => {
       document.getElementById(elId).innerHTML = arr.map(c => `
-        <article class="card">
-          <img src="${c.img}?v=21" alt="${c.title}" loading="lazy" onclick="openLB('${c.img}?v=21')" ${hideMissing ? 'onerror="this.closest(\'.card\').style.display=\'none\'"' : ''} />
+        <article class="card ${c.cls}">
+          <div class="img-wrap">
+            <img src="${c.img}?v=23" alt="${c.title}" loading="lazy" onclick="openLB('${c.img}?v=23')" ${hideMissing ? 'onerror="this.closest(\'.card\').style.display=\'none\'"' : ''} />
+            <span class="float-tag">${c.tag}</span>
+          </div>
           <div class="cbody">
             <div class="ctitle"><span>${c.title}</span><span class="cdim">${c.dim}</span></div>
             <div class="cdesc">${c.desc}</div>
