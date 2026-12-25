@@ -468,9 +468,9 @@
     .toc-card-teaser { font-size: 10.6px; line-height: 1.38; opacity: 0.78; margin-top: 2px; }
     @media (max-width: 780px) {
       .toc-grid { grid-template-columns: 1fr; }
-      #story-rail { bottom: 160px; }
+      #story-rail { bottom: 168px; }
       #story-dock { bottom: 8px; padding: 9px 11px; }
-      #story-sheet { top: auto; left: 8px; right: 8px; bottom: 198px; width: auto; height: 42vh; }
+      #story-sheet { top: auto; left: 8px; right: 8px; bottom: 212px; width: auto; height: 42vh; }
     }
     .motion-dot {
       width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: none;
@@ -923,7 +923,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch color palette">Organic Modern 2026</span>
-        <span class="audit-pill" id="ui-ver-pill" title="v32 Single Master App: 3D + Story Tour + Photo 360° + Gallery + ₹ BOQ">v32 · Master App</span>
+        <span class="audit-pill" id="ui-ver-pill" title="v33 Single Master App + ElevenLabs Hindi Studio Audio">v33 · ElevenLabs HI</span>
         <button class="lang-pill" id="btn-lang" title="Switch website UI language (English / Hindi)">हि</button>
       </div>
     </div>
@@ -1176,9 +1176,9 @@
       buildHumanFigure, buildStatusRing,
     } from './family_sim.js?v=31';
     import { TOUR_STOPS } from './tour_hindi.js?v=31';
-    import { STORY_CHAPTERS } from './story_data.js?v=32';
-    import { createStoryEngine } from './story_engine.js?v=32';
-    import { mountGalleryView, mountBoqView } from './master_views.js?v=32';
+    import { STORY_CHAPTERS } from './story_data.js?v=33';
+    import { createStoryEngine } from './story_engine.js?v=33';
+    import { mountGalleryView, mountBoqView } from './master_views.js?v=33';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -3017,7 +3017,7 @@
       sdWave.classList.toggle('muted', !st.playing || !st.audioOn);
       sdPlayBtn.textContent = st.playing ? '⏸ Pause' : '▶ Play';
       sdRateBtn.textContent = `${st.voiceRate.toFixed(st.voiceRate === 1 || st.voiceRate === 1.3 ? 1 : 2)}×`;
-      sdAudioBtn.textContent = st.audioOn ? (st.audioLang === 'hi' ? '🔊 HI' : '🔊 EN') : '🔇 Mute';
+      sdAudioBtn.textContent = st.audioOn ? (st.audioLang === 'hi' ? (st.usingStudioAudio ? '🔊 HI · EL' : '🔊 HI') : '🔊 EN') : '🔇 Mute';
       sdLangBtn.textContent = st.audioLang === 'hi' ? 'Voice: HI→EN' : 'Voice: EN→HI';
       sdPanoJump.style.display = ch.panoId ? 'inline-flex' : 'none';
 

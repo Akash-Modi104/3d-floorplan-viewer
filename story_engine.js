@@ -1,11 +1,12 @@
-// Story Tour State Machine & Chunked Speech Engine (v32)
-// Handles non-linear jump-to-any-room, 4-beat progression, Chrome/Android-safe
-// sentence-chunked Web Speech API (hi-IN default / en-IN toggle), localStorage resume,
-// URL ?tour=<id>&beat=<n> deep links, and clean camera handoff to 3D or Photo 360°.
+// Story Tour State Machine & Hybrid ElevenLabs MP3 + Web Speech Engine (v33)
+// Hindi (hi-IN) default plays studio-grade pre-rendered ElevenLabs MP3s (./audio/hi/<ch>_<beat>.mp3)
+// with real currentTime/duration progress, exact pause/resume, playbackRate, and next-beat preload.
+// Falls back cleanly to chunked Web Speech API for English (Voice: HI->EN) or any missing MP3.
 
-import { STORY_CHAPTERS } from './story_data.js?v=32';
+import { STORY_CHAPTERS } from './story_data.js?v=33';
 
-const LS_KEY = 'residence_story_tour_v32';
+const LS_KEY = 'residence_story_tour_v33';
+const AUDIO_VER = '33';
 
 function splitSentences(text, maxLen = 135) {
   if (!text) return [];
@@ -14,17 +15,13 @@ function splitSentences(text, maxLen = 135) {
   for (const part of raw) {
     const s = part.trim();
     if (!s) continue;
-    if (s.length <= maxLen) {
-      out.push(s);
-    } else {
+    if (s.length <= maxLen) out.push(s);
+    else {
       const clauses = s.split(/(?<=[,;—–])\s+/);
       let buf = '';
       for (const c of clauses) {
         if ((buf + ' ' + c).trim().length <= maxLen) buf = (buf + ' ' + c).trim();
-        else {
-          if (buf) out.push(buf);
-          buf = c.trim();
-        }
+        else { if (buf) out.push(buf); buf = c.trim(); }
       }
       if (buf) out.push(buf);
     }
@@ -42,7 +39,7 @@ export function createStoryEngine(hooks) {
     chapterIdx: Math.min(STORY_CHAPTERS.length - 1, Math.max(0, Number(saved.chapterIdx) || 0)),
     beatIdx: Math.min(3, Math.max(0, Number(saved.beatIdx) || 0)),
     audioOn: saved.audioOn !== false,
-    audioLang: saved.audioLang === 'en' ? 'en' : 'hi', // Hindi (hi-IN) spoken default!
+    audioLang: saved.audioLang === 'en' ? 'en' : 'hi',
     voiceRate: [0.85, 1.0, 1.15, 1.3].includes(saved.voiceRate) ? saved.voiceRate : 1.0,
     visited: new Set(Array.isArray(saved.visited) ? saved.visited : []),
     chunkIdx: 0,
@@ -52,10 +49,36 @@ export function createStoryEngine(hooks) {
     beatEstSec: 12,
     autoOrbitDeg: 0,
     voiceMissingWarn: false,
+    usingStudioAudio: false,
     speechGen: 0,
   };
 
   let chunkTimer = null;
+  let audioEl = new Audio();
+  audioEl.preload = 'auto';
+  let preloadEl = new Audio();
+  preloadEl.preload = 'auto';
+  let activeAudioSrc = '';
+
+  function mp3Url(ch, beat, lang) {
+    if (lang !== 'hi') return null; // ElevenLabs studio pack ships Hindi (hi); EN uses Web Speech fallback
+    return `./audio/hi/${ch.id}_${beat.id}.mp3?v=${AUDIO_VER}`;
+  }
+
+  function preloadNextBeat() {
+    if (state.audioLang !== 'hi' || !state.audioOn) return;
+    const ch = currentChapter();
+    let nCh = state.chapterIdx, nB = state.beatIdx + 1;
+    if (nB >= ch.beats.length) { nCh++; nB = 0; }
+    if (nCh >= STORY_CHAPTERS.length) return;
+    const nextCh = STORY_CHAPTERS[nCh];
+    const u = mp3Url(nextCh, nextCh.beats[nB], 'hi');
+    if (u && preloadEl.dataset?.src !== u) {
+      preloadEl.dataset.src = u;
+      preloadEl.src = u;
+      try { preloadEl.load(); } catch {}
+    }
+  }
 
   function persist() {
     try {
@@ -96,13 +119,20 @@ export function createStoryEngine(hooks) {
       || null;
   }
 
-  function cancelSpeech() {
+  function cancelSpeech({ resetAudio = true } = {}) {
     state.speechGen++;
     clearTimeout(chunkTimer);
     chunkTimer = null;
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch {}
     }
+    try {
+      audioEl.pause();
+      if (resetAudio) {
+        audioEl.currentTime = 0;
+        activeAudioSrc = '';
+      }
+    } catch {}
   }
 
   function currentChapter() { return STORY_CHAPTERS[state.chapterIdx]; }
@@ -122,10 +152,72 @@ export function createStoryEngine(hooks) {
     return Math.max(7.5, Math.min(28, (words / 2.25) / Math.max(0.75, state.voiceRate)));
   }
 
+  function syncSubtitleFromAudio() {
+    if (!state.usingStudioAudio || !audioEl.duration || !Number.isFinite(audioEl.duration)) return;
+    const frac = Math.min(0.999, Math.max(0, audioEl.currentTime / audioEl.duration));
+    const idx = Math.min(state.chunks.length - 1, Math.floor(frac * state.chunks.length));
+    if (idx !== state.chunkIdx) {
+      state.chunkIdx = idx;
+      state.currentSubtitle = state.chunks[idx];
+      emit();
+    }
+    state.beatElapsed = audioEl.currentTime;
+    state.beatEstSec = audioEl.duration;
+  }
+
+  audioEl.addEventListener('timeupdate', () => {
+    if (state.open && state.usingStudioAudio) syncSubtitleFromAudio();
+  });
+  audioEl.addEventListener('ended', () => {
+    if (state.open && state.playing && state.usingStudioAudio) {
+      chunkTimer = setTimeout(() => {
+        if (state.playing && state.open) nextBeat(true);
+      }, 320);
+    }
+  });
+
+  function playStudioMp3(ch, beat, gen, resume = false) {
+    const url = mp3Url(ch, beat, state.audioLang);
+    if (!url || !state.audioOn) return false;
+    state.usingStudioAudio = true;
+    state.voiceMissingWarn = false;
+    if (!resume || activeAudioSrc !== url) {
+      activeAudioSrc = url;
+      audioEl.src = url;
+      audioEl.currentTime = 0;
+    }
+    audioEl.playbackRate = state.voiceRate;
+    const p = audioEl.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        if (gen !== state.speechGen) { try { audioEl.pause(); } catch {} return; }
+        state.usingStudioAudio = true;
+        preloadNextBeat();
+        emit();
+      }).catch((err) => {
+        if (gen !== state.speechGen) return;
+        // Autoplay blocked or missing file: fall back gracefully ONLY if file error (NotSupported/Network)
+        const name = err?.name || '';
+        if (name === 'NotAllowedError') {
+          state.playing = false;
+          emit();
+        } else {
+          state.usingStudioAudio = false;
+          speakChunkAt(state.chunkIdx, gen);
+        }
+      });
+    }
+    audioEl.onerror = () => {
+      if (gen !== state.speechGen || !state.playing) return;
+      state.usingStudioAudio = false;
+      speakChunkAt(state.chunkIdx, gen);
+    };
+    return true;
+  }
+
   function speakChunkAt(idx, gen) {
     if (gen !== state.speechGen || !state.playing || !state.open) return;
     if (idx >= state.chunks.length) {
-      // Beat finished speaking — advance smoothly to next beat or next chapter!
       chunkTimer = setTimeout(() => {
         if (gen !== state.speechGen || !state.playing) return;
         nextBeat(true);
@@ -163,21 +255,15 @@ export function createStoryEngine(hooks) {
     u.onerror = () => {
       if (done || gen !== state.speechGen) return;
       done = true;
-      // Fallback silent subtitle timer so tour never freezes if TTS errors
       chunkTimer = setTimeout(() => speakChunkAt(idx + 1, gen), Math.max(2600, txt.length * 50));
     };
-    // Safety watchdog in case browser drops onend silently
     chunkTimer = setTimeout(proceed, Math.max(12000, txt.length * 140));
-    try {
-      window.speechSynthesis.speak(u);
-    } catch {
-      clearTimeout(chunkTimer);
-      chunkTimer = setTimeout(proceed, Math.max(2600, txt.length * 50));
-    }
+    try { window.speechSynthesis.speak(u); }
+    catch { clearTimeout(chunkTimer); chunkTimer = setTimeout(proceed, Math.max(2600, txt.length * 50)); }
   }
 
   function startBeat(chIdx, bIdx, { resumeChunk = 0, autoplay = true, triggerCamera = true } = {}) {
-    cancelSpeech();
+    cancelSpeech({ resetAudio: true });
     state.open = true;
     state.chapterIdx = (chIdx + STORY_CHAPTERS.length) % STORY_CHAPTERS.length;
     const ch = currentChapter();
@@ -192,13 +278,16 @@ export function createStoryEngine(hooks) {
     state.beatEstSec = estimateSec(script);
     state.autoOrbitDeg = beat.cam?.orbitDeg ?? 14;
     state.playing = autoplay;
+    state.usingStudioAudio = false;
     persist();
     syncUrl();
     if (triggerCamera) hooks.onCameraCue?.(ch, beat);
     emit();
     if (autoplay) {
       const gen = state.speechGen;
-      chunkTimer = setTimeout(() => speakChunkAt(state.chunkIdx, gen), 180);
+      if (!playStudioMp3(ch, beat, gen, false)) {
+        chunkTimer = setTimeout(() => speakChunkAt(state.chunkIdx, gen), 180);
+      }
     }
   }
 
@@ -209,29 +298,19 @@ export function createStoryEngine(hooks) {
     startBeat(idx >= 0 ? idx : 0, beatIdx, { autoplay, triggerCamera: true });
   }
 
-  function jumpToBeat(beatIdx) {
-    startBeat(state.chapterIdx, beatIdx, { autoplay: true, triggerCamera: true });
-  }
+  function jumpToBeat(beatIdx) { startBeat(state.chapterIdx, beatIdx, { autoplay: true, triggerCamera: true }); }
 
   function nextBeat(fromAuto = false) {
     const ch = currentChapter();
-    if (state.beatIdx < ch.beats.length - 1) {
-      startBeat(state.chapterIdx, state.beatIdx + 1, { autoplay: true, triggerCamera: true });
-    } else if (state.chapterIdx < STORY_CHAPTERS.length - 1) {
-      startBeat(state.chapterIdx + 1, 0, { autoplay: true, triggerCamera: true });
-    } else if (fromAuto) {
-      state.playing = false;
-      cancelSpeech();
-      emit();
-    } else {
-      startBeat(0, 0, { autoplay: true, triggerCamera: true });
-    }
+    if (state.beatIdx < ch.beats.length - 1) startBeat(state.chapterIdx, state.beatIdx + 1, { autoplay: true, triggerCamera: true });
+    else if (state.chapterIdx < STORY_CHAPTERS.length - 1) startBeat(state.chapterIdx + 1, 0, { autoplay: true, triggerCamera: true });
+    else if (fromAuto) { state.playing = false; cancelSpeech({ resetAudio: true }); emit(); }
+    else startBeat(0, 0, { autoplay: true, triggerCamera: true });
   }
 
   function prevBeat() {
-    if (state.beatIdx > 0) {
-      startBeat(state.chapterIdx, state.beatIdx - 1, { autoplay: true, triggerCamera: true });
-    } else if (state.chapterIdx > 0) {
+    if (state.beatIdx > 0) startBeat(state.chapterIdx, state.beatIdx - 1, { autoplay: true, triggerCamera: true });
+    else if (state.chapterIdx > 0) {
       const prevCh = STORY_CHAPTERS[state.chapterIdx - 1];
       startBeat(state.chapterIdx - 1, prevCh.beats.length - 1, { autoplay: true, triggerCamera: true });
     }
@@ -244,20 +323,24 @@ export function createStoryEngine(hooks) {
     if (!state.open) { startBeat(state.chapterIdx, state.beatIdx, { autoplay: true, triggerCamera: true }); return; }
     if (state.playing) {
       state.playing = false;
-      cancelSpeech();
+      cancelSpeech({ resetAudio: false });
       emit();
     } else {
       state.playing = true;
       const gen = state.speechGen;
       emit();
-      speakChunkAt(state.chunkIdx, gen);
+      if (state.usingStudioAudio && activeAudioSrc && state.audioOn) {
+        playStudioMp3(currentChapter(), currentBeat(), gen, true);
+      } else if (!playStudioMp3(currentChapter(), currentBeat(), gen, false)) {
+        speakChunkAt(state.chunkIdx, gen);
+      }
     }
   }
 
   function close() {
     state.open = false;
     state.playing = false;
-    cancelSpeech();
+    cancelSpeech({ resetAudio: true });
     emit();
     hooks.onClose?.();
   }
@@ -266,16 +349,17 @@ export function createStoryEngine(hooks) {
     state.audioOn = !state.audioOn;
     persist();
     if (!state.audioOn) {
-      cancelSpeech();
+      cancelSpeech({ resetAudio: false });
+      state.usingStudioAudio = false;
       emit();
       if (state.playing) {
         const gen = state.speechGen;
         chunkTimer = setTimeout(() => speakChunkAt(state.chunkIdx, gen), 180);
       }
     } else if (state.playing && state.open) {
-      cancelSpeech();
+      cancelSpeech({ resetAudio: true });
       const gen = state.speechGen;
-      speakChunkAt(state.chunkIdx, gen);
+      if (!playStudioMp3(currentChapter(), currentBeat(), gen, false)) speakChunkAt(state.chunkIdx, gen);
     } else {
       emit();
     }
@@ -284,20 +368,17 @@ export function createStoryEngine(hooks) {
   function setAudioLang(lang) {
     state.audioLang = lang === 'en' ? 'en' : 'hi';
     persist();
-    if (state.open) {
-      startBeat(state.chapterIdx, state.beatIdx, { resumeChunk: 0, autoplay: state.playing, triggerCamera: false });
-    } else {
-      emit();
-    }
+    if (state.open) startBeat(state.chapterIdx, state.beatIdx, { resumeChunk: 0, autoplay: state.playing, triggerCamera: false });
+    else emit();
   }
 
   function cycleVoiceRate() {
     const rates = [0.85, 1.0, 1.15, 1.3];
-    const next = rates[(rates.indexOf(state.voiceRate) + 1) % rates.length];
-    state.voiceRate = next;
+    state.voiceRate = rates[(rates.indexOf(state.voiceRate) + 1) % rates.length];
+    audioEl.playbackRate = state.voiceRate;
     persist();
-    if (state.playing && state.open) {
-      cancelSpeech();
+    if (state.playing && state.open && !state.usingStudioAudio) {
+      cancelSpeech({ resetAudio: true });
       const gen = state.speechGen;
       speakChunkAt(state.chunkIdx, gen);
     }
@@ -314,14 +395,21 @@ export function createStoryEngine(hooks) {
 
   function tick(dt) {
     if (!state.open || !state.playing) return;
-    state.beatElapsed = Math.min(state.beatEstSec, state.beatElapsed + dt);
+    if (state.usingStudioAudio && audioEl.duration && Number.isFinite(audioEl.duration)) {
+      state.beatElapsed = audioEl.currentTime;
+      state.beatEstSec = audioEl.duration;
+    } else {
+      state.beatElapsed = Math.min(state.beatEstSec, state.beatElapsed + dt);
+    }
   }
 
   function getProgressPct() {
-    const chProgress = state.chunks.length
-      ? ((state.chunkIdx + Math.min(0.95, state.beatElapsed / Math.max(1, state.beatEstSec))) / (state.chunks.length + 0.2))
-      : 0;
-    return Math.min(100, Math.max(0, (state.beatIdx + Math.min(0.98, chProgress)) / 4 * 100));
+    const frac = state.usingStudioAudio && audioEl.duration && Number.isFinite(audioEl.duration)
+      ? Math.min(0.99, audioEl.currentTime / audioEl.duration)
+      : (state.chunks.length
+          ? ((state.chunkIdx + Math.min(0.95, state.beatElapsed / Math.max(1, state.beatEstSec))) / (state.chunks.length + 0.2))
+          : 0);
+    return Math.min(100, Math.max(0, (state.beatIdx + frac) / 4 * 100));
   }
 
   return {
