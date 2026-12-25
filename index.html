@@ -154,7 +154,21 @@
       width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: none;
       box-shadow: 0 0 0 3px rgba(224,180,98,0.32); animation: pulseDot 1.3s ease-in-out infinite;
     }
-    #btn-motion.running .motion-dot { display: inline-block; }
+    #btn-motion.running .motion-dot, #btn-gyro.running .motion-dot { display: inline-block; }
+    #gyro-toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 32;
+      background: rgba(18,26,34,0.92); color: #f6efe4; backdrop-filter: blur(12px);
+      border: 1px solid rgba(224,180,98,0.45); border-radius: 99px; padding: 7px 14px;
+      font-size: 11px; font-weight: 680; box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+      display: none; max-width: calc(100vw - 24px); text-align: center; pointer-events: none;
+    }
+    #gyro-toast.show { display: block; animation: fadePop 0.2s ease; }
+    @keyframes fadePop { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .gyro-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.2px;
+      color: var(--muted); background: var(--bg-tile); border: 1px solid var(--line);
+      border-radius: 8px; padding: 4px 7px; text-align: center; font-variant-numeric: tabular-nums;
+    }
     @keyframes pulseDot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.65; } }
 
     /* LEFT: In-Page 15-Parameter Bento Object Inspector */
@@ -401,9 +415,12 @@
     #err { color: #b42318; font-size: 12px; margin-top: 8px; padding: 0 20px; text-align: center; }
 
     @media (max-width: 780px) {
+      .brand { width: 100%; justify-content: space-between; padding: 6px 11px; }
       .brand p, .audit-pill { display: none; }
+      .toolbar { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .toolbar::-webkit-scrollbar { display: none; }
       #inspector, #side-drawer, #motion-panel {
-        top: auto; left: 8px; right: 8px; bottom: 64px; width: auto; max-height: 54vh;
+        top: auto; left: 8px; right: 8px; bottom: 66px; width: auto; max-height: 54vh;
       }
       #inspector { height: 54vh; }
       #side-drawer { height: 52vh; }
@@ -427,7 +444,8 @@
   <div id="vignette"></div>
   <div id="overlay-layer"></div>
   <div id="hover-tip"></div>
-  <div id="hint-pill">Click any object in 3D to highlight &amp; inspect 15 parameters (cost, palette, where to buy, YouTube rules)</div>
+  <div id="gyro-toast" role="status" aria-live="polite"></div>
+  <div id="hint-pill">Click any object in 3D to highlight &amp; inspect 15 specs · Use Motion &amp; Gyro controls to tour</div>
 
   <div id="loader">
     <div class="spinner"></div>
@@ -444,7 +462,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch modern color palette">Organic Modern 2026</span>
-        <span class="audit-pill" title="v22 full physical clearance &amp; Master Suite privacy audit">v22 · 88/88</span>
+        <span class="audit-pill" title="v22 geometry · v24 Bento + Gyroscope">v24 · 88/88</span>
       </div>
     </div>
     <div class="glass toolbar">
@@ -458,6 +476,7 @@
       <button id="btn-labels" class="btn active">Labels</button>
       <button id="btn-dims" class="btn">Dims</button>
       <button id="btn-motion" class="btn" title="Auto-Tour, WASD walkthrough, speed &amp; camera motion"><span class="motion-dot"></span>Motion</button>
+      <button id="btn-gyro" class="btn" title="Phone Gyroscope tilt-to-orbit viewer (iOS/Android)"><span class="motion-dot"></span>Gyro</button>
       <button id="btn-palettes" class="btn">Palettes</button>
       <button id="btn-panel" class="btn">Explore</button>
       <a class="btn gold" href="./renders.html">Renders</a>
@@ -485,6 +504,20 @@
           <button class="btn gold" id="btn-tour-play" title="Play or pause guided room tour (Space)">▶ Start Tour</button>
           <button class="btn" id="btn-tour-next" title="Next room">Next ▶</button>
         </div>
+      </div>
+
+      <div class="mtile span2">
+        <div class="mt-hd"><span>Gyroscope Viewer (Phone Tilt)</span><span class="mt-val" id="gyro-status">Off</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:5px">
+          <button class="btn active" id="btn-gyro-panel" style="background:var(--accent);color:#fff">Enable Gyroscope</button>
+          <button class="btn" id="btn-gyro-cal" title="Re-center current phone tilt as neutral">Re-center</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:9px;color:var(--muted)">
+          <span>Sensitivity</span>
+          <input class="speed-range" id="gyro-sens" type="range" min="0.5" max="2.0" step="0.1" value="1.0" style="flex:1" />
+          <span id="gyro-sens-val" style="font-weight:800;color:var(--ink)">1.0×</span>
+        </div>
+        <div class="gyro-readout" id="gyro-readout">Tilt phone (iOS/Android HTTPS) to orbit 3D · Tap Re-center anytime</div>
       </div>
 
       <div class="mtile span2">
@@ -616,6 +649,8 @@
       <button class="btn" id="dock-prev-btn" title="Previous tour room" style="padding:5px 7px">◀</button>
       <button class="btn gold" id="dock-tour-btn" title="Start or pause Guided Auto-Tour">▶ Tour</button>
       <button class="btn" id="dock-next-btn" title="Next tour room" style="padding:5px 7px">▶</button>
+      <button class="btn" id="dock-motion-btn" title="Open Motion &amp; Gyroscope panel" style="padding:5px 8px">Motion</button>
+      <button class="btn" id="dock-gyro-btn" title="Toggle Phone Gyroscope tilt-to-orbit" style="padding:5px 8px">Gyro</button>
     </div>
     <button class="btn active" data-view="hero">Hero</button>
     <button class="btn" data-view="top">Top Plan</button>
@@ -1681,6 +1716,16 @@
     const btnLabels = document.getElementById('btn-labels');
     const btnDims = document.getElementById('btn-dims');
     const btnMotion = document.getElementById('btn-motion');
+    const btnGyro = document.getElementById('btn-gyro');
+    const dockMotionBtn = document.getElementById('dock-motion-btn');
+    const dockGyroBtn = document.getElementById('dock-gyro-btn');
+    const btnGyroPanel = document.getElementById('btn-gyro-panel');
+    const btnGyroCal = document.getElementById('btn-gyro-cal');
+    const gyroStatus = document.getElementById('gyro-status');
+    const gyroReadout = document.getElementById('gyro-readout');
+    const gyroSensSlider = document.getElementById('gyro-sens');
+    const gyroSensVal = document.getElementById('gyro-sens-val');
+    const gyroToast = document.getElementById('gyro-toast');
     const btnPanel = document.getElementById('btn-panel');
     const btnPal = document.getElementById('btn-palettes');
     const btnSpin = document.getElementById('btn-spin');
@@ -1753,8 +1798,121 @@
     function openMotionPanel(open) {
       motionPanel.classList.toggle('open', open);
       btnMotion.classList.toggle('active', open);
+      dockMotionBtn.classList.toggle('active', open);
       if (open) { drawer.classList.remove('open'); btnPanel.classList.remove('active'); }
     }
+
+    // ---------- Real Phone Gyroscope Viewer (DeviceOrientationEvent + iOS 13+ permission) ----------
+    let gyroOn = false, gyroGotEvent = false, gyroTimer = null, gyroToastTimer = null;
+    let gyroSens = 1.0, gyroBase = null, gyroBaseCam = null;
+    let gyroTargetTheta = 0, gyroTargetPhi = 0, gyroCurTheta = 0, gyroCurPhi = 0, gyroRadius = 12;
+    const gyroSph = new THREE.Spherical(), gyroOff = new THREE.Vector3();
+
+    function showGyroToast(msg, ms = 3600) {
+      gyroToast.textContent = msg; gyroToast.classList.add('show');
+      clearTimeout(gyroToastTimer);
+      gyroToastTimer = setTimeout(() => gyroToast.classList.remove('show'), ms);
+    }
+    function syncGyroUI() {
+      btnGyro.classList.toggle('active', gyroOn);
+      btnGyro.classList.toggle('running', gyroOn);
+      dockGyroBtn.classList.toggle('active', gyroOn);
+      dockGyroBtn.textContent = gyroOn ? 'Gyro On' : 'Gyro';
+      btnGyroPanel.textContent = gyroOn ? 'Disable Gyroscope' : 'Enable Gyroscope';
+      btnGyroPanel.classList.toggle('gold', gyroOn);
+      gyroStatus.textContent = gyroOn ? (gyroGotEvent ? 'Live' : 'Listening…') : 'Off';
+    }
+    function calibrateGyro() {
+      gyroBase = null;
+      gyroOff.copy(camera.position).sub(controls.target);
+      gyroSph.setFromVector3(gyroOff);
+      gyroBaseCam = { theta: gyroSph.theta, phi: gyroSph.phi, radius: gyroSph.radius };
+      gyroCurTheta = gyroTargetTheta = gyroSph.theta;
+      gyroCurPhi = gyroTargetPhi = gyroSph.phi;
+      gyroRadius = gyroSph.radius;
+    }
+    function wrapAngleDeg(d) {
+      let a = ((d + 180) % 360 + 360) % 360 - 180;
+      return a;
+    }
+    function onDeviceOrientation(e) {
+      if (!gyroOn) return;
+      if (e.alpha === null && e.beta === null && e.gamma === null) return;
+      gyroGotEvent = true;
+      const a = e.alpha ?? 0, b = e.beta ?? 0, g = e.gamma ?? 0;
+      if (!gyroBase) {
+        gyroBase = { a, b, g };
+        gyroOff.copy(camera.position).sub(controls.target);
+        gyroSph.setFromVector3(gyroOff);
+        gyroBaseCam = { theta: gyroSph.theta, phi: gyroSph.phi, radius: gyroSph.radius };
+        gyroCurTheta = gyroTargetTheta = gyroSph.theta;
+        gyroCurPhi = gyroTargetPhi = gyroSph.phi;
+        gyroRadius = gyroSph.radius;
+      }
+      const dYawDeg = wrapAngleDeg(a - gyroBase.a) + wrapAngleDeg(g - gyroBase.g) * 0.45;
+      const dPitchDeg = THREE.MathUtils.clamp(b - gyroBase.b, -65, 65);
+      gyroTargetTheta = gyroBaseCam.theta + THREE.MathUtils.degToRad(dYawDeg) * gyroSens;
+      gyroTargetPhi = THREE.MathUtils.clamp(
+        gyroBaseCam.phi - THREE.MathUtils.degToRad(dPitchDeg) * gyroSens,
+        0.10, controls.maxPolarAngle
+      );
+      gyroReadout.textContent = `α ${a.toFixed(0)}° · β ${b.toFixed(0)}° · γ ${g.toFixed(0)}°`;
+      gyroStatus.textContent = 'Live';
+    }
+    function stopGyro(silent = false) {
+      gyroOn = false; gyroGotEvent = false; gyroBase = null;
+      clearTimeout(gyroTimer);
+      window.removeEventListener('deviceorientation', onDeviceOrientation);
+      syncGyroUI();
+      if (!silent) gyroReadout.textContent = 'Gyroscope paused · Tap Enable Gyroscope on phone';
+    }
+    async function toggleGyro() {
+      if (gyroOn) { stopGyro(); return; }
+      if (typeof window.DeviceOrientationEvent === 'undefined') {
+        showGyroToast('No gyroscope API on this browser — use drag, WASD, or Motion controls.');
+        gyroReadout.textContent = 'Not supported in this desktop browser';
+        return;
+      }
+      try {
+        if (typeof window.DeviceOrientationEvent.requestPermission === 'function') {
+          const perm = await window.DeviceOrientationEvent.requestPermission();
+          if (perm !== 'granted') {
+            showGyroToast('Motion sensor permission denied — allow Motion & Orientation in browser settings.');
+            gyroReadout.textContent = 'Permission denied';
+            return;
+          }
+        }
+      } catch (err) {
+        showGyroToast('Gyroscope permission error: ' + (err?.message || 'blocked'));
+        return;
+      }
+      stopTour(); controls.autoRotate = false; btnSpin.classList.remove('active'); syncMotionUI();
+      gyroOn = true; gyroGotEvent = false; calibrateGyro();
+      window.addEventListener('deviceorientation', onDeviceOrientation, true);
+      syncGyroUI();
+      showGyroToast('Gyroscope active! Tilt your phone smoothly to orbit 3D.', 2600);
+      clearTimeout(gyroTimer);
+      gyroTimer = setTimeout(() => {
+        if (gyroOn && !gyroGotEvent) {
+          stopGyro(true);
+          gyroReadout.textContent = 'No hardware gyroscope sensor detected (desktop/emulator). Open on iPhone/Android HTTPS!';
+          showGyroToast('No hardware gyro sensor detected — use drag, WASD, or Auto-Tour on desktop.', 4200);
+        }
+      }, 1100);
+    }
+    btnGyro.onclick = toggleGyro;
+    dockGyroBtn.onclick = toggleGyro;
+    btnGyroPanel.onclick = toggleGyro;
+    btnGyroCal.onclick = () => {
+      if (gyroOn) { calibrateGyro(); showGyroToast('Gyroscope re-centered to current angle.', 1600); }
+      else showGyroToast('Enable Gyroscope first to re-center.', 1800);
+    };
+    gyroSensSlider.addEventListener('input', () => {
+      gyroSens = parseFloat(gyroSensSlider.value) || 1.0;
+      gyroSensVal.textContent = gyroSens.toFixed(1) + '×';
+    });
+    dockMotionBtn.onclick = () => openMotionPanel(!motionPanel.classList.contains('open'));
+    syncGyroUI();
 
     function openDrawerTab(tab) {
       openMotionPanel(false);
@@ -1878,7 +2036,7 @@
     window.addEventListener('keydown', (e) => {
       if (isTypingTarget(e.target)) return;
       const k = e.key.toLowerCase();
-      if (k === 'escape') { clearSelection(); stopTour(); return; }
+      if (k === 'escape') { clearSelection(); stopTour(); stopGyro(); return; }
       if (e.code === 'Space') { e.preventDefault(); toggleTour(); return; }
       if (['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)) {
         if (k.startsWith('arrow')) e.preventDefault();
@@ -1925,14 +2083,18 @@
     };
     btnSpinDir.onclick = () => { spinDir *= -1; syncMotionUI(); };
     const doResetAll = () => {
-      stopTour(); controls.autoRotate = false; btnSpin.classList.remove('active');
+      stopTour(); stopGyro(); controls.autoRotate = false; btnSpin.classList.remove('active');
       mode2D = false; btn2D.classList.remove('active');
       moveVel.set(0, 0, 0);
       clearSelection(); applyMood('warm'); syncMotionUI(); goTo('hero');
     };
     document.getElementById('btn-reset').onclick = doResetAll;
     document.getElementById('btn-motion-reset').onclick = doResetAll;
-    controls.addEventListener('start', () => { tween = null; if (tourPlaying) stopTour(); });
+    controls.addEventListener('start', () => {
+      tween = null;
+      if (tourPlaying) stopTour();
+      if (gyroOn && gyroGotEvent) calibrateGyro();
+    });
     syncMotionUI();
 
     // ---------- Overlays & Animation Loop ----------
@@ -1982,6 +2144,16 @@
         selCornerGroup.material.opacity = 0.06 + Math.sin(elapsed * 3.0) * 0.035;
       }
       if (activeHold) applyHoldStep(activeHold, dt * motionSpeed);
+
+      // Smooth hardware gyroscope tilt-to-orbit
+      if (gyroOn && gyroGotEvent && gyroBase) {
+        const gLerp = 1 - Math.exp(-dt * 9.0);
+        gyroCurTheta += (gyroTargetTheta - gyroCurTheta) * gLerp;
+        gyroCurPhi += (gyroTargetPhi - gyroCurPhi) * gLerp;
+        gyroSph.set(gyroRadius, gyroCurPhi, gyroCurTheta);
+        gyroOff.setFromSpherical(gyroSph);
+        camera.position.copy(controls.target).add(gyroOff);
+      }
 
       // Damped WASD / Arrows / Q-E walkthrough
       moveDir.set(0, 0, 0);
