@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>आधुनिक निवास — 3D स्टूडियो और 360° हिंदी ऑडियो टूर</title>
+  <title>Modern Residence — 3D Studio &amp; 360° Hindi Audio Tour</title>
   <style>
     :root {
       /* Mobbin Monochrome Design Tokens — Pure Custom CSS (Zero Tailwind) */
@@ -525,7 +525,7 @@
   <div id="overlay-layer"></div>
   <div id="hover-tip"></div>
   <div id="gyro-toast" role="status" aria-live="polite"></div>
-  <div id="hint-pill">किसी भी चीज़ पर क्लिक करें और 15 जानकारी देखें · 360° हिंदी ऑडियो टूर के लिए "▶ टूर" दबाएँ</div>
+  <div id="hint-pill">Click any object for 15 specs · Tap "▶ Tour 360°" for full room rotation with Hindi audio</div>
 
   <!-- Mobbin Signature Floating Dark-Glass 360° Audio Tour Narration Card -->
   <div id="tour-narration" role="region" aria-label="360 Degree Guided Audio Tour">
@@ -533,65 +533,66 @@
       <div class="tn-title-wrap">
         <span class="tn-wave" id="tn-wave"></span>
         <span class="tn-step" id="tn-step">1 / 10</span>
-        <span class="tn-title" id="tn-title">मुख्य घर का नक्शा</span>
+        <span class="tn-title" id="tn-title">Full Home Cutaway (1,430 sq ft)</span>
       </div>
       <span class="tn-deg" id="tn-deg">0° / 360°</span>
     </div>
-    <div class="tn-why" id="tn-why">यहाँ क्यों रखा गया है…</div>
+    <div class="tn-why" id="tn-why">Why placed here…</div>
     <div class="tn-bar"><div class="tn-bar-fill" id="tn-bar-fill"></div></div>
     <div class="tn-controls">
-      <button class="tn-btn" id="tn-prev">◀ पिछला</button>
-      <button class="tn-btn primary" id="tn-play">⏸ रोकें</button>
-      <button class="tn-btn" id="tn-next">अगला ▶</button>
-      <button class="tn-btn" id="tn-audio">🔊 ऑडियो चालू</button>
-      <button class="tn-btn" id="tn-close" style="margin-left:auto">✕ बंद</button>
+      <button class="tn-btn" id="tn-prev">◀ Prev</button>
+      <button class="tn-btn primary" id="tn-play">⏸ Pause</button>
+      <button class="tn-btn" id="tn-next">Next ▶</button>
+      <button class="tn-btn" id="tn-audio">🔊 Audio: Hindi</button>
+      <button class="tn-btn" id="tn-audio-lang" title="Switch spoken audio language (Hindi / English)">हि / EN</button>
+      <button class="tn-btn" id="tn-close" style="margin-left:auto">✕ Close</button>
     </div>
   </div>
 
   <div id="loader">
     <div class="spinner"></div>
-    <div style="font-size:14px;font-weight:700;color:#141414">3D स्टूडियो और हिंदी ऑडियो टूर तैयार हो रहा है…</div>
-    <div style="font-size:11px;color:#707070;margin-top:4px">1,154 क्लिकेबल हिस्से · 360° ऑडियो टूर · मोबिन डिज़ाइन</div>
+    <div style="font-size:14px;font-weight:700;color:#141414">Preparing 3D Studio &amp; Hindi Audio Tour…</div>
+    <div style="font-size:11px;color:#707070;margin-top:4px">1,154 clickable meshes · 360° Hindi Audio · Mobbin UI</div>
     <div id="err"></div>
   </div>
 
   <div id="hud-top">
     <div class="glass brand">
       <div>
-        <h1 id="ui-brand-title">आधुनिक निवास — 3D स्टूडियो</h1>
-        <p id="ui-brand-sub">1,430 वर्ग फुट · पूरा टाइल फ़्लोर · किसी भी वस्तु पर क्लिक करें</p>
+        <h1 id="ui-brand-title">Modern Residence — 3D Studio</h1>
+        <p id="ui-brand-sub">1,430 sq ft · All-tile floor · Click any object for 15 specs</p>
       </div>
       <div class="brand-badges">
-        <span class="pal-pill" id="active-pal-pill" title="रंग पैलेट बदलें">Organic Modern 2026</span>
-        <span class="audit-pill" title="v29 Mobbin UI + Hindi 360° Audio Tour + v28 Room A">v29 · हिंदी</span>
-        <button class="lang-pill" id="btn-lang" title="भाषा बदलें (हिन्दी / English)">EN</button>
+        <span class="pal-pill" id="active-pal-pill" title="Switch color palette">Organic Modern 2026</span>
+        <span class="audit-pill" id="ui-ver-pill" title="v30 English UI + Hindi Audio Tour + v28 Room A">v30 · HI Audio</span>
+        <button class="lang-pill" id="btn-lang" title="Switch website UI language (English / Hindi)">हि</button>
       </div>
     </div>
     <div class="glass toolbar">
       <div class="mood-seg">
-        <button class="btn mood" data-mood="day" id="lbl-day">दिन</button>
-        <button class="btn mood active" data-mood="warm" id="lbl-warm">गुनगुनी</button>
-        <button class="btn mood" data-mood="night" id="lbl-night">रात</button>
+        <button class="btn mood" data-mood="day" id="lbl-day">Day</button>
+        <button class="btn mood active" data-mood="warm" id="lbl-warm">Warm</button>
+        <button class="btn mood" data-mood="night" id="lbl-night">Night</button>
       </div>
       <div class="sep"></div>
-      <button id="btn-motion" class="btn" title="ऑटो-टूर, WASD वॉक और गति"><span class="motion-dot"></span>मोशन</button>
-      <button id="btn-gyro" class="btn" title="फ़ोन जायरोस्कोप झुकाव से देखें"><span class="motion-dot"></span>जायरो</button>
-      <button id="btn-family" class="btn" title="6 सदस्यों का संयुक्त परिवार देखें">परिवार 6</button>
+      <button id="btn-motion" class="btn" title="Auto-Tour, WASD walkthrough &amp; speed"><span class="motion-dot"></span>Motion</button>
+      <button id="btn-gyro" class="btn" title="Phone Gyroscope tilt-to-orbit"><span class="motion-dot"></span>Gyro</button>
+      <button id="btn-family" class="btn" title="Place 6-person joint family &amp; analyze">Family 6</button>
       <button id="btn-2d" class="btn">2D</button>
-      <button id="btn-labels" class="btn active">नाम</button>
-      <button id="btn-dims" class="btn">नाप</button>
-      <button id="btn-palettes" class="btn">रंग</button>
-      <button id="btn-panel" class="btn">खोजें</button>
-      <a class="btn" href="./renders.html?v=29">गैलरी</a>
-      <a class="btn gold" href="./cost.html?v=29">₹ खर्च</a>
-      <button id="btn-reset" class="btn">रीसेट</button>
+      <button id="btn-labels" class="btn active">Labels</button>
+      <button id="btn-dims" class="btn">Dims</button>
+      <button id="btn-palettes" class="btn">Palettes</button>
+      <button id="btn-panel" class="btn">Explore</button>
+      <a class="btn" id="lnk-gallery" href="./renders.html?v=30">Gallery</a>
+      <a class="btn gold" id="lnk-boq" href="./cost.html?v=30">₹ BOQ</a>
+      <button id="btn-reset" class="btn">Reset</button>
     </div>
   </div>
 
   <!-- RIGHT: Collapsible Family-of-6 Joint-Family Simulator Bento Panel -->
   <aside id="family-panel" class="glass" aria-label="6-Person Joint-Family Simulator">
     <div class="drawer-head">
-      <span>परिवार 6 · लाइव विश्लेषण</span>
+      <span>Family of 6 · Live Analysis</span>
       <div style="display:flex;align-items:center;gap:5px">
         <span class="badge gold" id="fam-score-badge" style="font-size:7.8px">3 Crit · 1 Warn</span>
         <button id="btn-close-family" class="btn" style="padding:2px 7px;font-size:11px">✕</button>
@@ -610,7 +611,7 @@
   <!-- RIGHT: Collapsible Motion Control Bento Panel -->
   <aside id="motion-panel" class="glass" aria-label="Motion Control Panel">
     <div class="drawer-head">
-      <span>मोशन, जायरो और 360° टूर</span>
+      <span>Motion, Gyro &amp; 360° Tour</span>
       <div style="display:flex;align-items:center;gap:5px">
         <span id="reduced-badge" class="badge gold" style="display:none;font-size:7.8px">Reduced Motion</span>
         <button id="btn-close-motion" class="btn" style="padding:2px 7px;font-size:11px">✕</button>
@@ -618,21 +619,21 @@
     </div>
     <div class="motion-body">
       <div class="mtile span2">
-        <div class="mt-hd"><span>गाइडेड 360° ऑडियो टूर</span><span class="mt-val" id="tour-step-val">1 / 10</span></div>
-        <div class="tour-room" id="tour-room-name">मुख्य घर का नक्शा</div>
+        <div class="mt-hd"><span>Guided 360° Audio Tour (Hindi)</span><span class="mt-val" id="tour-step-val">1 / 10</span></div>
+        <div class="tour-room" id="tour-room-name">Full Home Cutaway</div>
         <div class="tour-bar"><div class="tour-fill" id="tour-fill"></div></div>
         <div class="tour-row">
-          <button class="btn" id="btn-tour-prev" title="पिछला कमरा">◀ पिछला</button>
-          <button class="btn gold" id="btn-tour-play" title="360° हिंदी ऑडियो टूर शुरू करें (Space)">▶ 360° टूर</button>
-          <button class="btn" id="btn-tour-next" title="अगला कमरा">अगला ▶</button>
+          <button class="btn" id="btn-tour-prev" title="Previous room">◀ Prev</button>
+          <button class="btn gold" id="btn-tour-play" title="Start 360° Hindi Audio Tour (Space)">▶ Tour 360°</button>
+          <button class="btn" id="btn-tour-next" title="Next room">Next ▶</button>
         </div>
       </div>
 
       <div class="mtile span2">
-        <div class="mt-hd"><span>जायरोस्कोप व्यूअर (फ़ोन झुकाव)</span><span class="mt-val" id="gyro-status">बंद</span></div>
+        <div class="mt-hd"><span>Gyroscope Viewer (Phone Tilt)</span><span class="mt-val" id="gyro-status">Off</span></div>
         <div style="display:grid;grid-template-columns:1fr auto;gap:5px">
-          <button class="btn active" id="btn-gyro-panel">जायरोस्कोप चालू करें</button>
-          <button class="btn" id="btn-gyro-cal" title="मौजूदा कोण को केंद्र मानें">री-सेंटर</button>
+          <button class="btn active" id="btn-gyro-panel">Enable Gyroscope</button>
+          <button class="btn" id="btn-gyro-cal" title="Re-center current phone tilt">Re-center</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;font-size:9px;color:var(--muted)">
           <span>Sensitivity</span>
@@ -768,26 +769,26 @@
 
   <div id="hud-bottom" class="glass">
     <div class="dock-tour">
-      <button class="btn" id="dock-prev-btn" title="पिछला कमरा" style="padding:5px 8px">◀</button>
-      <button class="btn gold" id="dock-tour-btn" title="360° हिंदी ऑडियो टूर शुरू करें">▶ टूर 360°</button>
-      <button class="btn" id="dock-next-btn" title="अगला कमरा" style="padding:5px 8px">▶</button>
-      <button class="btn" id="dock-motion-btn" title="मोशन और जायरो कंट्रोल" style="padding:5px 9px">मोशन</button>
-      <button class="btn" id="dock-gyro-btn" title="फ़ोन जायरोस्कोप" style="padding:5px 9px">जायरो</button>
-      <button class="btn" id="dock-fam-btn" title="6 सदस्यों का परिवार" style="padding:5px 9px">परिवार 6</button>
+      <button class="btn" id="dock-prev-btn" title="Previous room" style="padding:5px 8px">◀</button>
+      <button class="btn gold" id="dock-tour-btn" title="Start 360° Hindi Audio Tour">▶ Tour 360°</button>
+      <button class="btn" id="dock-next-btn" title="Next room" style="padding:5px 8px">▶</button>
+      <button class="btn" id="dock-motion-btn" title="Motion &amp; Gyro controls" style="padding:5px 9px">Motion</button>
+      <button class="btn" id="dock-gyro-btn" title="Phone Gyroscope" style="padding:5px 9px">Gyro</button>
+      <button class="btn" id="dock-fam-btn" title="Family of 6 Simulator" style="padding:5px 9px">Family 6</button>
     </div>
-    <button class="btn active" data-view="hero">पूरा घर</button>
-    <button class="btn" data-view="top">ऊपर से</button>
-    <button class="btn" data-view="kitcheneye">किचन E</button>
-    <button class="btn" data-view="batheye">बाथरूम D</button>
-    <button class="btn" data-view="closet">ड्रेसिंग</button>
-    <button class="btn" data-view="mastereye">मास्टर बेड</button>
-    <button class="btn" data-view="masterdesk">मास्टर डेस्क</button>
-    <button class="btn" data-view="roomaeye">रूम A</button>
-    <button class="btn" data-view="roomadoor">रूम A द्वार</button>
-    <button class="btn" data-view="study">स्टडी B</button>
-    <button class="btn" data-view="livingeye">टीवी हॉल</button>
-    <button class="btn" data-view="sitout">सिट-आउट</button>
-    <button class="btn" data-view="well">कुआँ</button>
+    <button class="btn active" data-view="hero">Hero</button>
+    <button class="btn" data-view="top">Top Plan</button>
+    <button class="btn" data-view="kitcheneye">Kitchen E</button>
+    <button class="btn" data-view="batheye">Bath D</button>
+    <button class="btn" data-view="closet">Dressing</button>
+    <button class="btn" data-view="mastereye">Master Bed</button>
+    <button class="btn" data-view="masterdesk">Master Desk</button>
+    <button class="btn" data-view="roomaeye">Room A</button>
+    <button class="btn" data-view="roomadoor">RA Door</button>
+    <button class="btn" data-view="study">Study B</button>
+    <button class="btn" data-view="livingeye">TV Living</button>
+    <button class="btn" data-view="sitout">Sit-Out</button>
+    <button class="btn" data-view="well">Well</button>
   </div>
 
   <script type="module">
@@ -1104,10 +1105,11 @@
       { name: 'स्पा बाथरूम D', en: 'Spa Bath D',   dim: "8' 3\" × 8' 5\"",    pos: [ 5.58, 3.25,  2.29] },
       { name: 'सीढ़ियाँ',       en: 'Stairs',       dim: "10' 0\" × 10' 1\"",  pos: [ 5.20, 3.25,  5.11] },
     ];
-    let currentLang = 'hi'; // Default: Hindi (हिन्दी) as requested!
+    let currentLang = 'en'; // Website UI = ENGLISH default!
+    let audioLang = 'hi';   // Spoken Tour Audio = HINDI (hi-IN) default!
     const labelEls = ROOM_LABELS.map(l => {
       const el = document.createElement('div'); el.className = 'room-label';
-      el.innerHTML = `<div class="rn">${l.name}</div><div class="rd">${l.dim}</div>`;
+      el.innerHTML = `<div class="rn">${l.en}</div><div class="rd">${l.dim}</div>`;
       overlay.appendChild(el); return { el, vec: new THREE.Vector3(...l.pos), data: l };
     });
     const DIMS = [
@@ -1719,7 +1721,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=29', (gltf) => {
+    loader.load('./components_scene.glb?v=30', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
@@ -1888,6 +1890,7 @@
     const tnWave = document.getElementById('tn-wave');
     const tnPlay = document.getElementById('tn-play');
     const tnAudioBtn = document.getElementById('tn-audio');
+    const tnAudioLangBtn = document.getElementById('tn-audio-lang');
 
     function pickBestVoice(lang) {
       if (!('speechSynthesis' in window)) return null;
@@ -1918,12 +1921,13 @@
         tnWave.classList.add('muted');
         return;
       }
-      const txt = currentLang === 'hi' ? stop.hi.narration : stop.en.narration;
+      // Spoken audio uses audioLang (DEFAULT: Hindi hi-IN!) independent of English UI!
+      const txt = audioLang === 'hi' ? stop.hi.narration : stop.en.narration;
       const u = new SpeechSynthesisUtterance(txt);
-      u.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
-      const voice = pickBestVoice(currentLang);
+      u.lang = audioLang === 'hi' ? 'hi-IN' : 'en-IN';
+      const voice = pickBestVoice(audioLang);
       if (voice) u.voice = voice;
-      u.rate = currentLang === 'hi' ? 0.96 : 0.98;
+      u.rate = audioLang === 'hi' ? 0.96 : 0.98;
       u.pitch = 1.0;
       tnWave.classList.remove('muted');
       u.onend = () => { tourSpeechDone = true; tnWave.classList.add('muted'); };
@@ -1953,9 +1957,11 @@
       document.getElementById('btn-dims').textContent = hi ? 'नाप' : 'Dims';
       document.getElementById('btn-palettes').textContent = hi ? 'रंग' : 'Palettes';
       document.getElementById('btn-panel').textContent = hi ? 'खोजें' : 'Explore';
+      document.getElementById('lnk-gallery').textContent = hi ? 'गैलरी' : 'Gallery';
+      document.getElementById('lnk-boq').textContent = hi ? '₹ खर्च' : '₹ BOQ';
       document.getElementById('btn-reset').textContent = hi ? 'रीसेट' : 'Reset';
       document.getElementById('dock-motion-btn').textContent = hi ? 'मोशन' : 'Motion';
-      document.getElementById('dock-gyro-btn').textContent = hi ? 'जायरो' : 'Gyro';
+      document.getElementById('dock-gyro-btn').textContent = gyroOn ? (hi ? 'जायरो चालू' : 'Gyro On') : (hi ? 'जायरो' : 'Gyro');
       document.getElementById('dock-fam-btn').textContent = hi ? 'परिवार 6' : 'Family 6';
       document.getElementById('tn-prev').textContent = hi ? '◀ पिछला' : '◀ Prev';
       document.getElementById('tn-next').textContent = hi ? 'अगला ▶' : 'Next ▶';
@@ -1978,7 +1984,6 @@
         const stop = TOUR_ORDER[tourIdx].stop;
         tnTitle.textContent = hi ? stop.hi.title : stop.en.title;
         tnWhy.textContent = hi ? stop.hi.why : stop.en.why;
-        speakCurrentStop(stop);
       }
     }
     document.getElementById('btn-lang').onclick = () => applyLanguage(currentLang === 'hi' ? 'en' : 'hi');
@@ -1988,10 +1993,12 @@
       const hi = currentLang === 'hi';
       tourStepVal.textContent = `${tourIdx + 1} / ${TOUR_ORDER.length}`;
       tourRoomName.textContent = hi ? st.hi.title : st.en.title;
-      btnTourPlay.textContent = tourPlaying ? (hi ? '⏸ रोकें' : '⏸ Pause') : (hi ? '▶ 360° टूर' : '▶ 360° Tour');
+      btnTourPlay.textContent = tourPlaying ? (hi ? '⏸ रोकें' : '⏸ Pause') : (hi ? '▶ 360° टूर' : '▶ Tour 360°');
       dockTourBtn.textContent = tourPlaying ? (hi ? '⏸ रोकें' : '⏸ Pause') : (hi ? '▶ टूर 360°' : '▶ Tour 360°');
       tnPlay.textContent = tourPlaying ? (hi ? '⏸ रोकें' : '⏸ Pause') : (hi ? '▶ चलाएँ' : '▶ Resume');
-      tnAudioBtn.textContent = tourAudioOn ? (hi ? '🔊 ऑडियो चालू' : '🔊 Audio On') : (hi ? '🔇 म्यूट' : '🔇 Muted');
+      const aLbl = audioLang === 'hi' ? 'Hindi' : 'English';
+      tnAudioBtn.textContent = tourAudioOn ? (hi ? `🔊 ऑडियो: ${aLbl}` : `🔊 Audio: ${aLbl}`) : (hi ? '🔇 म्यूट' : '🔇 Muted');
+      tnAudioLangBtn.textContent = audioLang === 'hi' ? 'Voice: HI→EN' : 'Voice: EN→HI';
       btnMotion.classList.toggle('running', tourPlaying || controls.autoRotate);
       controls.autoRotateSpeed = 0.85 * motionSpeed * spinDir;
     }
@@ -2043,6 +2050,11 @@
     document.getElementById('tn-next').onclick = () => { tourPlaying = true; startTourStep(tourIdx + 1); };
     document.getElementById('tn-play').onclick = toggleTour;
     document.getElementById('tn-close').onclick = () => stopTour(true);
+    tnAudioLangBtn.onclick = () => {
+      audioLang = audioLang === 'hi' ? 'en' : 'hi';
+      if (tourPlaying && tourAudioOn) speakCurrentStop(TOUR_ORDER[tourIdx].stop);
+      syncMotionUI();
+    };
     document.getElementById('tn-audio').onclick = () => {
       tourAudioOn = !tourAudioOn;
       if (!tourAudioOn) { cancelTourSpeech(); tourSpeechDone = true; tnWave.classList.add('muted'); }
