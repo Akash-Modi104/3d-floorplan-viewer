@@ -924,7 +924,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch color palette">Organic Modern 2026</span>
-        <span class="audit-pill" id="ui-ver-pill" title="v35 Single Master App + 7 Cycles AgX Photo 360° Rooms + ElevenLabs Hindi">v35 · 7× Photo 360°</span>
+        <span class="audit-pill" id="ui-ver-pill" title="v36 Redesigned Indian Tub Spa Bath D (No Heater, Mirror Cabinet, Geyser Hatch) + 7× Photo 360°">v36 · Indian Tub Spa</span>
         <button class="lang-pill" id="btn-lang" title="Switch website UI language (English / Hindi)">हि</button>
       </div>
     </div>
@@ -1171,15 +1171,15 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js?v=35';
+    } from './catalog.js?v=36';
     import {
       SLAB_TOP as FAM_SLAB, FAMILY_MEMBERS, FAMILY_SCENARIOS,
       buildHumanFigure, buildStatusRing,
     } from './family_sim.js?v=31';
-    import { TOUR_STOPS } from './tour_hindi.js?v=31';
-    import { STORY_CHAPTERS } from './story_data.js?v=35';
-    import { createStoryEngine } from './story_engine.js?v=35';
-    import { mountGalleryView, mountBoqView } from './master_views.js?v=35';
+    import { TOUR_STOPS } from './tour_hindi.js?v=36';
+    import { STORY_CHAPTERS } from './story_data.js?v=36';
+    import { createStoryEngine } from './story_engine.js?v=36';
+    import { mountGalleryView, mountBoqView } from './master_views.js?v=36';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -2099,7 +2099,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=35', (gltf) => {
+    loader.load('./components_scene.glb?v=36', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
@@ -3143,20 +3143,20 @@
       },
       {
         id: 'dressing',
-        url: './renders/pano_dressing_360.jpg?v=35',
+        url: './renders/pano_dressing_360.jpg?v=36',
         label: 'Dressing',
         labelHi: 'ड्रेसिंग',
-        caption: 'Walk-In Dressing (6\'2" × 8\'5") · 3-Zone Closet + 13-Rib Privacy Baffle · Cycles AgX 360°',
+        caption: 'Boutique Walk-In Dressing (6\'2" × 8\'5") · Sliding Entry + Shifted Master Door + Fluted Glass Screen · Cycles AgX 360°',
         tourIdx: 5,
         initLon: 180,
         initLat: -3,
       },
       {
         id: 'bath_d',
-        url: './renders/pano_bath_d_360.jpg?v=35',
+        url: './renders/pano_bath_d_360.jpg?v=36',
         label: 'Bath D',
         labelHi: 'बाथरूम D',
-        caption: 'Spa Bathroom D (8\'3" × 8\'5") · 4-Wall Limestone + 20-Rib Gola Vanity · Cycles AgX 360°',
+        caption: 'Indian Spa Bath D (8\'3" × 8\'5") · Sculpted Tub + Bucket Spout + Mirror Cabinet + No Heater · Cycles AgX 360°',
         tourIdx: 6,
         initLon: 180,
         initLat: -4,

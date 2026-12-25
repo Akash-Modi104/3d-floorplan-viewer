@@ -82,14 +82,14 @@ export const TOUR_STOPS = [
     focus: 'dressing_wardrobe',
     orbitDeg: 360,
     hi: {
-      title: 'वॉक-इन ड्रेसिंग और प्राइवेसी स्क्रीन (6\'2" × 8\'5")',
-      why: 'फ़्लूटेड वॉलनट स्क्रीन से हॉल से बाथरूम दिखने की संभावना 0.0% हो गई; 3-ज़ोन वॉर्डरोब।',
-      narration: 'यह वॉक-इन ड्रेसिंग एरिया तीन हिस्सों वाले काँच के वॉर्डरोब से सजा है — बाईं तरफ़ महिलाओं के दराज़, बीच में लाइट वाली डिस्प्ले यूनिट, और दाईं तरफ़ पुरुषों की हैंगिंग व ट्राउज़र रैक। यहाँ सबसे बड़ा सुधार यह बीच में लगा फ़्लूटेड अखरोटी लकड़ी का प्राइवेसी स्क्रीन है। अगर ड्रेसिंग और बाथरूम दोनों के दरवाज़े खुले भी रहें, तब भी बाहर हॉल से बाथरूम का एक भी प्रतिशत हिस्सा दिखाई नहीं देता।',
+      title: 'वॉक-इन ड्रेसिंग और फ़्लूटेड स्क्रीन (6\'2" × 8\'5")',
+      why: 'स्लाइडिंग एंट्री, पूर्व खिसका मास्टर दरवाज़ा, लॉफ़्ट वॉर्डरोब और 16-रिब फ़्लूटेड ग्लास स्क्रीन से 0.0% बाथरूम लीक।',
+      narration: 'यह वॉक-इन ड्रेसिंग एरिया अब हल्की लाइट रिफ़्ट-ओक और साफ़ काँच की तीन-ज़ोन वॉर्डरोब के साथ और खुला लगता है — जिसमें ऊपर सूटकेस व साड़ियों के लिए लॉफ़्ट कैबिनेट भी है। पश्चिम का प्रवेश दरवाज़ा स्लाइडिंग होने से अंदर जगह बचती है और मास्टर बेडरूम का दरवाज़ा पूर्व खिसकाने से उत्तर-पश्चिम कोने में पूरा बैकलिट मिरर, फ़्लोटिंग मेकअप ड्रॉअर और क्रीम बूक्ले पूफ़ आराम से फ़िट है। बीच की सोलह-रिब फ़्लूटेड फ़्रॉस्टेड ग्लास स्क्रीन रोशनी आने देती है और हॉल से बाथरूम की सीधी नज़र शून्य प्रतिशत रखती है।',
     },
     en: {
-      title: 'Walk-In Dressing + Privacy Baffle (6\'2" × 8\'5")',
-      why: 'Ray-cast fluted walnut baffle guarantees 0.0% sightline from hall into Bath D even when both doors are open.',
-      narration: 'This Walk-In Dressing area features a three-zone smoked-glass wardrobe with drawers, an illuminated center display bay, and a brass trouser rack. The fluted walnut privacy screen right inside the vestibule mathematically eliminates 100 percent of hallway sightlines into Bathroom D even when both doors stand open.',
+      title: 'Boutique Walk-In Dressing (6\'2" × 8\'5")',
+      why: 'Sliding entry (no swing!), shifted Master door, loft wardrobe & 16-rib fluted frosted glass screen (0.00% leak).',
+      narration: 'This boutique Walk-In Dressing suite pairs light rift-oak cabinetry, clear glass 3-zone storage, and a luggage loft above. Converting the West entry to a sliding door removes inward door swing, shifting the Master door East opens the NW corner for a backlit full-length mirror and cream bouclé pouf, and a 16-rib fluted frosted glass screen transmits warm light while keeping hallway-to-bathroom sightlines at 0.00 percent.',
     },
   },
   {
@@ -98,13 +98,13 @@ export const TOUR_STOPS = [
     orbitDeg: 360,
     hi: {
       title: 'स्पा बाथरूम डी (8\'3" × 8\'5")',
-      why: 'शांत उत्तर दीवार पर 44" वैनिटी; कमोड सीढ़ियों की दीवार की तरफ़ आधी पक्की दीवार के पीछे; ग्रैब बार और जेट स्प्रे।',
-      narration: 'यह स्पा बाथरूम डी चारों दीवारों पर पूरी ऊँचाई की लाइमस्टोन टाइल्स से ढका है। 44 इंच की फ़्लोटिंग वैनिटी उत्तर की शांत दीवार पर है ताकि बेडरूम की नींद खराब न हो। कमोड को दक्षिण-पश्चिम कोने में सीढ़ियों की दीवार से लगाकर आधी पक्की दीवार और फ़्रॉस्टेड स्क्रीन के पीछे पूरी तरह छिपाया गया है। भारतीय ज़रूरतों के अनुसार जेट स्प्रे, बुज़ुर्गों के लिए टब व कमोड ग्रैब बार, सागौन की सीढ़ी, और भाप निकालने के लिए ऊँची खिड़की व एग्ज़ॉस्ट फ़ैन दिया गया है।',
+      why: 'कोई हीटर नहीं; 5\'0" सोकिंग टब, 750 mm बाल्टी स्पआउट, 46" ओक वैनिटी, मिरर कैबिनेट और सीढ़ियों की दीवार पर छिपा कमोड।',
+      narration: 'यह भारतीय स्पा बाथरूम डी चारों दीवारों पर मैट ट्रैवर्टीन टाइल्स से ढका है और इसमें कोई इलेक्ट्रिक टॉवल हीटर नहीं है। उत्तर की शांत दीवार पर छियालीस इंच की फ़्लूटेड लाइट ओक वैनिटी और एक सौ बीस मिलीमीटर का बैकलिट मिरर कैबिनेट है। पूर्व में पाँच फ़ीट का स्कल्प्टेड सोकिंग टब, रेन शावर और बाल्टी भरने का स्पआउट है। दक्षिण में सीढ़ियों की दीवार की तरफ़ फ़्लूटेड ग्लास फ़िन के पीछे वॉल-हंग कमोड, जेट स्प्रे, टॉवल नीश और ऊपर गीज़र का लूवर हैच दिया गया है।',
     },
     en: {
       title: 'Spa Bathroom D (8\'3" × 8\'5")',
-      why: 'Quiet North vanity, hidden SW WC backing stairs behind a tiled half-wall, Indian jet spray, senior grab bars & East ventilator.',
-      narration: 'Spa Bathroom D wraps all four walls floor-to-ceiling in warm limestone tiles. The 44 inch floating vanity sits on the quiet North wall, while the WC is tucked in the southwest corner behind a solid tiled half-wall and frosted screen. Added Indian essentials include a stainless jet spray, senior grab bars beside the tub and WC, teak step stool, linear drain, and high frosted ventilator with exhaust fan.',
+      why: 'No electric heater; 5\'0" sculpted tub, 750 mm bucket spout, 46" oak vanity, mirror cabinet & concealed South WC.',
+      narration: 'Spa Bathroom D wraps all four walls floor-to-ceiling in matte sand-travertine porcelain with zero electric towel heater. The quiet North wall holds a 46 inch fluted light rift-oak vanity and 120 mm backlit mirror cabinet. East houses a sculpted 5 foot soaking tub, anti-scale rain shower, linear drain, and 750 mm bucket-fill spout. South conceals a rimless wall-hung WC backing the stairs behind a 15-rib fluted glass fin, with brass jet spray, flush towel shelves, and a dry slatted louver hatch hiding the 25 L geyser.',
     },
   },
   {

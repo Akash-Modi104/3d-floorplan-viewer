@@ -3,7 +3,7 @@
 // with real currentTime/duration progress, exact pause/resume, playbackRate, and next-beat preload.
 // Falls back cleanly to chunked Web Speech API for English (Voice: HI->EN) or any missing MP3.
 
-import { STORY_CHAPTERS } from './story_data.js?v=35';
+import { STORY_CHAPTERS } from './story_data.js?v=36';
 
 const LS_KEY = 'residence_story_tour_v34';
 const AUDIO_VER = '34';
