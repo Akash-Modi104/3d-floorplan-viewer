@@ -924,7 +924,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch color palette">Organic Modern 2026</span>
-        <span class="audit-pill" id="ui-ver-pill" title="v34 Refined Master + Dressing + Bath D + Room A + Timeless ElevenLabs Audio">v34 · Refined Suite</span>
+        <span class="audit-pill" id="ui-ver-pill" title="v35 Single Master App + 7 Cycles AgX Photo 360° Rooms + ElevenLabs Hindi">v35 · 7× Photo 360°</span>
         <button class="lang-pill" id="btn-lang" title="Switch website UI language (English / Hindi)">हि</button>
       </div>
     </div>
@@ -1171,15 +1171,15 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js?v=31';
+    } from './catalog.js?v=35';
     import {
       SLAB_TOP as FAM_SLAB, FAMILY_MEMBERS, FAMILY_SCENARIOS,
       buildHumanFigure, buildStatusRing,
     } from './family_sim.js?v=31';
     import { TOUR_STOPS } from './tour_hindi.js?v=31';
-    import { STORY_CHAPTERS } from './story_data.js?v=34';
-    import { createStoryEngine } from './story_engine.js?v=34';
-    import { mountGalleryView, mountBoqView } from './master_views.js?v=34';
+    import { STORY_CHAPTERS } from './story_data.js?v=35';
+    import { createStoryEngine } from './story_engine.js?v=35';
+    import { mountGalleryView, mountBoqView } from './master_views.js?v=35';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -2099,7 +2099,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=34', (gltf) => {
+    loader.load('./components_scene.glb?v=35', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
@@ -2935,12 +2935,13 @@
         storyOrbitRad = 0;
         storyOrbitTargetDeg = 360;
         syncStoryRotateBtn();
-        if (panoMode && ch.id === 'tv_living') {
+        if (panoMode && ch.panoId) {
+          if (activePanoId !== ch.panoId) loadPanoRoom(ch.panoId);
           panoTourStartLon = panoLon;
           panoTourOrbit = 0;
           return;
         }
-        if (panoMode && ch.id !== 'tv_living') {
+        if (panoMode && !ch.panoId) {
           exitPanoMode();
         }
         controls.autoRotate = false; btnSpin.classList.remove('active');
@@ -3113,12 +3114,72 @@
       {
         id: 'tv_living',
         url: './renders/pano_tv_living_360.jpg?v=31',
-        label: 'TV Living · Cycles 360°',
-        labelHi: 'टीवी लिविंग · 360° फ़ोटो',
-        caption: 'TV Living (11\'0" × 22\'6") · True Blender Cycles AgX 360° · Drag to look · Scroll/pinch to zoom · 0% wood floor',
+        label: 'TV Living',
+        labelHi: 'टीवी लिविंग',
+        caption: 'TV Living (11\'0" × 22\'6") · Cycles AgX 360° · Drag to look · Scroll/pinch to zoom · 0% wood floor',
         tourIdx: 2,
         initLon: 180,
         initLat: -3,
+      },
+      {
+        id: 'kitchen_e',
+        url: './renders/pano_kitchen_e_360.jpg?v=35',
+        label: 'Kitchen E',
+        labelHi: 'किचन E',
+        caption: 'Modular Kitchen E (18\'5" × 9\'8") · Dual Separate Sinks 83.1" Apart · Cycles AgX 360°',
+        tourIdx: 3,
+        initLon: 180,
+        initLat: -4,
+      },
+      {
+        id: 'master_c',
+        url: './renders/pano_master_c_360.jpg?v=35',
+        label: 'Master C',
+        labelHi: 'मास्टर C',
+        caption: 'Master Bedroom C (14\'5" × 12\'0") · Acoustic Fluted Niche + 4 Roll-Out Drawers · Cycles AgX 360°',
+        tourIdx: 4,
+        initLon: 180,
+        initLat: -4,
+      },
+      {
+        id: 'dressing',
+        url: './renders/pano_dressing_360.jpg?v=35',
+        label: 'Dressing',
+        labelHi: 'ड्रेसिंग',
+        caption: 'Walk-In Dressing (6\'2" × 8\'5") · 3-Zone Closet + 13-Rib Privacy Baffle · Cycles AgX 360°',
+        tourIdx: 5,
+        initLon: 180,
+        initLat: -3,
+      },
+      {
+        id: 'bath_d',
+        url: './renders/pano_bath_d_360.jpg?v=35',
+        label: 'Bath D',
+        labelHi: 'बाथरूम D',
+        caption: 'Spa Bathroom D (8\'3" × 8\'5") · 4-Wall Limestone + 20-Rib Gola Vanity · Cycles AgX 360°',
+        tourIdx: 6,
+        initLon: 180,
+        initLat: -4,
+      },
+      {
+        id: 'room_a',
+        url: './renders/pano_room_a_360.jpg?v=35',
+        label: 'Room A',
+        labelHi: 'रूम A',
+        caption: 'Room A (11\'5" × 14\'10") · Chicane Sanctuary + Charging Niche Bed · Cycles AgX 360°',
+        tourIdx: 7,
+        initLon: 180,
+        initLat: -4,
+      },
+      {
+        id: 'study_b',
+        url: './renders/pano_study_b_360.jpg?v=35',
+        label: 'Study B',
+        labelHi: 'स्टडी B',
+        caption: 'Study Room B (11\'5" × 8\'5") · South Daylight Workstation · Cycles AgX 360°',
+        tourIdx: 8,
+        initLon: 180,
+        initLat: -4,
       },
     ];
     let panoMode = false, activePanoId = 'tv_living';
@@ -3157,6 +3218,13 @@
 
     function loadPanoRoom(roomId) {
       const r = PANO_ROOMS.find(x => x.id === roomId) || PANO_ROOMS[0];
+      if (panoTourPlaying && activePanoId !== r.id) {
+        panoTourPlaying = false;
+        panoTourBtn.classList.remove('active');
+        panoTourBtn.textContent = '▶ Hindi Audio';
+        cancelTourSpeech();
+        tnCard.classList.remove('open');
+      }
       activePanoId = r.id;
       panoLon = panoTargetLon = r.initLon;
       panoLat = panoTargetLat = r.initLat;
@@ -3169,6 +3237,7 @@
         panoLoadingEl.style.display = 'none';
         return;
       }
+      panoLoadingEl.textContent = 'Loading Cycles 360°…';
       panoLoadingEl.style.display = 'block';
       panoLoader.load(r.url, (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;

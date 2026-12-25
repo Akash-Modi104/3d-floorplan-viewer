@@ -5,23 +5,23 @@
 import {
   HOME_SQFT, SOURCES, BOQ_DATA, fmtINR, fmtLakh,
   getTier, setTier, getEffectiveBoqItem, setBoqOverride, clearBoqOverrides,
-} from './catalog.js?v=32';
+} from './catalog.js?v=35';
 
 const CONCEPTS = [
-  { cls: 'mv-hero', tag: 'Hero Concept · 2 Sinks', img: './renders/concept_kitchen_e.jpg?v=23', title: 'Modular Kitchen E', dim: "18' 5\" × 9' 8\"", desc: 'Two separate undermount SS304 sinks under both windows flanking the 4-burner hob & chimney, matte Evergreen Fog sage lowers, rift oak uppers, Calacatta quartz full-height backsplash, waterfall island & warm greige porcelain tiles.', focus: 'kitchen_sink2', boqQ: 'Kitchen' },
-  { cls: 'mv-sm',   tag: '4-Wall Tiles', img: './renders/concept_bath_d.jpg?v=23', title: 'Spa Bathroom D', dim: "8' 3\" × 8' 5\"", desc: 'Floor-to-ceiling warm limestone tiles on all 4 walls, 44" floating walnut vanity, backlit round mirror, soaking tub, shower niche & hidden SW WC w/ Indian jet spray.', focus: 'bath_vanity', boqQ: 'Bath' },
-  { cls: 'mv-sm',   tag: '3-Zone Closet', img: './renders/concept_dressing.jpg?v=23', title: 'Walk-In Dressing', dim: "6' 2\" × 8' 5\"", desc: 'Smoked-glass bronze wardrobe on travertine vitrified floor: Her drawers, 38 cm LED display bay, His shirts + brass trouser rack, backlit mirror & fluted privacy baffle.', focus: 'dressing_wardrobe', boqQ: 'Wardrobe' },
+  { cls: 'mv-hero', tag: 'Hero Concept · 2 Sinks', img: './renders/concept_kitchen_e.jpg?v=23', title: 'Modular Kitchen E', dim: "18' 5\" × 9' 8\"", desc: 'Two separate undermount SS304 sinks under both windows flanking the 4-burner hob & chimney, matte Evergreen Fog sage lowers, rift oak uppers, Calacatta quartz full-height backsplash, waterfall island & warm greige porcelain tiles.', focus: 'kitchen_sink2', pano: 'kitchen_e', boqQ: 'Kitchen' },
+  { cls: 'mv-sm',   tag: '4-Wall Tiles', img: './renders/concept_bath_d.jpg?v=23', title: 'Spa Bathroom D', dim: "8' 3\" × 8' 5\"", desc: 'Floor-to-ceiling warm limestone tiles on all 4 walls, 44" floating walnut vanity, backlit round mirror, soaking tub, shower niche & hidden SW WC w/ Indian jet spray.', focus: 'bath_vanity', pano: 'bath_d', boqQ: 'Bath' },
+  { cls: 'mv-sm',   tag: '3-Zone Closet', img: './renders/concept_dressing.jpg?v=23', title: 'Walk-In Dressing', dim: "6' 2\" × 8' 5\"", desc: 'Smoked-glass bronze wardrobe on travertine vitrified floor: Her drawers, 38 cm LED display bay, His shirts + brass trouser rack, backlit mirror & fluted privacy baffle.', focus: 'dressing_wardrobe', pano: 'dressing', boqQ: 'Wardrobe' },
   { cls: 'mv-sm',   tag: 'All-Tile Living', img: './renders/concept_tv_living.jpg?v=23', title: 'TV Living Room', dim: "11' 0\" × 22' 6\"", desc: '600×1200 mm cream limestone tiles, plush cream bouclé L-sectional sofa, nested marble/oak coffee tables, fluted walnut TV wall + 65" TV & reading nook.', focus: 'living_sofa', pano: 'tv_living' },
-  { cls: 'mv-sm',   tag: 'Ergonomic WFH', img: './renders/concept_master_c.jpg?v=23', title: 'Master Bedroom C', dim: "14' 5\" × 12' 0\"", desc: 'Cream-sand travertine tiles (zero wood!), fluted walnut headboard + warm edge LEDs, double-drawer nightstands, ceiling pelmet & ergonomic workstation.', focus: 'master_bed', boqQ: 'Master' },
-  { cls: 'mv-sm',   tag: 'South Daylight', img: './renders/concept_study_b.jpg?v=23', title: 'Home Study B', dim: "11' 5\" × 8' 5\"", desc: 'High-back breathable mesh ergonomic chair, solid oak desk facing south window, curved monitor, bookcase & travertine floor.', focus: 'study_desk', boqQ: 'Study' },
+  { cls: 'mv-sm',   tag: 'Ergonomic WFH', img: './renders/concept_master_c.jpg?v=23', title: 'Master Bedroom C', dim: "14' 5\" × 12' 0\"", desc: 'Cream-sand travertine tiles (zero wood!), fluted walnut headboard + warm edge LEDs, double-drawer nightstands, ceiling pelmet & ergonomic workstation.', focus: 'master_bed', pano: 'master_c', boqQ: 'Master' },
+  { cls: 'mv-sm',   tag: 'South Daylight', img: './renders/concept_study_b.jpg?v=23', title: 'Home Study B', dim: "11' 5\" × 8' 5\"", desc: 'High-back breathable mesh ergonomic chair, solid oak desk facing south window, curved monitor, bookcase & travertine floor.', focus: 'study_desk', pano: 'study_b', boqQ: 'Study' },
 ];
 
 const CYCLES = [
   { cls: 'mv-hero', tag: 'Blender Cycles AgX · Hero', img: './renders/render_v20_hero_golden.jpg?v=23',  title: 'Exact 2D House — Golden-Hour Cutaway', dim: '1,430 sq ft', desc: 'True path-traced Cycles AgX cutaway of your entire measured 2D home with physical sky lighting and India-proof all-tile flooring across every room.' },
-  { cls: 'mv-sm',   tag: 'Cycles · v21', img: './renders/render_v20_kitchen_eye.jpg?v=23',  title: 'Kitchen E (Eye-Level)', dim: "18' 5\" × 9' 8\"", desc: 'Enclosed Kitchen E showing both separate curved-faucet sinks, quartz backsplash, oak uppers & brass island pendant.' },
-  { cls: 'mv-sm',   tag: 'Cycles · v21', img: './renders/render_v20_bath_eye.jpg?v=23',     title: 'Spa Bath D (Eye-Level)', dim: "8' 3\" × 8' 5\"", desc: 'Full-height 4-wall warm limestone tiles, oval basin, round backlit brass-rim mirror, tub & LED shower niche.' },
-  { cls: 'mv-half', tag: 'Cycles · v21', img: './renders/render_v20_dressing_eye.jpg?v=23', title: 'Walk-In Dressing Area', dim: "6' 2\" × 8' 5\"", desc: '3-zone glass wardrobe (brass trouser rack, display bay, Her drawers) on travertine vitrified floor.' },
-  { cls: 'mv-half', tag: 'Cycles · v21', img: './renders/render_v20_living_eye.jpg?v=23',   title: 'TV Living Room', dim: "11' 0\" × 22' 6\"", desc: 'Looking across the bouclé sectional, marble coffee tables & vertical fluted walnut TV wall inside the 11\'0" × 22\'6" hall.' },
+  { cls: 'mv-sm',   tag: 'Cycles · v21', img: './renders/render_v20_kitchen_eye.jpg?v=23',  title: 'Kitchen E (Eye-Level)', dim: "18' 5\" × 9' 8\"", desc: 'Enclosed Kitchen E showing both separate curved-faucet sinks, quartz backsplash, oak uppers & brass island pendant.', pano: 'kitchen_e' },
+  { cls: 'mv-sm',   tag: 'Cycles · v21', img: './renders/render_v20_bath_eye.jpg?v=23',     title: 'Spa Bath D (Eye-Level)', dim: "8' 3\" × 8' 5\"", desc: 'Full-height 4-wall warm limestone tiles, oval basin, round backlit brass-rim mirror, tub & LED shower niche.', pano: 'bath_d' },
+  { cls: 'mv-half', tag: 'Cycles · v21', img: './renders/render_v20_dressing_eye.jpg?v=23', title: 'Walk-In Dressing Area', dim: "6' 2\" × 8' 5\"", desc: '3-zone glass wardrobe (brass trouser rack, display bay, Her drawers) on travertine vitrified floor.', pano: 'dressing' },
+  { cls: 'mv-half', tag: 'Cycles · v21', img: './renders/render_v20_living_eye.jpg?v=23',   title: 'TV Living Room', dim: "11' 0\" × 22' 6\"", desc: 'Looking across the bouclé sectional, marble coffee tables & vertical fluted walnut TV wall inside the 11\'0" × 22\'6" hall.', pano: 'tv_living' },
 ];
 
 export function mountGalleryView(container, hooks) {
@@ -71,16 +71,24 @@ export function mountGalleryView(container, hooks) {
       </div>
 
       <div class="mv-sec-head">
-        <h3>1. TV Living — Live Blender Cycles AgX 360° Sphere</h3>
-        <span class="mv-badge dark">True Ray-Traced v28 Geometry · 0% Wood Floor</span>
+        <h3>1. Live Blender Cycles AgX 360° Room Panoramas (7 Rooms!)</h3>
+        <span class="mv-badge dark">True Ray-Traced Geometry · 0% Wood Floor</span>
       </div>
       <div class="mv-banner-dark">
         <div>
-          <div class="mv-kicker" style="color:#a3a3a3">Interactive Equirectangular 360° Panorama</div>
-          <h4 style="font-size:17px;color:#fff;margin-top:2px">TV Living (11'0" × 22'6") — Drag 360°, Gyroscope &amp; Hindi Audio</h4>
-          <p style="font-size:11.6px;color:rgba(255,255,255,0.8);margin-top:4px;max-width:700px">Rendered directly from your measured v28 model with 2800K recessed downlights, 2600K walnut cove wash, clear daylight sky windows, smooth opal globe, and travertine porcelain tiles.</p>
+          <div class="mv-kicker" style="color:#a3a3a3">Interactive Equirectangular 360° Suite</div>
+          <h4 style="font-size:17px;color:#fff;margin-top:2px">Step Inside All 7 Key Rooms — Drag 360°, Gyroscope &amp; ElevenLabs Hindi</h4>
+          <p style="font-size:11.6px;color:rgba(255,255,255,0.8);margin-top:4px;max-width:700px">Switch cleanly between TV Living, Kitchen E, Master Bed C, Walk-In Dressing, Spa Bath D, Room A, and Study B — all path-traced directly from your measured model with 0% wooden flooring.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:11px">
+            <button class="mv-btn white" data-pano="tv_living">TV Living ★</button>
+            <button class="mv-btn ghost-w" data-pano="kitchen_e">Kitchen E</button>
+            <button class="mv-btn ghost-w" data-pano="master_c">Master C</button>
+            <button class="mv-btn ghost-w" data-pano="dressing">Dressing</button>
+            <button class="mv-btn ghost-w" data-pano="bath_d">Bath D</button>
+            <button class="mv-btn ghost-w" data-pano="room_a">Room A</button>
+            <button class="mv-btn ghost-w" data-pano="study_b">Study B</button>
+          </div>
         </div>
-        <button class="mv-btn white" data-pano="tv_living">Launch Photo 360° →</button>
       </div>
 
       <div class="mv-sec-head">

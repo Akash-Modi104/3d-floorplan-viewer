@@ -645,7 +645,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'bath_tub', title: '60"×30" Alcove Tub-Shower Combo', subtitle: 'Acrylic Soaking Tub + Caddy + PVD Brass Filler + Linen Tower',
     room: 'Bathroom D', roomDims: "8' 3\" × 8' 5\"", category: 'Bath Fixture', view: 'batheye',
-    prefixes: ['BD_Tub','BD_Linen','BD_LinPull','BD_TowelRail'],
+    prefixes: ['BD_Tub','BD_Linen','BD_LinPull','BD_TowelRail','BD_TowelWarm'],
     boqIds: ['bd_tub','bd_lin','bd_acc'],
     elevationNote: 'Alcove-fitted along East wall; linen tower sits dry-side beside tub',
     materialSpec: 'Reinforced sanitary acrylic tub, honey-oak bath caddy, walnut linen tower, PVD brass rail/drain',

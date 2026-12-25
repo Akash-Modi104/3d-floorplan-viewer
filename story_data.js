@@ -207,6 +207,7 @@ export const STORY_CHAPTERS = [
     duration: '2:10',
     teaser: 'Two separate SS304 sinks 83.1" apart beneath both windows + 4.6 ft work triangle.',
     boqQuery: 'Kitchen',
+    panoId: 'kitchen_e',
     proof: '83.1" Sink Separation · 4.6 ft NKBA Work Triangle · 36–42" Aisles',
     specs: [
       ['Measured Size', "18'5\" × 9'8\" enclosed modular kitchen"],
@@ -274,6 +275,7 @@ export const STORY_CHAPTERS = [
     duration: '1:50',
     teaser: 'Head-South Vastu #1 moved OFF noisy Kitchen wall + new East window + 55" North TV.',
     boqQuery: 'Master',
+    panoId: 'master_c',
     proof: 'Off Kitchen Wall · Head-South Vastu #1 · 7\'4" 4K TV Distance · Solid 3\'0" Door',
     specs: [
       ['Measured Size', "14'5\" × 12'0\" private suite"],
@@ -402,6 +404,7 @@ export const STORY_CHAPTERS = [
     duration: '1:35',
     teaser: '0.0% Hall → Bath D sightline proven by ray-cast even with both doors open!',
     boqQuery: 'Wardrobe',
+    panoId: 'dressing',
     proof: '0 / 1,575 Rays (0.0% Bath Exposure!) · 42.5" / 31.5" / 31.5" Gaps',
     specs: [
       ['Measured Size', "6'2\" × 8'5\" walk-through closet"],
@@ -466,6 +469,7 @@ export const STORY_CHAPTERS = [
     duration: '1:55',
     teaser: 'Quiet North vanity, hidden SW WC backing stairs, grab bars, jet spray & ventilator.',
     boqQuery: 'Bath',
+    panoId: 'bath_d',
     proof: 'Full-Height 4-Wall Limestone · Acoustically Decoupled SW WC · East Vent',
     specs: [
       ['Measured Size', "8'3\" × 8'5\" full spa bath (2.68 m tile height)"],
@@ -532,6 +536,7 @@ export const STORY_CHAPTERS = [
     duration: '1:20',
     teaser: 'South daylight desk, 21"+ bookshelf access & staggered door clear of Dressing.',
     boqQuery: 'Study',
+    panoId: 'study_b',
     proof: 'Zero 3-Door Hall Tunnel · 21"+ Bookshelf Gap · South Daylight',
     specs: [
       ['Measured Size', "11'5\" × 8'5\" dedicated study"],
@@ -725,6 +730,7 @@ export const STORY_CHAPTERS = [
     duration: '2:10',
     teaser: 'Open 3\'0" door = 0.00% bed & bed-light visible! 120 architect checkpoints.',
     boqQuery: 'Room A',
+    panoId: 'room_a',
     proof: '0 / 1,764 Rays (0.00% Bed & Light Leak!) · 120 Architect Checkpoints',
     specs: [
       ['Measured Size', "11'5\" × 14'10\" chicane privacy bedroom"],
