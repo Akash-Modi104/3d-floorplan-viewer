@@ -350,7 +350,7 @@ export const BOQ_DATA = [
     ['bd_mir', 'Backlit LED Anti-Fog Vanity Mirror (3\'×2.5\')', 'Saint-Gobain glass + touch sensor + defogger', '', 1, 'pc', 5600, 8800, 14500, '₹5,600–₹14,500', 0, ['saintGobain'], 'bath_mirror'],
     ['bd_acc', 'Bath Accessories (Towel Rail, Caddy, Candle, Soap, Niche)', 'PVD brass heated towel rail + oak caddy + drain + dispensers', '#BFA06B', 1, 'lot', 6500, 12500, 24000, 'All minor fixtures', 0, ['jaquar','kohler'], 'bath_tub'],
   ]},
-  { cat: '6. Doors, Frosted Glass Sliders & Dressing Wardrobe', items: [
+  { cat: '6. Doors, Solid Privacy Sliders & Dressing Wardrobe', items: [
     ['dr_int', 'BWP Veneer Flush Interior Doors + Brass Hardware', 'Rooms A, B, Master Entry, TV Living, Passage (frame + leaf + handle)', '#5C402B', 5, 'doors', 9500, 16500, 26000, '₹6k–₹15k leaf + ₹3k–₹8k hw', 0, ['hettich'], 'doors_interior'],
     ['dr_frn', 'Solid 3\'0" Acoustic Master Bedroom Door + Hardware', 'Dressing Area → Master Bed C (solid BWP walnut, NO glass — blocks light/sound)', '#5C402B', 1, 'door', 14000, 22000, 34000, 'Solid acoustic core + brush seal', 0, ['hettich'], 'door_french'],
     ['dr_spa', '2\'8" Solid Walnut Top-Hung Sliding Bath D Door', 'Dressing → Bath D (opaque moisture-proof BWP + soft-close track, NO odor/silhouette leak)', '#5C402B', 1, 'set', 16500, 26000, 42000, 'Solid door + soft-close track', 0, ['hettich'], 'door_spa'],

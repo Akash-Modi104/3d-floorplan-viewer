@@ -138,7 +138,7 @@
       border: 1px solid var(--line);
       background: var(--bg-tile); color: var(--ink);
       border-radius: 10px; padding: 5.5px 9px; font-size: 10.6px; font-weight: 690;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--spring);
+      transition: transform 0.14s var(--spring), border-color 0.12s ease;
       white-space: nowrap; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-family: inherit;
       user-select: none; -webkit-user-select: none;
@@ -296,16 +296,52 @@
     #side-drawer.open { display: flex; animation: slideInR 0.26s var(--spring); }
     @keyframes slideInR { from { opacity: 0; transform: translateX(16px) scale(0.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
 
+    /* RIGHT: Collapsible Family-of-6 Simulator Bento Panel */
+    #family-panel {
+      position: fixed; top: 66px; right: 10px; width: 322px; max-width: calc(100vw - 20px); max-height: calc(100vh - 148px);
+      z-index: 14; display: none; flex-direction: column; overflow: hidden;
+    }
+    #family-panel.open { display: flex; animation: slideInR 0.24s var(--spring); }
+    .fam-body { padding: 9px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+    .fam-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .fam-tab {
+      cursor: pointer; border: 1px solid var(--line); background: var(--bg-tile); color: var(--ink);
+      border-radius: 9px; padding: 5.5px 3px; font-size: 9.2px; font-weight: 760; font-family: inherit;
+    }
+    .fam-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .fam-sum {
+      background: linear-gradient(135deg, rgba(169,123,50,0.12), rgba(34,70,53,0.08));
+      border: 1px solid var(--line); border-radius: var(--tile-radius); padding: 8px 9.5px;
+      font-size: 10px; line-height: 1.38; color: var(--ink);
+    }
+    .fam-card {
+      background: var(--bg-card); border: 1px solid var(--line); border-left: 3.5px solid #22704a;
+      border-radius: 11px; padding: 7px 9px; cursor: pointer; text-align: left; font-family: inherit; color: var(--ink);
+      transition: transform 0.14s var(--spring), border-color 0.14s ease;
+    }
+    .fam-card:hover { transform: translateX(2px); border-color: var(--gold); }
+    .fam-card.warn { border-left-color: #d98a22; }
+    .fam-card.crit { border-left-color: #d93832; background: rgba(217,56,50,0.06); }
+    .fam-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; font-size: 10.6px; font-weight: 800; }
+    .fam-tag-lbl {
+      position: absolute; transform: translate(-50%, -100%);
+      color: #fff; border-radius: 99px; padding: 2px 7px; font-size: 9px; font-weight: 800;
+      white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,0.28); pointer-events: none;
+      border: 1.5px solid rgba(255,255,255,0.85);
+    }
+    .fam-dot-btn { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; color: #fff; font-size: 8.6px; font-weight: 850; flex-shrink: 0; }
+    #family-panel .fam-body::-webkit-scrollbar { width: 5px; }
+
     /* RIGHT: Collapsible Motion Control Bento Panel */
     #motion-panel {
       position: fixed; top: 66px; right: 10px; width: 304px; max-width: calc(100vw - 20px); max-height: calc(100vh - 148px);
       z-index: 14; display: none; flex-direction: column; overflow: hidden;
     }
     #motion-panel.open { display: flex; animation: slideInR 0.26s var(--spring); }
-    .motion-body { padding: 10px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .motion-body { padding: 8px 9px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5.5px; }
     .mtile {
       background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--tile-radius);
-      padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+      padding: 7px 9px; display: flex; flex-direction: column; gap: 4.5px;
     }
     .mtile.span2 { grid-column: span 2; }
     .mt-hd { display: flex; align-items: center; justify-content: space-between; font-size: 9px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.055em; color: var(--gold); }
@@ -419,7 +455,7 @@
       .brand p, .audit-pill { display: none; }
       .toolbar { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
       .toolbar::-webkit-scrollbar { display: none; }
-      #inspector, #side-drawer, #motion-panel {
+      #inspector, #side-drawer, #motion-panel, #family-panel {
         top: auto; left: 8px; right: 8px; bottom: 66px; width: auto; max-height: 54vh;
       }
       #inspector { height: 54vh; }
@@ -462,7 +498,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch modern color palette">Organic Modern 2026</span>
-        <span class="audit-pill" title="v22 geometry · v24 Bento + Gyroscope">v24 · 88/88</span>
+        <span class="audit-pill" title="v25 joint-family privacy, ventilation &amp; safety fixes">v25 · Audit</span>
       </div>
     </div>
     <div class="glass toolbar">
@@ -472,11 +508,12 @@
         <button class="btn mood" data-mood="night">Night</button>
       </div>
       <div class="sep"></div>
+      <button id="btn-motion" class="btn" title="Auto-Tour, WASD walkthrough, speed &amp; camera motion"><span class="motion-dot"></span>Motion</button>
+      <button id="btn-gyro" class="btn" title="Phone Gyroscope tilt-to-orbit viewer (iOS/Android)"><span class="motion-dot"></span>Gyro</button>
+      <button id="btn-family" class="btn" title="Place 6-person Indian joint family &amp; analyze bottlenecks">Family 6</button>
       <button id="btn-2d" class="btn">2D</button>
       <button id="btn-labels" class="btn active">Labels</button>
       <button id="btn-dims" class="btn">Dims</button>
-      <button id="btn-motion" class="btn" title="Auto-Tour, WASD walkthrough, speed &amp; camera motion"><span class="motion-dot"></span>Motion</button>
-      <button id="btn-gyro" class="btn" title="Phone Gyroscope tilt-to-orbit viewer (iOS/Android)"><span class="motion-dot"></span>Gyro</button>
       <button id="btn-palettes" class="btn">Palettes</button>
       <button id="btn-panel" class="btn">Explore</button>
       <a class="btn gold" href="./renders.html">Renders</a>
@@ -484,6 +521,25 @@
       <button id="btn-reset" class="btn">Reset</button>
     </div>
   </div>
+
+  <!-- RIGHT: Collapsible Family-of-6 Joint-Family Simulator Bento Panel -->
+  <aside id="family-panel" class="glass" aria-label="6-Person Joint-Family Simulator">
+    <div class="drawer-head">
+      <span>Family of 6 · Live Analysis</span>
+      <div style="display:flex;align-items:center;gap:5px">
+        <span class="badge gold" id="fam-score-badge" style="font-size:7.8px">3 Crit · 1 Warn</span>
+        <button id="btn-close-family" class="btn" style="padding:2px 7px;font-size:11px">✕</button>
+      </div>
+    </div>
+    <div class="fam-body">
+      <div class="fam-tabs" id="fam-tabs"></div>
+      <div class="fam-sum" id="fam-summary"></div>
+      <div id="fam-cards" style="display:flex;flex-direction:column;gap:5.5px"></div>
+      <div style="font-size:9px;color:var(--muted);line-height:1.32;padding:2px 3px">
+        Red ring = critical bottleneck/privacy clash · Amber = caution · Green = clear. Tap any person to fly straight to them.
+      </div>
+    </div>
+  </aside>
 
   <!-- RIGHT: Collapsible Motion Control Bento Panel -->
   <aside id="motion-panel" class="glass" aria-label="Motion Control Panel">
@@ -651,6 +707,7 @@
       <button class="btn" id="dock-next-btn" title="Next tour room" style="padding:5px 7px">▶</button>
       <button class="btn" id="dock-motion-btn" title="Open Motion &amp; Gyroscope panel" style="padding:5px 8px">Motion</button>
       <button class="btn" id="dock-gyro-btn" title="Toggle Phone Gyroscope tilt-to-orbit" style="padding:5px 8px">Gyro</button>
+      <button class="btn" id="dock-fam-btn" title="Place 6-person joint family &amp; analyze" style="padding:5px 8px">Family 6</button>
     </div>
     <button class="btn active" data-view="hero">Hero</button>
     <button class="btn" data-view="top">Top Plan</button>
@@ -681,7 +738,11 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js?v=23';
+    } from './catalog.js?v=25';
+    import {
+      SLAB_TOP as FAM_SLAB, FAMILY_MEMBERS, FAMILY_SCENARIOS,
+      buildHumanFigure, buildStatusRing,
+    } from './family_sim.js?v=25';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -1588,7 +1649,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=22', (gltf) => {
+    loader.load('./components_scene.glb?v=25', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
@@ -1717,8 +1778,11 @@
     const btnDims = document.getElementById('btn-dims');
     const btnMotion = document.getElementById('btn-motion');
     const btnGyro = document.getElementById('btn-gyro');
+    const btnFamily = document.getElementById('btn-family');
     const dockMotionBtn = document.getElementById('dock-motion-btn');
     const dockGyroBtn = document.getElementById('dock-gyro-btn');
+    const dockFamBtn = document.getElementById('dock-fam-btn');
+    const familyPanel = document.getElementById('family-panel');
     const btnGyroPanel = document.getElementById('btn-gyro-panel');
     const btnGyroCal = document.getElementById('btn-gyro-cal');
     const gyroStatus = document.getElementById('gyro-status');
@@ -1799,8 +1863,124 @@
       motionPanel.classList.toggle('open', open);
       btnMotion.classList.toggle('active', open);
       dockMotionBtn.classList.toggle('active', open);
-      if (open) { drawer.classList.remove('open'); btnPanel.classList.remove('active'); }
+      if (open) {
+        drawer.classList.remove('open'); btnPanel.classList.remove('active');
+        familyPanel.classList.remove('open');
+      }
     }
+
+    // ---------- 6-Person Indian Joint-Family Interactive Simulator ----------
+    const famGroup = new THREE.Group();
+    famGroup.name = 'Family_6_Layer';
+    famGroup.visible = false;
+    scene.add(famGroup);
+    let famVisible = false, activeFamScenario = 'morning';
+    let famLabels = []; // { el, vec }
+    let famRings = [];
+
+    function clearFamilyGroup() {
+      while (famGroup.children.length) famGroup.remove(famGroup.children[0]);
+      famLabels.forEach(x => x.el.remove());
+      famLabels = []; famRings = [];
+    }
+
+    function renderFamilyScenario(scId) {
+      activeFamScenario = scId;
+      const sc = FAMILY_SCENARIOS.find(s => s.id === scId) || FAMILY_SCENARIOS[0];
+      clearFamilyGroup();
+
+      // Build tabs
+      document.getElementById('fam-tabs').innerHTML = FAMILY_SCENARIOS.map(s =>
+        `<button class="fam-tab ${s.id === sc.id ? 'active' : ''}" data-sc="${s.id}">${s.short}</button>`
+      ).join('');
+      document.querySelectorAll('.fam-tab').forEach(b => { b.onclick = () => renderFamilyScenario(b.dataset.sc); });
+      document.getElementById('fam-score-badge').textContent = sc.score;
+      document.getElementById('fam-summary').innerHTML = `<b>${sc.label}:</b> ${sc.summary}`;
+
+      // Place route lines (bottleneck queue / 2 AM walk / prep triangle)
+      (sc.routes || []).forEach(r => {
+        const pts = r.pts.map(([x, z]) => new THREE.Vector3(x, FAM_SLAB + 0.08, z));
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const ln = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: r.color, linewidth: 2 }));
+        famGroup.add(ln);
+        // Tiny endpoint spheres for visibility across all GPUs (WebGL lineWidth is capped to 1px!)
+        pts.forEach(p => {
+          const dot = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), new THREE.MeshBasicMaterial({ color: r.color }));
+          dot.position.copy(p); famGroup.add(dot);
+        });
+      });
+
+      // Place all 6 height-accurate people
+      const cardsEl = document.getElementById('fam-cards');
+      cardsEl.innerHTML = '';
+      FAMILY_MEMBERS.forEach(m => {
+        const pl = sc.placements[m.id]; if (!pl) return;
+        const fig = buildHumanFigure(THREE, m, pl.pose);
+        const baseY = pl.pose === 'lie' ? FAM_SLAB + 0.56 : FAM_SLAB;
+        fig.position.set(pl.x, baseY, pl.z);
+        fig.rotation.y = pl.yaw || 0;
+        const ring = buildStatusRing(THREE, pl.status);
+        ring.position.y = FAM_SLAB - baseY + 0.03;
+        fig.add(ring);
+        famRings.push(ring);
+        famGroup.add(fig);
+
+        const el = document.createElement('div');
+        el.className = 'fam-tag-lbl';
+        const bgCol = pl.status === 'crit' ? '#c93c37' : (pl.status === 'warn' ? '#c97b18' : '#1e5c3e');
+        el.style.background = bgCol;
+        el.textContent = `${m.badge} · ${m.name.split(' ')[0]}`;
+        el.style.display = 'none';
+        overlay.appendChild(el);
+        famLabels.push({ el, vec: new THREE.Vector3(pl.x, baseY + (pl.pose === 'lie' ? 0.52 : m.height + 0.16), pl.z) });
+
+        const btn = document.createElement('button');
+        btn.className = `fam-card ${pl.status}`;
+        btn.innerHTML = `
+          <div class="fam-top">
+            <span style="display:flex;align-items:center;gap:6px">
+              <span class="fam-dot-btn" style="background:${m.color}">${m.badge}</span>
+              <span>${m.name} (${Math.round(m.height*100)} cm)</span>
+            </span>
+            <span style="font-size:8.6px;text-transform:uppercase;color:${bgCol}">${pl.status === 'crit' ? 'Critical' : pl.status === 'warn' ? 'Caution' : 'OK'}</span>
+          </div>
+          <div style="font-size:9.8px;font-weight:720;margin-top:3px;color:var(--accent)">${pl.loc}</div>
+          <div style="font-size:9.3px;color:var(--muted);line-height:1.3;margin-top:2px">${pl.issue}</div>`;
+        btn.onclick = () => {
+          stopTour();
+          const tgt = new THREE.Vector3(pl.x, FAM_SLAB + 0.85, pl.z);
+          const pos = new THREE.Vector3(pl.x + 2.3, FAM_SLAB + 3.4, pl.z + 2.9);
+          tween = { t: 0, dur: prefersReducedMotion ? 0.05 : 0.72, ease: 'out', p0: camera.position.clone(), p1: pos, t0: controls.target.clone(), t1: tgt };
+          if (isMobile) familyPanel.classList.remove('open');
+        };
+        cardsEl.appendChild(btn);
+      });
+    }
+
+    function setFamilyVisible(show, openPanel = true) {
+      famVisible = show;
+      famGroup.visible = show;
+      btnFamily.classList.toggle('active', show);
+      dockFamBtn.classList.toggle('active', show);
+      if (show) {
+        if (!famGroup.children.length) renderFamilyScenario(activeFamScenario);
+        if (openPanel) {
+          openMotionPanel(false);
+          drawer.classList.remove('open'); btnPanel.classList.remove('active');
+          familyPanel.classList.add('open');
+        }
+      } else {
+        familyPanel.classList.remove('open');
+        famLabels.forEach(x => x.el.style.display = 'none');
+      }
+    }
+    btnFamily.onclick = () => {
+      if (!famVisible) setFamilyVisible(true, true);
+      else if (!familyPanel.classList.contains('open')) { openMotionPanel(false); drawer.classList.remove('open'); btnPanel.classList.remove('active'); familyPanel.classList.add('open'); }
+      else setFamilyVisible(false, false);
+    };
+    dockFamBtn.onclick = btnFamily.onclick;
+    document.getElementById('btn-close-family').onclick = () => { familyPanel.classList.remove('open'); };
 
     // ---------- Real Phone Gyroscope Viewer (DeviceOrientationEvent + iOS 13+ permission) ----------
     let gyroOn = false, gyroGotEvent = false, gyroTimer = null, gyroToastTimer = null;
@@ -1916,6 +2096,7 @@
 
     function openDrawerTab(tab) {
       openMotionPanel(false);
+      familyPanel.classList.remove('open');
       drawer.classList.add('open');
       btnPanel.classList.add('active');
       document.querySelectorAll('.dtab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
@@ -2117,6 +2298,14 @@
         item.el.style.left = ((projVec.x * 0.5 + 0.5) * w) + 'px';
         item.el.style.top  = ((-projVec.y * 0.5 + 0.5) * h) + 'px';
       }
+      for (const item of famLabels) {
+        if (!famVisible) { item.el.style.display = 'none'; continue; }
+        projVec.copy(item.vec).project(camera);
+        if (projVec.z > 1 || projVec.z < -1) { item.el.style.display = 'none'; continue; }
+        item.el.style.display = 'block';
+        item.el.style.left = ((projVec.x * 0.5 + 0.5) * w) + 'px';
+        item.el.style.top  = ((-projVec.y * 0.5 + 0.5) * h) + 'px';
+      }
     }
 
     window.addEventListener('resize', () => {
@@ -2142,6 +2331,10 @@
       if (composer && gtaoPass && selCornerGroup) selCornerGroup.visible = true;
       if (selCornerGroup) {
         selCornerGroup.material.opacity = 0.06 + Math.sin(elapsed * 3.0) * 0.035;
+      }
+      if (famVisible && famRings.length) {
+        const rs = 1.0 + Math.sin(elapsed * 3.2) * 0.08;
+        for (const r of famRings) r.scale.set(rs, rs, 1);
       }
       if (activeHold) applyHoldStep(activeHold, dt * motionSpeed);
 
