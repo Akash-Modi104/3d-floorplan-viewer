@@ -737,7 +737,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'dressing_wardrobe', title: 'Smoked-Glass Illuminated Wardrobe', subtitle: 'Walnut Carcass + Slim Bronze Glass Doors + Internal LEDs',
     room: 'Dressing Area', roomDims: "6' 2\" × 8' 5\"", category: 'Storage / Millwork', view: 'closet',
-    prefixes: ['DR_Ward','DR_WFrm','DR_WGls','DR_WHand','DR_WLED','DR_WSh','DR_Garm','DR_Rod','DR_Stack','DR_Drawer','DR_DrawPull','DR_Mid','DR_Display','DR_Trouser'],
+    prefixes: ['DR_Ward','DR_WFrm','DR_WGls','DR_WHand','DR_WLED','DR_WSh','DR_Garm','DR_Rod','DR_Stack','DR_Drawer','DR_DrawPull','DR_Mid','DR_Display','DR_Trouser','DR_Priv'],
     boqIds: ['dr_wrd','lt_led'],
     elevationNote: 'Floor-to-ceiling built-in run with low plinth & reachable hanging rail',
     materialSpec: '18 mm BWP ply + walnut/oak laminate interior, slim dark bronze aluminum frames, smoked toughened glass, hardwired warm LED strips',

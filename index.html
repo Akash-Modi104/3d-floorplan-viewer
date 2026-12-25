@@ -498,7 +498,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch modern color palette">Organic Modern 2026</span>
-        <span class="audit-pill" title="v26 Room A + Bath D redesign · 89+ audit">v26 · Bath/RA</span>
+        <span class="audit-pill" title="v27 0% Bath sightline + Room A/Bath D redesign · 89/89 audit">v27 · 0% Leak</span>
       </div>
     </div>
     <div class="glass toolbar">
@@ -738,11 +738,11 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js?v=26';
+    } from './catalog.js?v=27';
     import {
       SLAB_TOP as FAM_SLAB, FAMILY_MEMBERS, FAMILY_SCENARIOS,
       buildHumanFigure, buildStatusRing,
-    } from './family_sim.js?v=26';
+    } from './family_sim.js?v=27';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -997,7 +997,7 @@
       batheye:    { pos: [ 5.00, 4.35,  2.55], tgt: [ 5.55, 0.92,  1.65] },
       kitcheneye: { pos: [ 2.85, 3.95, -2.85], tgt: [ 4.35, 1.05, -4.65] },
       masterdesk: { pos: [ 4.55, 2.25, -0.85], tgt: [ 2.75, 0.95, -0.90] },
-      closet:     { pos: [ 3.35, 3.45,  1.35], tgt: [ 3.35, 1.15,  3.10] },
+      closet:     { pos: [ 2.72, 3.65,  1.25], tgt: [ 3.45, 1.15,  2.35] },
       livingeye:  { pos: [-5.35, 2.15,  4.45], tgt: [-5.15, 1.25,  0.55] },
       study:      { pos: [-0.25, 4.90,  0.05], tgt: [-0.67, 0.85,  2.55] },
       sitout:     { pos: [-2.60, 4.40,  9.40], tgt: [-0.30, 0.90,  4.90] },
@@ -1649,7 +1649,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=26', (gltf) => {
+    loader.load('./components_scene.glb?v=27', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
