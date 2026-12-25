@@ -2067,7 +2067,7 @@
       tourRoomName.textContent = hi ? st.hi.title : st.en.title;
       btnTourPlay.textContent = tourPlaying ? (hi ? '⏸ रोकें' : '⏸ Pause') : (hi ? '▶ 360° टूर' : '▶ Tour 360°');
       dockTourBtn.textContent = tourPlaying ? (hi ? '⏸ रोकें' : '⏸ Pause') : (hi ? '▶ टूर 360°' : '▶ Tour 360°');
-      tnPlay.textContent = tourPlaying ? (hi ? '⏸ रोकें' : '⏸ Pause') : (hi ? '▶ चलाएँ' : '▶ Resume');
+      tnPlay.textContent = (tourPlaying || panoTourPlaying) ? (hi ? '⏸ रोकें' : '⏸ Pause') : (hi ? '▶ चलाएँ' : '▶ Resume');
       const aLbl = audioLang === 'hi' ? 'Hindi' : 'English';
       tnAudioBtn.textContent = tourAudioOn ? (hi ? `🔊 ऑडियो: ${aLbl}` : `🔊 Audio: ${aLbl}`) : (hi ? '🔇 म्यूट' : '🔇 Muted');
       tnAudioLangBtn.textContent = audioLang === 'hi' ? 'Voice: HI→EN' : 'Voice: EN→HI';
