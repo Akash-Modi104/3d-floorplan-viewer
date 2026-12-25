@@ -816,7 +816,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'rooma_bed', title: 'Room A Queen Bed & Fluted Headboard', subtitle: 'Navy Linen Queen Bed + Oak Nightstands + Art + Wardrobe',
     room: 'Room A', roomDims: "11' 5\" × 14' 10\"", category: 'Bedroom Furniture', view: 'roomaeye',
-    prefixes: ['RA_Bed','RA_Hb','RA_AcPil','RA_Art','RA_NSPull','RA_NSDraw','RA_Ward','RA_WPull'],
+    prefixes: ['RA_Bed','RA_Hb','RA_AcPil','RA_Art','RA_NSPull','RA_NSDraw','RA_NS_','RA_Sc','RA_NightToe','RA_Bench','RA_Foyer','RA_Foy','RA_Ward','RA_WPull','RA_LoftPull'],
     boqIds: ['fn_rab','fn_rad'],
     elevationNote: 'Centered facing opposite TV console; tall walnut wardrobe on side wall',
     materialSpec: 'Hydraulic queen bed, deep navy cotton-linen duvet, fluted walnut headboard slats, 1.88 m walnut wardrobe',
@@ -831,7 +831,7 @@ export const OBJECT_CATALOG = [
   {
     id: 'rooma_desk', title: 'Room A Work Table, Chair & TV Console', subtitle: 'North-Window Oak Desk + Mustard Chair + 43" Smart TV',
     room: 'Room A', roomDims: "11' 5\" × 14' 10\"", category: 'Workstation & TV', view: 'roomaeye',
-    prefixes: ['RA_WChair','RA_WDr','RA_WKeyb','RA_WLamp','RA_WLap','RA_WLeg','RA_WMon','RA_WMouse','RA_WMug','RA_WorkTop','RA_WPenCup','RA_WSuc','RA_TV','RA_Console','RA_ConPull','RA_NS','RA_CableRace'],
+    prefixes: ['RA_WChair','RA_WDr','RA_WKeyb','RA_WLamp','RA_WLap','RA_WLeg','RA_WMon','RA_WMouse','RA_WMug','RA_WorkTop','RA_WPenCup','RA_WSuc','RA_TV','RA_Console','RA_ConPull','RA_NS','RA_CableRace','RA_Read','RA_SideTbl','RA_Lamp','RA_AC','RA_Fan'],
     boqIds: ['fn_rad','el_tvs'],
     elevationNote: '75 cm work desk beside north window + floating TV credenza opposite bed',
     materialSpec: 'Honey oak veneer desk, mustard upholstered chair, 43" 4K smart TV, oak console w/ brass pulls',

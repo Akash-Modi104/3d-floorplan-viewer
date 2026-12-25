@@ -77,7 +77,7 @@ export const FAMILY_SCENARIOS = [
     summary: 'WHO SLEEPS WHERE? Master C (2) + Room A (2) = 4 beds only! Teen & Child have NO ground-floor bedroom — AND Grandfather\'s 2 AM toilet walk enters Master Dressing!',
     placements: {
       gf: { x: 0.92, z: -0.95, yaw: Math.PI/2, pose: 'stand', status: 'crit', loc: '2 AM Walk → Master Bath D',  note: 'Grandfather waking for toilet MUST cross 4\'6" hall into Master Suite!', issue: 'CRITICAL: Add ground-floor common powder WC under stairs or upper floor!' },
-      gm: { x: -1.15, z: -1.42, yaw: -Math.PI/2,pose: 'lie',  status: 'ok',   loc: 'Room A Bed',                 note: 'Sleeping peacefully; v25 3\'0" acoustic door blocks hall noise.', issue: 'Add bedside two-way light switch + PIR night floor light.' },
+      gm: { x: -1.16, z: -0.14, yaw: Math.PI,   pose: 'lie',  status: 'ok',   loc: 'Room A Bed (Head-South)',     note: 'Sleeping in v28 Chicane Sanctuary — 0% bed/light visible from open door!', issue: 'Add bedside two-way light switch + PIR night floor light.' },
       hu: { x: 4.92, z: -0.18, yaw: Math.PI,   pose: 'lie',   status: 'ok',   loc: 'Master Bed C (Head-South)',  note: 'Head-South Vastu #1 off noisy Kitchen E wall!', issue: 'Good acoustic separation; gets woken if GF enters Dressing at 2 AM.' },
       wi: { x: 5.75, z: -0.18, yaw: Math.PI,   pose: 'lie',   status: 'ok',   loc: 'Master Bed C (Head-South)',  note: 'Solid 3\'0" bedroom door blocks Dressing light.', issue: 'Woken if others enter shared Bath D overnight.' },
       t1: { x: -0.45, z: 1.65, yaw: 0,         pose: 'stand', status: 'crit', loc: 'Study B (NO BED!)',          note: 'No bed in Study B! Needs sofa-bed OR upper-floor bedroom.', issue: 'CRITICAL: Only 2 bedrooms exist on ground floor for 6 people!' },

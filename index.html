@@ -498,7 +498,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch modern color palette">Organic Modern 2026</span>
-        <span class="audit-pill" title="v27 0% Bath sightline + Room A/Bath D redesign · 89/89 audit">v27 · 0% Leak</span>
+        <span class="audit-pill" title="v28 Clean-slate Room A Chicane Sanctuary (0.00% bed &amp; light exposure)">v28 · Room A</span>
       </div>
     </div>
     <div class="glass toolbar">
@@ -717,6 +717,7 @@
     <button class="btn" data-view="mastereye">Master Bed</button>
     <button class="btn" data-view="masterdesk">Master Desk</button>
     <button class="btn" data-view="roomaeye">Room A</button>
+    <button class="btn" data-view="roomadoor">RA Door</button>
     <button class="btn" data-view="study">Study B</button>
     <button class="btn" data-view="livingeye">TV Living</button>
     <button class="btn" data-view="sitout">Sit-Out</button>
@@ -738,11 +739,11 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js?v=27';
+    } from './catalog.js?v=28';
     import {
       SLAB_TOP as FAM_SLAB, FAMILY_MEMBERS, FAMILY_SCENARIOS,
       buildHumanFigure, buildStatusRing,
-    } from './family_sim.js?v=27';
+    } from './family_sim.js?v=28';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -993,7 +994,8 @@
       hero:       { pos: [ 8.4, 13.6, 16.0], tgt: [ 0.0, 0.9,  0.2] },
       top:        { pos: [ 0.0, 23.6,  0.4], tgt: [ 0.0, 0.5,  0.0] },
       mastereye:  { pos: [ 3.35, 3.65, -2.05], tgt: [ 5.30, 0.90,  0.15] },
-      roomaeye:   { pos: [ 0.45, 2.05, -0.35], tgt: [-1.05, 1.05, -1.85] },
+      roomaeye:   { pos: [-0.25, 2.75, -2.65], tgt: [-1.10, 1.05,  0.15] },
+      roomadoor:  { pos: [ 1.95, 1.88,  0.38], tgt: [ 0.05, 1.52,  0.05] },
       batheye:    { pos: [ 5.00, 4.35,  2.55], tgt: [ 5.55, 0.92,  1.65] },
       kitcheneye: { pos: [ 2.85, 3.95, -2.85], tgt: [ 4.35, 1.05, -4.65] },
       masterdesk: { pos: [ 4.55, 2.25, -0.85], tgt: [ 2.75, 0.95, -0.90] },
@@ -1649,7 +1651,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=27', (gltf) => {
+    loader.load('./components_scene.glb?v=28', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
