@@ -498,7 +498,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch modern color palette">Organic Modern 2026</span>
-        <span class="audit-pill" title="v25 joint-family privacy, ventilation &amp; safety fixes">v25 · Audit</span>
+        <span class="audit-pill" title="v26 Room A + Bath D redesign · 89+ audit">v26 · Bath/RA</span>
       </div>
     </div>
     <div class="glass toolbar">
@@ -738,11 +738,11 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js?v=25';
+    } from './catalog.js?v=26';
     import {
       SLAB_TOP as FAM_SLAB, FAMILY_MEMBERS, FAMILY_SCENARIOS,
       buildHumanFigure, buildStatusRing,
-    } from './family_sim.js?v=25';
+    } from './family_sim.js?v=26';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -1649,7 +1649,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=25', (gltf) => {
+    loader.load('./components_scene.glb?v=26', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
