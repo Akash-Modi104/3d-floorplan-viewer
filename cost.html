@@ -4,40 +4,39 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Bento Cost Estimate &amp; BOQ (₹ INR) — Modern Residence</title>
+  <title>असली खर्च अनुमान और BOQ (₹ INR) — आधुनिक निवास (Mobbin Style)</title>
   <style>
     :root {
-      --bg: #f1ede5; --card: #fffdf9; --ink: #1a232b; --muted: #5b6773;
-      --accent: #224635; --accent-soft: #e3eee7; --gold: #a9782b; --gold-soft: #faf1dc;
-      --line: rgba(25,35,45,0.10); --chip: #f0ebe2;
-      --radius: 18px; --radius-sm: 12px;
-      --shadow: 0 8px 24px rgba(15,24,34,0.055), inset 0 1px 0 rgba(255,255,255,0.85);
-      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #ffffff; --card: #f4f4f4; --ink: #141414; --muted: #707070;
+      --accent: #141414; --accent-soft: #ebebeb; --gold: #141414; --gold-soft: #f0f0f0;
+      --line: rgba(64,64,64,0.08); --chip: #ebebeb;
+      --radius: 24px; --radius-sm: 14px;
+      --shadow: inset 0 0 0 0.5px rgba(0,0,0,0.06);
+      --spring: cubic-bezier(0.33, 1, 0.68, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg); color: var(--ink); line-height: 1.45; padding-bottom: 68px;
+      font-family: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.48; padding-bottom: 72px;
     }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(249,246,240,0.88); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border-bottom: 1px solid var(--line); padding: 12px 20px;
+      background: rgba(255,255,255,0.90); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--line); padding: 14px 20px;
     }
-    .hwrap { max-width: 1320px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand h1 { font-size: 16.5px; font-weight: 860; letter-spacing: -0.02em; }
-    .brand p { font-size: 11.2px; color: var(--muted); }
+    .hwrap { max-width: 1360px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 11.4px; color: var(--muted); }
     .hactions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .btn {
-      cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink);
-      border-radius: 11px; padding: 7px 12px; font-size: 11.6px; font-weight: 700;
+      cursor: pointer; border: none; background: #f0f0f0; color: #141414;
+      border-radius: 9999px; padding: 8px 15px; font-size: 12px; font-weight: 600;
       text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-      transition: all 0.16s var(--spring); font-family: inherit;
+      transition: all 0.15s var(--spring); font-family: inherit;
     }
-    .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; transform: translateY(-1px); }
-    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn.primary:hover { background: #173325; }
-    .btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .btn:hover { background: #e3e3e3; transform: translateY(-0.5px); }
+    .btn.primary, .btn.active { background: #141414; color: #ffffff; }
+    .btn.primary:hover { background: #262626; }
 
     main { max-width: 1320px; margin: 20px auto 0; padding: 0 20px; }
 
@@ -50,17 +49,14 @@
     }
     .kpi:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15,24,34,0.08); }
     .kpi.grand {
-      background: linear-gradient(135deg, #1a3729 0%, #2b5842 100%);
+      background: #141414;
       color: #fff; border: none; position: relative; overflow: hidden;
     }
-    .kpi.grand::after {
-      content: ""; position: absolute; right: -28px; top: -28px; width: 130px; height: 130px;
-      background: radial-gradient(circle, rgba(224,180,98,0.28), transparent 70%); pointer-events: none;
-    }
+    .kpi.grand::after { display: none; }
     .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .kpi .kl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.055em; color: var(--muted); }
-    .kpi.grand .kl { color: rgba(255,255,255,0.80); }
-    .tier-chip { font-size: 9px; font-weight: 800; text-transform: uppercase; padding: 2.5px 8px; border-radius: 99px; background: rgba(224,180,98,0.24); color: #f6d58f; border: 1px solid rgba(224,180,98,0.35); }
+    .kpi .kl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.055em; color: var(--muted); }
+    .kpi.grand .kl { color: #a3a3a3; }
+    .tier-chip { font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 9999px; background: rgba(255,255,255,0.14); color: #ffffff; border: none; }
     .kpi .kv { font-size: 27px; font-weight: 870; margin-top: 6px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
     .kpi.grand .kv { font-size: 32px; }
     .kpi .ks { font-size: 10.8px; color: var(--muted); margin-top: 4px; }
@@ -79,13 +75,13 @@
     select, input[type="number"] { border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 11.8px; font-family: inherit; background: #f8f5ef; }
 
     .notice {
-      background: #fff9ec; border: 1px solid #ecd4a1; border-radius: var(--radius-sm);
-      padding: 10px 13px; font-size: 11.1px; color: #5b4114; line-height: 1.45; margin-top: auto;
+      background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 10px 13px; font-size: 11.2px; color: #525252; line-height: 1.48; margin-top: auto;
     }
 
     .bar-row { display: grid; grid-template-columns: 185px 1fr 82px; gap: 10px; align-items: center; margin-bottom: 7px; font-size: 11.2px; }
-    .bar-track { height: 10px; background: #ece7dd; border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #407c5f); border-radius: 99px; transition: width 0.28s var(--spring); }
+    .bar-track { height: 9px; background: #e5e5e5; border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #141414; border-radius: 9999px; transition: width 0.28s var(--spring); }
 
     .cat-block { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow); }
     .cat-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: var(--accent-soft); border-bottom: 1px solid var(--line); }
@@ -154,15 +150,15 @@
   <header>
     <div class="hwrap">
       <div class="brand">
-        <h1>Real Market Cost Estimate &amp; BOQ (₹ INR)</h1>
-        <p>1,430 sq ft · v22 All-Tile + 3-Layer Privacy Doors · Synced live with 3D Studio Inspector</p>
+        <h1>असली मार्केट खर्च अनुमान और BOQ (₹ INR)</h1>
+        <p>1,430 वर्ग फुट · पूरा टाइल फ़्लोर + प्राइवेसी दरवाज़े · 3D स्टूडियो से लाइव सिंक</p>
       </div>
       <div class="hactions">
-        <a class="btn primary" href="./index.html">← 3D Studio</a>
-        <a class="btn" style="background:var(--gold);color:#fff;border-color:var(--gold)" href="./renders.html">Bento Gallery</a>
-        <button class="btn" id="btn-csv">Export CSV</button>
-        <button class="btn" id="btn-print">Print / PDF</button>
-        <button class="btn" id="btn-reset">Reset Quotes</button>
+        <a class="btn primary" href="./index.html?v=29">← 3D स्टूडियो और 360° हिंदी टूर</a>
+        <a class="btn" href="./renders.html?v=29">गैलरी</a>
+        <button class="btn" id="btn-csv">CSV डाउनलोड</button>
+        <button class="btn" id="btn-print">प्रिंट / PDF</button>
+        <button class="btn" id="btn-reset">रीसेट</button>
       </div>
     </div>
   </header>
@@ -232,7 +228,7 @@
     import {
       HOME_SQFT, SOURCES, BOQ_DATA, fmtINR, fmtLakh,
       getTier, setTier, getEffectiveBoqItem, setBoqOverride, clearBoqOverrides,
-    } from './catalog.js?v=25';
+    } from './catalog.js?v=29';
 
     const TIER_LABELS = { budget: 'Value Tier', mid: 'Recommended', luxury: 'Luxury Tier' };
     let activeTier = getTier();

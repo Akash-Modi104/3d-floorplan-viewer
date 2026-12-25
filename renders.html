@@ -4,25 +4,25 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Bento Renders Gallery &amp; Master Suite Privacy Audit — Modern Residence</title>
+  <title>गैलरी और प्राइवेसी ऑडिट — आधुनिक निवास (Mobbin Style)</title>
   <style>
     :root {
-      --bg: #f1ede5; --card: #fffdf9; --ink: #1a2229; --muted: #5a6570;
-      --accent: #224635; --accent-soft: #e3eee7; --gold: #a97b32; --gold-soft: #faf1dc;
-      --line: rgba(25,35,45,0.10); --radius: 18px; --radius-sm: 12px;
-      --shadow: 0 8px 26px rgba(15,24,34,0.06), inset 0 1px 0 rgba(255,255,255,0.8);
-      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #ffffff; --card: #f4f4f4; --ink: #141414; --muted: #707070;
+      --accent: #141414; --accent-soft: #eaeaea; --gold: #141414; --gold-soft: #f0f0f0;
+      --line: rgba(64,64,64,0.08); --radius: 24px; --radius-sm: 16px;
+      --shadow: inset 0 0 0 0.5px rgba(0,0,0,0.06);
+      --spring: cubic-bezier(0.33, 1, 0.68, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.48; padding-bottom: 70px; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(249,246,240,0.86); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line); padding: 12px 20px; }
-    .hwrap { max-width: 1340px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    h1 { font-size: 16.5px; font-weight: 860; letter-spacing: -0.02em; }
-    header p { font-size: 11.2px; color: var(--muted); }
-    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 11px; padding: 7px 12px; font-size: 11.8px; font-weight: 720; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.16s var(--spring); }
-    .btn:hover { background: #1e2a35; color: #fff; border-color: #1e2a35; transform: translateY(-1px); }
-    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn.gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+    body { font-family: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 72px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.90); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid var(--line); padding: 14px 20px; }
+    .hwrap { max-width: 1360px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    header p { font-size: 11.5px; color: var(--muted); }
+    .btn { cursor: pointer; border: none; background: #f0f0f0; color: #141414; border-radius: 9999px; padding: 9px 16px; font-size: 12.2px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.16s var(--spring); }
+    .btn:hover { background: #e3e3e3; transform: translateY(-1px); }
+    .btn.primary, .btn.gold { background: #141414; color: #ffffff; }
+    .btn.primary:hover, .btn.gold:hover { background: #292929; }
 
     main { max-width: 1340px; margin: 20px auto 0; padding: 0 20px; }
 
@@ -32,21 +32,21 @@
     .btile:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(15,24,34,0.09); }
     .btile.span8 { grid-column: span 8; }
     .btile.span4 { grid-column: span 4; }
-    .btile.dark { background: linear-gradient(135deg, #1b382a 0%, #2a5540 100%); color: #fff; border: none; display: flex; flex-direction: column; justify-content: space-between; }
-    .kicker { font-size: 10px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 5px; }
-    .btile.dark .kicker { color: #e8c47a; }
-    .btile h2 { font-size: 20px; font-weight: 860; letter-spacing: -0.025em; line-height: 1.2; }
+    .btile.dark { background: #141414; color: #fff; border: none; display: flex; flex-direction: column; justify-content: space-between; }
+    .kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #707070; margin-bottom: 5px; }
+    .btile.dark .kicker { color: #a3a3a3; }
+    .btile h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
     .mini-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
-    .mk { background: #f4efe6; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; }
-    .mk .mv { font-size: 17px; font-weight: 860; color: var(--accent); letter-spacing: -0.02em; }
-    .mk .ml { font-size: 10px; font-weight: 680; color: var(--muted); }
+    .mk { background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 11px 13px; }
+    .mk .mv { font-size: 17px; font-weight: 700; color: #141414; letter-spacing: -0.02em; }
+    .mk .ml { font-size: 10px; font-weight: 600; color: var(--muted); }
 
     .sec-head { margin: 28px 0 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .sec-head h2 { font-size: 19px; font-weight: 860; letter-spacing: -0.02em; }
-    .badge { font-size: 9.8px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.05em; padding: 3.5px 10px; border-radius: 99px; background: var(--gold-soft); color: #855814; border: 1px solid #ead29c; }
-    .badge.exact { background: var(--accent-soft); color: #165c36; border-color: #b7dfc6; }
-    .note { background: #fffaf0; border: 1px solid #edd9ad; border-radius: var(--radius-sm); padding: 11px 15px; font-size: 11.8px; color: #5c4317; margin-bottom: 16px; }
-    .note.exact { background: #eef7f1; border-color: #c2e0cc; color: #1d4a32; }
+    .sec-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .badge { font-size: 9.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 11px; border-radius: 9999px; background: #f0f0f0; color: #141414; border: none; }
+    .badge.exact { background: #141414; color: #ffffff; border: none; }
+    .note { background: #f4f4f4; border: none; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 11.8px; color: #525252; margin-bottom: 16px; }
+    .note.exact { background: #f4f4f4; border: none; color: #262626; }
 
     /* Asymmetrical 6-Column Bento Magazine Grid */
     .bento-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: 16px; }
@@ -77,14 +77,14 @@
     /* Master Suite v22 3-Layer Privacy Bento Audit */
     .privacy-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 13px; margin-top: 8px; }
     .pcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; grid-column: span 4; }
-    .pcard.wide { grid-column: span 6; background: linear-gradient(135deg, #fffdf9, #f5f0e6); }
-    .pcard.banner { grid-column: span 12; background: linear-gradient(135deg, #1d3b2c, #29523e); color: #fff; border: none; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-    .pnum { font-size: 9.2px; font-weight: 820; text-transform: uppercase; letter-spacing: 0.055em; color: var(--accent); background: var(--accent-soft); padding: 2.5px 8px; border-radius: 99px; width: fit-content; }
-    .pcard h3 { font-size: 13.8px; font-weight: 840; letter-spacing: -0.015em; }
-    .pcard p { font-size: 11.4px; color: var(--muted); line-height: 1.42; }
-    .pcard.banner p { color: rgba(255,255,255,0.82); }
-    .pfix { font-size: 10.6px; padding: 6px 9px; border-radius: 10px; background: #f2f7f4; border: 1px solid #cce2d4; color: #195334; font-weight: 700; margin-top: auto; }
-    .pfix b { color: #103c25; }
+    .pcard.wide { grid-column: span 6; background: #f4f4f4; }
+    .pcard.banner { grid-column: span 12; background: #141414; color: #fff; border: none; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .pnum { font-size: 9.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.055em; color: #141414; background: #e8e8e8; padding: 3px 9px; border-radius: 9999px; width: fit-content; }
+    .pcard h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.015em; }
+    .pcard p { font-size: 11.5px; color: var(--muted); line-height: 1.44; }
+    .pcard.banner p { color: rgba(255,255,255,0.78); }
+    .pfix { font-size: 10.6px; padding: 7px 10px; border-radius: 10px; background: #ffffff; border: 1px solid var(--line); color: #141414; font-weight: 600; margin-top: auto; }
+    .pfix b { color: #000000; }
 
     #lb { position: fixed; inset: 0; background: rgba(10,14,18,0.92); z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
     #lb.open { display: flex; }
@@ -113,12 +113,12 @@
   <header>
     <div class="hwrap">
       <div>
-        <h1>Photorealistic Bento Gallery &amp; Master Suite Audit</h1>
-        <p>India-Proof All-Tile Flooring (600×1200 mm Kajaria Travertine — ZERO Wood Floor) · Real Market Furniture · v23 Bento</p>
+        <h1>फ़ोटोरियलिस्टिक गैलरी और प्राइवेसी ऑडिट</h1>
+        <p>पूरे घर में मैट टाइल फ़्लोर (0% लकड़ी फ़्लोर) · v28 रूम A और v27 ड्रेसिंग प्राइवेसी · मोबिन डिज़ाइन</p>
       </div>
       <div style="display:flex;gap:7px;flex-wrap:wrap">
-        <a class="btn primary" href="./index.html">← 3D Studio + Motion</a>
-        <a class="btn gold" href="./cost.html">₹ Cost BOQ</a>
+        <a class="btn primary" href="./index.html?v=29">← 3D स्टूडियो और 360° हिंदी टूर</a>
+        <a class="btn" href="./cost.html?v=29">₹ खर्च ब्यौरा</a>
       </div>
     </div>
   </header>
