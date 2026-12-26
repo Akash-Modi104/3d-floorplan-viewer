@@ -754,7 +754,7 @@ export const OBJECT_CATALOG = [
     room: 'Dressing Area', roomDims: "6' 2\" × 8' 5\"", category: 'Furniture', view: 'closet',
     prefixes: ['DR_Mir','DR_Van','DR_Stool','DR_Brush','DR_Perf'],
     boqIds: ['dr_mir'],
-    elevationNote: 'Newly freed NW corner (Master C door shifted East to 2.40–5.40 ft!)',
+    elevationNote: 'Newly freed NW corner (Master C door shifted East to 1.50–4.50 ft!)',
     materialSpec: 'Saint-Gobain copper-free full-length mirror, 4000K CRI≥90 halo LED, fluted light oak drawer + honed travertine top, round cream bouclé pouf',
     brands: ['Saint-Gobain', 'WoodenStreet', 'KalingaStone'],
     sourceKeys: ['saintGobain','woodenstreet','kalingastone'],

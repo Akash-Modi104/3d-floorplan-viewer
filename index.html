@@ -924,7 +924,7 @@
       </div>
       <div class="brand-badges">
         <span class="pal-pill" id="active-pal-pill" title="Switch color palette">Organic Modern 2026</span>
-        <span class="audit-pill" id="ui-ver-pill" title="v36 Redesigned Indian Tub Spa Bath D (No Heater, Mirror Cabinet, Geyser Hatch) + 7× Photo 360°">v36 · Indian Tub Spa</span>
+        <span class="audit-pill" id="ui-ver-pill" title="v37 Indian Tub Spa Bath D + Boutique Dressing + Updated Audio/Model + Wide 360° FOV">v37 · Indian Spa Suite</span>
         <button class="lang-pill" id="btn-lang" title="Switch website UI language (English / Hindi)">हि</button>
       </div>
     </div>
@@ -1171,15 +1171,15 @@
       fmtINR, fmtLakh, getTier, setTier, getPaletteId, setPaletteId,
       getEffectiveBoqItem, setBoqOverride, computeGroupCost,
       resolveCatalogItem, formatBoxDims,
-    } from './catalog.js?v=36';
+    } from './catalog.js?v=37';
     import {
       SLAB_TOP as FAM_SLAB, FAMILY_MEMBERS, FAMILY_SCENARIOS,
       buildHumanFigure, buildStatusRing,
     } from './family_sim.js?v=31';
-    import { TOUR_STOPS } from './tour_hindi.js?v=36';
-    import { STORY_CHAPTERS } from './story_data.js?v=36';
-    import { createStoryEngine } from './story_engine.js?v=36';
-    import { mountGalleryView, mountBoqView } from './master_views.js?v=36';
+    import { TOUR_STOPS } from './tour_hindi.js?v=37';
+    import { STORY_CHAPTERS } from './story_data.js?v=37';
+    import { createStoryEngine } from './story_engine.js?v=37';
+    import { mountGalleryView, mountBoqView } from './master_views.js?v=37';
 
     const wrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay-layer');
@@ -2099,7 +2099,7 @@
     // ---------- Load GLB & Build Interactive Index ----------
     const enhancedCache = new Map();
     const loader = new GLTFLoader();
-    loader.load('./components_scene.glb?v=36', (gltf) => {
+    loader.load('./components_scene.glb?v=37', (gltf) => {
       modelRoot = gltf.scene;
       modelRoot.traverse(obj => {
         if (obj.isMesh) {
@@ -3133,7 +3133,7 @@
       },
       {
         id: 'master_c',
-        url: './renders/pano_master_c_360.jpg?v=35',
+        url: './renders/pano_master_c_360.jpg?v=37',
         label: 'Master C',
         labelHi: 'मास्टर C',
         caption: 'Master Bedroom C (14\'5" × 12\'0") · Acoustic Fluted Niche + 4 Roll-Out Drawers · Cycles AgX 360°',
@@ -3143,7 +3143,7 @@
       },
       {
         id: 'dressing',
-        url: './renders/pano_dressing_360.jpg?v=36',
+        url: './renders/pano_dressing_360.jpg?v=37',
         label: 'Dressing',
         labelHi: 'ड्रेसिंग',
         caption: 'Boutique Walk-In Dressing (6\'2" × 8\'5") · Sliding Entry + Shifted Master Door + Fluted Glass Screen · Cycles AgX 360°',
@@ -3188,7 +3188,7 @@
     let panoAutoSpin = false, panoTourPlaying = false, panoTourOrbit = 0, panoTourStartLon = 180;
     let gyroPanoBase = { lon: 180, lat: -3 };
     const panoScene = new THREE.Scene();
-    const panoCamera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 100);
+    const panoCamera = new THREE.PerspectiveCamera(76, window.innerWidth / window.innerHeight, 0.1, 100);
     panoCamera.position.set(0, 0, 0);
     const panoGeo = new THREE.SphereGeometry(40, 64, 40);
     panoGeo.scale(-1, 1, 1); // Inside-out sphere, un-mirrored
@@ -3268,7 +3268,7 @@
       document.body.classList.add('pano-mode');
       hoverTip.style.display = 'none';
       panoCamera.aspect = window.innerWidth / window.innerHeight;
-      panoCamera.fov = isMobile ? 74 : 66;
+      panoCamera.fov = isMobile ? 82 : 76;
       panoCamera.updateProjectionMatrix();
       loadPanoRoom(roomId);
       syncGyroUI();
@@ -3354,7 +3354,7 @@
       if (panoPts.size === 2 && panoPinchDist) {
         const [a, b] = [...panoPts.values()];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
-        panoCamera.fov = THREE.MathUtils.clamp(panoCamera.fov + (panoPinchDist - d) * 0.14, 35, 88);
+        panoCamera.fov = THREE.MathUtils.clamp(panoCamera.fov + (panoPinchDist - d) * 0.14, 35, 92);
         panoCamera.updateProjectionMatrix();
         panoPinchDist = d;
         return;
@@ -3370,7 +3370,7 @@
     renderer.domElement.addEventListener('wheel', (e) => {
       if (!panoMode) return;
       e.preventDefault();
-      panoCamera.fov = THREE.MathUtils.clamp(panoCamera.fov + e.deltaY * 0.04, 35, 88);
+      panoCamera.fov = THREE.MathUtils.clamp(panoCamera.fov + e.deltaY * 0.04, 35, 92);
       panoCamera.updateProjectionMatrix();
     }, { passive: false });
 

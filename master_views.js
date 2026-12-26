@@ -5,7 +5,7 @@
 import {
   HOME_SQFT, SOURCES, BOQ_DATA, fmtINR, fmtLakh,
   getTier, setTier, getEffectiveBoqItem, setBoqOverride, clearBoqOverrides,
-} from './catalog.js?v=36';
+} from './catalog.js?v=37';
 
 const CONCEPTS = [
   { cls: 'mv-hero', tag: 'Hero Concept · 2 Sinks', img: './renders/concept_kitchen_e.jpg?v=23', title: 'Modular Kitchen E', dim: "18' 5\" × 9' 8\"", desc: 'Two separate undermount SS304 sinks under both windows flanking the 4-burner hob & chimney, matte Evergreen Fog sage lowers, rift oak uppers, Calacatta quartz full-height backsplash, waterfall island & warm greige porcelain tiles.', focus: 'kitchen_sink2', pano: 'kitchen_e', boqQ: 'Kitchen' },
@@ -20,7 +20,7 @@ const CYCLES = [
   { cls: 'mv-hero', tag: 'Blender Cycles AgX · Hero', img: './renders/render_v20_hero_golden.jpg?v=23',  title: 'Exact 2D House — Golden-Hour Cutaway', dim: '1,430 sq ft', desc: 'True path-traced Cycles AgX cutaway of your entire measured 2D home with physical sky lighting and India-proof all-tile flooring across every room.' },
   { cls: 'mv-sm',   tag: 'Cycles · v21', img: './renders/render_v20_kitchen_eye.jpg?v=23',  title: 'Kitchen E (Eye-Level)', dim: "18' 5\" × 9' 8\"", desc: 'Enclosed Kitchen E showing both separate curved-faucet sinks, quartz backsplash, oak uppers & brass island pendant.', pano: 'kitchen_e' },
   { cls: 'mv-sm',   tag: 'Cycles · v36', img: './renders/pano_bath_d_360.jpg?v=36',     title: 'Indian Spa Bath D (360°)', dim: "8' 3\" × 8' 5\"", desc: 'Redesigned Bath D: sculpted 5\'0" travertine soaking tub, rain shower + bucket spout, 46" light oak vanity, mirror cabinet, fluted WC fin & zero electric heater.', pano: 'bath_d' },
-  { cls: 'mv-half', tag: 'Cycles · v36', img: './renders/pano_dressing_360.jpg?v=36', title: 'Boutique Walk-In Dressing (360°)', dim: "6' 2\" × 8' 5\"", desc: 'Redesigned 3-door layout: zero-swing sliding entry, shifted Master C door, light rift-oak wardrobe + loft, cream bouclé pouf & fluted frosted glass screen.', pano: 'dressing' },
+  { cls: 'mv-sm',   tag: 'Cycles · v37', img: './renders/pano_dressing_360.jpg?v=37', title: 'Boutique Walk-In Dressing (360°)', dim: "6' 2\" × 8' 5\"", desc: 'Redesigned 3-door layout: zero-swing sliding entry, shifted Master C door, light rift-oak wardrobe + loft, cream bouclé pouf & fluted frosted glass screen.', pano: 'dressing' },
   { cls: 'mv-half', tag: 'Cycles · v21', img: './renders/render_v20_living_eye.jpg?v=23',   title: 'TV Living Room', dim: "11' 0\" × 22' 6\"", desc: 'Looking across the bouclé sectional, marble coffee tables & vertical fluted walnut TV wall inside the 11\'0" × 22\'6" hall.', pano: 'tv_living' },
 ];
 
